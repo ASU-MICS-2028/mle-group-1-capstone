@@ -37,12 +37,13 @@
 | [Source or stress-test every assumed number](source-or-stress-test-every-assumed-number.md) | An unsourced planning number costs marks; measure it, cite it, or show sensitivity |
 | [Stratify and group the split](stratify-and-group-the-split.md) | A split can be grouped by cluster and still lose marks if it isn't stratified |
 
-## Procedures: how-tos that worked (16)
+## Procedures: how-tos that worked (17)
 
 | Note | In one line |
 |---|---|
 | [Audit leaks by building the cheating version](audit-leaks-by-building-the-cheating-version.md) | Quantify each suspected leak by scoring a leaky and a clean model on one test set |
 | [Check domain shift with a domain classifier](check-domain-shift-with-a-domain-classifier.md) | Train a classifier to tell old from new data; high AUC means expect transfer failure |
+| [Check each derivation step against the library](check-each-derivation-step-against-the-library.md) | Turn each derivation step into a numeric check against scikit-learn before it goes in the report |
 | [Defend every number without AI](defend-every-number-without-ai.md) | Work in small explained steps and keep a panel Q&A sheet so anyone can defend any number |
 | [Derive the cut-off from a cost matrix](derive-the-cutoff-from-a-cost-matrix.md) | Set the decision threshold from the costs of each error, then stress-test the costs |
 | [Faithful reason codes from a linear model](faithful-reason-codes-from-a-linear-model.md) | For a logistic model, weight × (value − reference) gives exact, checkable reasons |
@@ -58,7 +59,7 @@
 | [Test every diverging path in a table](test-every-diverging-path-in-a-table.md) | Where two reasonable choices exist, run both and pick with numbers in a saved table |
 | [Write pass rules before the stress test](write-pass-rules-before-the-stress-test.md) | Fix what counts as a pass before running stress tests, and report partial passes honestly |
 
-## Results worth remembering (12)
+## Results worth remembering (13)
 
 | Note | In one line |
 |---|---|
