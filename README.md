@@ -10,21 +10,35 @@ ICS553 Machine Learning Essentials, Ashesi University · Alice, Germain, Joseph,
 
 | | |
 |---|---|
-| **Next milestone** | **Mid-check, Fri 20 Nov:** data in hand, EDA done, baseline running ([W11](plans/W11-mid-check.md)) |
-| **Critical path** | [W01 labels](plans/W01-labels.md) + [W02 weather](plans/W02-weather-features.md) + [W05 harness and baselines](plans/W05-evaluation-harness-and-baselines.md), in parallel, all startable today |
-| **Waiting on the team** | accept or change [decisions 0001](docs/decisions/0001-working-method.md) and [0003](docs/decisions/0003-region-week-table-contract.md) · register Earth Engine accounts · review the AI-drafted notes for your area |
-| **Just finished** | Repo scaffold and first knowledge base ([change 0001](docs/changes/0001-repo-scaffold-and-knowledge-base.md)) |
+| **Next milestone** | **Final Project Clinic, Fri 4 Dec:** validation, fairness analysis, first full report draft |
+| **Critical path** | Review and merge PRs #17 → #18 → #19 (the code is not on `main` until then) · [W06 models](plans/W06-model-comparison.md) · [W04 label audit](plans/W04-label-audit.md) · [W12 report draft](plans/W12-report-and-slides.md) |
+| **Waiting on the team** | Reviews on PRs #17–#21 · accept or change [decision 0007](docs/decisions/0007-label-rule.md) (label rule) · start your workstream |
+| **Just finished** | Labels, weather, harness and baselines (#17–#19) · forecast experiment (#20) · report figures (#21) · reproducibility fixes from a fresh-clone test |
 
 All workstreams, their owners and status: [`plans/README.md`](plans/README.md).
 
-## Run it
+## Reproduce it
+
+Needs Python 3.12 through [uv](https://docs.astral.sh/uv/) (`brew install uv` or `pipx install uv`).
 
 ```sh
+# 1. Get the code. Until PRs #17-#19 are merged, it lives on the w05-harness branch.
 git clone https://github.com/ASU-MICS-2028/mle-group-1-capstone.git && cd mle-group-1-capstone
+git checkout w05-harness
+
+# 2. Install the packages. Run this again whenever you switch branches.
 uv venv --python 3.12 && uv pip install -r requirements.txt
-.venv/bin/python src/synthetic.py      # fake table in the real shape, for building code before the data lands
-# real data: download the built tables from the team Drive (link in data/README.md), or rebuild them
+
+# 3. Get the data: the quick start (download the built tables) or the full rebuild. Both are in data/README.md.
+
+# 4. Build the table, run the self-checks and the baselines (about 30 seconds).
+.venv/bin/python src/build_table.py && .venv/bin/python src/evaluate.py && .venv/bin/python src/baselines.py
+
+# 5. Check. The baselines rewrite learnings/tables/; no difference means you reproduced our results.
+git diff --stat learnings/tables/
 ```
+
+No data yet? `.venv/bin/python src/synthetic.py` writes a fake table in the real shape, so you can build and test code.
 
 ## Where things are
 

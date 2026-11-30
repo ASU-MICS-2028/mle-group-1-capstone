@@ -1,8 +1,8 @@
-"""Ghana's 16 regions from geoBoundaries gbOpen GHA ADM1 (CC BY-SA 2.0).
+"""Ghana's 16 regions from geoBoundaries gbOpen GHA ADM1 (CC BY-SA 2.0), pinned snapshot.
 
     python src/regions.py            # download once into data/raw/geoboundaries/, then self-check
 """
-import json
+import hashlib
 import sys
 import urllib.request
 from pathlib import Path
@@ -11,16 +11,21 @@ import geopandas as gpd
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw" / "geoboundaries"
-API = "https://www.geoboundaries.org/api/current/gbOpen/GHA/ADM1/"
 FILE = RAW / "geoBoundaries-GHA-ADM1.geojson"
+# Pinned snapshot: boundaryID GHA-ADM1-69750345, 2021 boundaries, build Dec 12 2023 (geoBoundaries commit 9469f09).
+# The "current" API moves and rejects plain Python requests (HTTP 403), so we fetch this exact file and check it.
+URL = "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/GHA/ADM1/geoBoundaries-GHA-ADM1.geojson"
+MD5 = "4f7060f8ba71fcf84390d455fbce2e34"
 
 
 def download() -> None:
     RAW.mkdir(parents=True, exist_ok=True)
-    meta = json.load(urllib.request.urlopen(API))
-    urllib.request.urlretrieve(meta["gjDownloadURL"], FILE)
-    keep = ["boundaryID", "boundaryYearRepresented", "boundaryLicense", "buildDate", "gjDownloadURL"]
-    (RAW / "meta.json").write_text(json.dumps({k: meta[k] for k in keep}, indent=2))
+    req = urllib.request.Request(URL, headers={"User-Agent": "mle-group-1-capstone"})
+    FILE.write_bytes(urllib.request.urlopen(req).read())
+    got = hashlib.md5(FILE.read_bytes()).hexdigest()
+    if got != MD5:
+        FILE.unlink()
+        raise RuntimeError(f"geoBoundaries file changed: md5 {got}, expected {MD5}")
 
 
 def load() -> gpd.GeoDataFrame:
