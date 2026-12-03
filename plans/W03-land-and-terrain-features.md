@@ -1,8 +1,8 @@
 ---
 workstream: W03
 issue: "#4"
-owner: Alice (@thealiceiris)
-status: Not started
+owner: Joseph (@josetseph), taken over from Alice on 3 Dec
+status: In review
 needs: none
 due: 2026-11-25
 ---
@@ -24,10 +24,10 @@ All via Earth Engine or a direct download:
 - **`src/static_features.py`**, with columns such as `elev_mean_m`, `slope_mean`, `river_density_km_per_km2`, `surface_water_share`, `builtup_share`, `pop_density`. List them in `data/README.md`.
 
 ## Steps
-- [ ] Choose the features, then write their source, licence and unit in `data/README.md`.
-- [ ] Write the extraction script and region aggregates.
-- [ ] Check that each value is plausible: Greater Accra should have the highest built-up share and the north the lowest density.
-- [ ] Record the choice for years between GHSL's 5-year steps (interpolate or hold forward) as a decision.
+- [x] Choose the features, then write their source, licence and unit in `data/README.md`.
+- [x] Write the extraction script and region aggregates.
+- [x] Check that each value is plausible: Greater Accra should have the highest built-up share and the north the lowest density.
+- [x] Record the choice for years between GHSL's 5-year steps (interpolate or hold forward) as a decision.
 
 ## Read first
 [knowledge/ghsl-built-up.md](../knowledge/ghsl-built-up.md) and the other dataset notes in [knowledge/README.md](../knowledge/README.md).
