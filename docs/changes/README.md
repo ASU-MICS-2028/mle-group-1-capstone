@@ -12,3 +12,4 @@ One file per change (usually one per PR). Each records **what** changed, **who**
 | [0006](0006-report-figures.md) | Report figures in the report colours | #13 | Joseph | 2026-11-28 |
 | [0007](0007-reproducibility-fixes.md) | Reproducibility fixes from a fresh-clone test | #6 | Joseph | 2026-11-30 |
 | [0008](0008-land-features.md) | Land and terrain features (W03) | #4 | Joseph | 2026-12-03 |
+| [0009](0009-germain-tracker.md) | Germain’s capstone checklist and progress tracker | #16 | Germain | 2026-12-03 |
