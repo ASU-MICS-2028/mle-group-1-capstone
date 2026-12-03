@@ -9,7 +9,7 @@ owner: Germain
 ## What we did
 
 - Added an editable checklist for Germain’s assignments and shared deliverables. Each workstream links to the source issue and plan.
-- Added a progress summary based on completed required milestones. The optional land-change experiment has its own count.
+- Added a completion percentage and a progress bar that update from the checklist. The optional land-change experiment has its own count.
 
 ## Files
 
