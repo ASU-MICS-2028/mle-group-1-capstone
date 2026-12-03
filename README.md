@@ -10,10 +10,10 @@ ICS553 Machine Learning Essentials, Ashesi University · Alice, Germain, Joseph,
 
 | | |
 |---|---|
-| **Next milestone** | **Final Project Clinic, Fri 4 Dec:** validation, fairness analysis, first full report draft. **Final presentation, Tue 8 Dec**: everything done by then. |
-| **Critical path** | [W03 land features](plans/W03-land-and-terrain-features.md) → [W06 models](plans/W06-model-comparison.md) → [W14 land-change check](plans/W14-land-change-addon.md) → test set run once (Thu 3 Dec) → [W09 fairness](plans/W09-ethics-pack.md) · [W04 label audit](plans/W04-label-audit.md) · [W10 dashboard](plans/W10-dashboard.md) · [W12 report](plans/W12-report-and-slides.md) |
-| **Waiting on the team** | Start your workstream from `main` today · review the merged PRs #17–#22 and comment on anything unclear · accept or change [decision 0007](docs/decisions/0007-label-rule.md) (label rule) |
-| **Just finished** | PRs #17–#22 merged into `main` on 3 Dec: labels, weather, harness and baselines, forecast experiment, report figures, reproducibility fixes |
+| **Next milestone** | **Final Project Clinic, Fri 4 Dec:** model comparison on 2023, report draft. **Final presentation, Tue 8 Dec:** everything done by then. |
+| **This week** | **Thu 3:** 4 models on 2023 ([W06](plans/W06-model-comparison.md)) · label audit ([W04](plans/W04-label-audit.md)) · derivations ([W07](plans/W07-derivations.md)) · **Fri 4:** clinic · related work ([W08](plans/W08-related-work.md)) · **Sat 5:** land-change check ([W14](plans/W14-land-change-addon.md)), then the test set runs once · **Sat 5–Sun 6:** ethics pack ([W09](plans/W09-ethics-pack.md)), dashboard ([W10](plans/W10-dashboard.md)), report and deck ([W12](plans/W12-report-and-slides.md)) · **Mon 7:** rehearsal, contribution statements ([W15](plans/W15-contribution-and-declarations.md)) |
+| **Waiting on the team** | Download the new `table.parquet` from Drive ([data/README.md](data/README.md)) · accept or change decisions [0007](docs/decisions/0007-label-rule.md) (label rule) and [0008](docs/decisions/0008-land-features-hold-forward.md) (land features) |
+| **Just finished** | Land and terrain features, table now 21 columns ([W03](plans/W03-land-and-terrain-features.md), #24, 3 Dec) · PRs #17–#22 merged into `main` (3 Dec) |
 
 All workstreams, their owners and status: [`plans/README.md`](plans/README.md).
 
