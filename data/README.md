@@ -14,7 +14,9 @@ You can skip the 667 MB Groundsource download and the Earth Engine setup. The bu
 
 1. Download the `processed` and `interim` folders.
 2. Put them inside this `data/` folder, so you end up with `data/processed/table.parquet`.
-3. Run your code. `table.parquet` is the main table: one row per region per week, with the flood label and the rain features.
+3. Run steps 4 and 5 of [Reproduce it](../README.md#reproduce-it): `build_table.py`, `evaluate.py` and `baselines.py`, then `git diff --stat learnings/tables/`. No difference means your setup matches ours.
+
+`table.parquet` is the main table: one row per region per week, with the flood label and the rain features.
 
 | File | What it holds |
 |---|---|
@@ -27,13 +29,37 @@ You can skip the 667 MB Groundsource download and the Earth Engine setup. The bu
 
 Built on 23 Nov 2026 from the code in PRs #17–#19. If the code changes, Joseph rebuilds and replaces these files.
 
+## Full rebuild from the original sources
+
+Run these in order from the repo root. A full rebuild takes about 30 minutes, mostly the Groundsource download.
+
+1. **Clear old outputs.** `labels.py` and `weather.py` reuse cached files, so a rebuild on top of the quick start would quietly reuse them:
+   `rm -rf data/interim data/processed`
+2. **Regions:** `.venv/bin/python src/regions.py`. This downloads a pinned geoBoundaries snapshot and checks its MD5.
+3. **Groundsource** (667 MB):
+   ```sh
+   mkdir -p data/raw/groundsource
+   curl -L -C - -o data/raw/groundsource/groundsource_2026.parquet "https://zenodo.org/records/18647054/files/groundsource_2026.parquet?download=1"
+   md5 data/raw/groundsource/groundsource_2026.parquet   # Linux: md5sum. Must be cd1b5de6508f7aad8e1d1d0dd4cecea6
+   ```
+   If the download stops early, run the same `curl` again; `-C -` resumes it.
+4. **Labels:** `.venv/bin/python src/labels.py --compare`. The first run reads all 2.6 million events and needs about 6 GB of free memory.
+5. **Weather** (Google Earth Engine):
+   - Ask Joseph for the Earth Engine project ID and to add your Google account to the project. We keep the ID out of this public repo.
+   - `cp .env.example .env`, then put the ID after `EE_PROJECT=` in `.env` (git ignores `.env`).
+   - `.venv/bin/earthengine authenticate --auth_mode=localhost` and sign in with the Google account Joseph added.
+   - `.venv/bin/python src/weather.py`. The first run pulls about 11 years of daily data, one quarter at a time, and caches it.
+6. **Table, checks and baselines:** steps 4 and 5 of [Reproduce it](../README.md#reproduce-it).
+
+Steps 4 and 6 rewrite files in `learnings/tables/` and `learnings/figures/`. Use `git diff` to compare them with the committed versions. A fresh-clone test on 28 Nov 2026 reproduced the labels and all baseline tables byte for byte ([learning note](../learnings/fresh-clone-test-reproduced-the-results.md)).
+
 ## Sources
 Whoever adds a source fills in its row: version or date, and the fetch command or script.
 
 | Source | Used for | Licence | Version / date pulled | How to fetch | Status |
 |---|---|---|---|---|---|
 | [Groundsource](https://zenodo.org/records/18647054) ([note](../knowledge/groundsource-dataset.md)) | labels (W01) | CC BY 4.0 | `groundsource_2026.parquet`, 667,122,400 bytes, md5 cd1b5de6508f7aad8e1d1d0dd4cecea6, published 2026-02-15; pulled 2026-11-22 | download into `data/raw/groundsource/` from the Zenodo record, then `python src/labels.py` | downloaded |
-| [geoBoundaries GHA ADM1](https://www.geoboundaries.org/api/current/gbOpen/GHA/ADM1/) | 16 region polygons | CC BY-SA 2.0 (from OSM; verified via API 2026-11-15) | boundaryID GHA-ADM1-69750345, 2021 boundaries, build Dec 12 2023; pulled 2026-11-22 | `python src/regions.py` | downloaded |
+| [geoBoundaries GHA ADM1](https://www.geoboundaries.org/api/current/gbOpen/GHA/ADM1/) | 16 region polygons | CC BY-SA 2.0 (from OSM; verified via API 2026-11-15) | boundaryID GHA-ADM1-69750345, 2021 boundaries, build Dec 12 2023 (geoBoundaries commit 9469f09); md5 4f7060f8ba71fcf84390d455fbce2e34; pulled 2026-11-22 | `python src/regions.py` downloads this pinned snapshot and checks the MD5 | downloaded |
 | CHIRPS daily | rain features (W02) | v2 public domain · v3 CC BY 4.0 (re-check on the CHC page) | | Earth Engine `UCSB-CHG/CHIRPS/DAILY` (v2; ID checked 2026-11-22, data 1981-01-01 to 2026-09-30) or the CHC server for v3. **v2 stops on 31 Dec 2026** | `python src/weather.py`; pulled 2026-11-22 |
 | ERA5-Land daily | soil moisture (W02) | Copernicus licence, attribution | | Earth Engine `ECMWF/ERA5_LAND/DAILY_AGGR` (ID verified), band `volumetric_soil_water_layer_1` | `python src/weather.py`; pulled 2026-11-22 |
 | Copernicus DEM, HydroSHEDS, JRC GSW, GHSL, WorldPop | static features (W03) | see each knowledge note | | Earth Engine | |
