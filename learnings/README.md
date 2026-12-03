@@ -63,6 +63,7 @@
 | Note | In one line |
 |---|---|
 | [A fresh-clone test reproduced the results, once it found the code](fresh-clone-test-reproduced-the-results.md) | A fresh-clone test reproduced the labels and every baseline table byte for byte, but only after guessing the branch, and it stopped at Earth Engine |
+| [A perfect rain forecast adds little](perfect-rain-forecast-adds-little.md) | Even the rain that actually fell during the week lifts 2023 PR-AUC by only 0.04–0.06, and the 95% range of the gain includes zero |
 | [Bootstrap by the correlated unit](bootstrap-by-the-correlated-unit.md) | Resampling rows when rows are correlated gives intervals far too narrow |
 | [Calibration data must span all periods](calibration-data-must-span-all-periods.md) | Calibrating on only the newest slice priced everyone at that slice's base rate |
 | [Data gaps moved decisions more than models](data-gaps-moved-decisions-more-than-models.md) | Swapping models barely changed the answer; one coarse input swapped four of ten |
