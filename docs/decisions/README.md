@@ -11,3 +11,4 @@ One file per decision. Copy [`../templates/decision.md`](../templates/decision.m
 | [0005](0005-public-repo-and-data-handling.md) | Public repo: no data, slides or transcripts committed | Accepted | 2026-11-15 |
 | [0006](0006-workstream-owners.md) | Owners: Joseph holds the critical path, the rest drawn at random | Accepted | 2026-11-22 |
 | [0007](0007-label-rule.md) | Label rule: centroid region, start week, keep all polygons | Proposed | 2026-11-23 |
+| [0008](0008-land-features-hold-forward.md) | Land features: hold the last observed value forward, never interpolate | Proposed | 2026-12-03 |
