@@ -67,8 +67,8 @@ def fig1_labels():
 
 
 def fig2_pipeline():
-    fig, ax = plt.subplots(figsize=(7.6, 2.9))
-    ax.set_xlim(0, 100); ax.set_ylim(0, 42); ax.axis("off")
+    fig, ax = plt.subplots(figsize=(7.6, 3.5))
+    ax.set_xlim(0, 100); ax.set_ylim(0, 52); ax.axis("off")
 
     def box(x, y, w, h, title, sub, fill=TINT, fg=INK):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.3,rounding_size=1.6", fc=fill, ec="none"))
@@ -79,29 +79,34 @@ def fig2_pipeline():
         ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=8, color=MUTED, lw=0.9))
 
     sources = [("Groundsource", "news-reported floods"), ("geoBoundaries", "16 region borders"),
-               ("CHIRPS", "daily satellite rain"), ("ERA5-Land", "daily soil moisture")]
+               ("CHIRPS", "daily satellite rain"), ("ERA5-Land", "daily soil moisture"),
+               ("Land and terrain", "DEM, GHSL, WorldPop, …")]
     for i, (t, s) in enumerate(sources):
-        box(1, 33 - i * 10, 17, 7, t, s)
-    ax.text(9.5, 41.5, "Sources", ha="center", fontsize=7, color=MUTED)
+        box(1, 43 - i * 10, 17, 7, t, s)  # centres at y = 46.5, 36.5, 26.5, 16.5, 6.5
+    ax.text(9.5, 51.5, "Sources", ha="center", fontsize=7, color=MUTED)
 
-    box(24, 28, 23, 9, "labels.py", "flood = a report starts\nin the region that week")
-    box(24, 4, 23, 9, "weather.py", "rain and soil moisture\nfrom days before Monday")
-    ax.text(35.5, 41.5, "Build (with self-checks)", ha="center", fontsize=7, color=MUTED)
-    arrow(18.6, 36.5, 23.4, 34.0)   # Groundsource -> labels
-    arrow(18.6, 26.5, 23.4, 30.5)   # regions -> labels
-    arrow(18.6, 26.5, 23.4, 12.0)   # regions -> weather
-    arrow(18.6, 16.5, 23.4, 9.0)    # CHIRPS -> weather
-    arrow(18.6, 6.5, 23.4, 6.5)     # ERA5 -> weather
+    box(24, 37, 23, 9, "labels.py", "flood = a report starts\nin the region that week")
+    box(24, 19, 23, 9, "weather.py", "rain and soil moisture\nfrom days before Monday")
+    box(24, 1, 23, 9, "static_features.py", "land and terrain by region,\nlast year's value")
+    ax.text(35.5, 51.5, "Build (with self-checks)", ha="center", fontsize=7, color=MUTED)
+    arrow(18.6, 46.5, 23.4, 43.5)   # Groundsource -> labels
+    arrow(18.6, 36.5, 23.4, 40.0)   # regions -> labels
+    arrow(18.6, 36.5, 23.4, 25.5)   # regions -> weather
+    arrow(18.6, 36.5, 23.4, 8.5)    # regions -> static
+    arrow(18.6, 26.5, 23.4, 23.5)   # CHIRPS -> weather
+    arrow(18.6, 16.5, 23.4, 21.5)   # ERA5 -> weather
+    arrow(18.6, 6.5, 23.4, 5.5)     # land sources -> static
 
-    box(52, 16, 17, 9, "build_table.py", "9,184 region-weeks", fill=MAROON, fg="white")
-    arrow(47.6, 32.5, 51.4, 23.0)
-    arrow(47.6, 8.5, 51.4, 18.0)
+    box(52, 19, 17, 9, "build_table.py", "9,184 region-weeks", fill=MAROON, fg="white")
+    arrow(47.6, 41.5, 51.4, 26.5)
+    arrow(47.6, 23.5, 51.4, 23.5)
+    arrow(47.6, 5.5, 51.4, 20.5)
 
-    box(74, 28, 25, 9, "evaluate.py", "train 2015–22 · tune 2023\ntest 2024–25 once")
-    box(74, 4, 25, 13, "Models, dashboard", "baselines, ≥ 4 models,\nweekly risk by region")
-    arrow(69.6, 21.5, 73.4, 31.5)
-    arrow(86.5, 27.4, 86.5, 17.6)
-    ax.text(86.5, 41.5, "Evaluate and use", ha="center", fontsize=7, color=MUTED)
+    box(74, 33, 25, 9, "evaluate.py", "train 2015–22 · tune 2023\ntest 2024–25 once")
+    box(74, 6, 25, 13, "Models, dashboard", "baselines, ≥ 4 models,\nweekly risk by region")
+    arrow(69.6, 24.5, 73.4, 36.5)
+    arrow(86.5, 32.4, 86.5, 19.6)
+    ax.text(86.5, 51.5, "Evaluate and use", ha="center", fontsize=7, color=MUTED)
     fig.savefig(FIG / "report_fig2_pipeline.png", dpi=220, bbox_inches="tight", pad_inches=0.05)
 
 
