@@ -1,0 +1,42 @@
+# 3. Related work (LO7)
+
+Draft for §3 of the technical report. Owner: Liza (W08, issue #9). About one page. Each paragraph says what the work did, what it could not do, and which of our choices it grounds. Source notes with full citations are in `knowledge/` (linked at the end).
+
+> **Before submission:** each paper marked *not yet read in full* in its source note must be read by its citer. Then remove this box.
+
+**Forecasting floods: rivers, not streets.** Operational flood warning in Africa is mostly about rivers. GloFAS couples a hydrological model with ensemble weather forecasts. It detects hazardous floods in large basins up to a month ahead, but on a coarse global grid and only for large rivers (Alfieri et al., 2013). Nearing et al. (2024) showed that a model trained on gauged rivers worldwide can forecast extreme discharge in *ungauged* basins five days ahead, as reliably as GloFAS's same-day nowcasts. This now powers Google Flood Hub in over 80 countries, including Ghana. Both forecast **river discharge**. Neither targets the rain-driven flash floods in city drains that make up most of Ghana's reported floods, and both measure skill against gauges, which are sparse in Africa. We therefore don't compete with river forecasting. We target the gap beside it: a **weekly, region-level, rain-driven** warning for all 16 regions, labelled by **reported impact**, not discharge.
+
+**Flood studies in Ghana: where, not when.** Ghanaian flood studies mostly map *susceptibility*. Forson et al. (2023) weighted nine terrain and land factors by flood frequency to map Greater Accra (AUROC 0.788). Ghansah et al. (2021) classified Landsat imagery with a random forest to map the Nasia watershed in the north. These maps show *where* floods recur, which is why we include elevation, slope and built-up share. But they are static, so they can't tell a NADMO officer *which week* to prepare. Their validation also splits flood points at random, so neighbouring points end up in both training and testing. We add the time dimension with antecedent rain and soil moisture, and we test forward in time. Ghansah et al. also support the random forest as a reasonable model for Ghanaian flood data.
+
+**Why rain alone is not enough.** Accra's flooding is not only a rainfall problem. Amoako and Frimpong Boamah (2015) group its causes into physical, socio-economic and political dimensions. Amoako and Inkoom (2018) show that vulnerability is *produced* by informal settlement in low-lying areas without drainage or planning. This grounds our land features (built-up share, population density). It also warns us that a high risk score can reflect exposure as much as rain, which our fairness review must treat as a possible proxy. The political dimension, such as drain maintenance, is something we can't measure.
+
+**Labels from the news.** We have no official record of flood events per week for Ghana. Groundsource (Mayo et al., 2026; preprint, not peer-reviewed) uses Gemini to extract 2.6 million dated flood polygons from news articles. In Google's manual review, 60% of events were correct in both place and time; a conference abstract reports about 75% precision. An independent audit across 15 West African countries (Obeng Junior et al., 2026) checked Groundsource against 171 verified floods from GDACS (the Global Disaster Alert and Coordination System). It recorded 19 of 24 Ghanaian floods within 50 km. Crucially, whether a flood was recorded depended on **how urban the location was, not on how severe the flood was**. Our label inherits this bias: 21.6% of Greater Accra's weeks are flagged and none of Ahafo's. So we call the target a *reported* flood, report results per region (§8), and treat low scores in rural regions as "few reports", not "safe". **Novelty:** that audit used Groundsource as the thing being evaluated. We found no prior work that uses it as a **training label for weekly flood forecasting in Ghana**. (Google uses it for urban flash-flood forecasts in Flood Hub, but not as a public, country-level, region-week model.)
+
+**Validation and metrics.** Region-weeks are linked in time (one wet spell floods several weeks) and in space. Roberts et al. (2017) show that random cross-validation on such data underestimates error, and they recommend holding out blocks. We therefore split by time (train 2015–2022, tune 2023, test 2024–2025, never shuffled) and also hold out whole regions to test transfer. They also warn that blocks can force extrapolation, which our test years may face because news coverage grew over time. With about 6% positive weeks, a high ROC-AUC can hide a flood of false alarms. Saito and Rehmsmeier (2015) show that precision–recall curves describe performance on imbalanced data more faithfully. PR-AUC is our main metric, always reported with its chance level, the base rate.
+
+| Our choice | Grounded in | What we do differently or inherit |
+|---|---|---|
+| Weekly, rain-driven, region-level target | Alfieri 2013; Nearing 2024 | They forecast river discharge; we forecast reported impact |
+| Terrain and land features | Forson 2023; Ghansah 2021 | We add timing and test forward in time |
+| Built-up and population features | Amoako & Frimpong Boamah 2015; Amoako & Inkoom 2018 | We test whether exposure acts as a proxy |
+| News-derived labels, reported per region | Mayo 2026; Obeng Junior 2026 | We inherit urban bias, and we report it |
+| Time split and leave-one-region-out | Roberts 2017 | Blocks by time, as deployment requires |
+| PR-AUC with the base rate | Saito & Rehmsmeier 2015 | Report the chance level alongside it |
+
+## References (this section)
+- Alfieri L, Burek P, Dutra E, Krzeminski B, Muraro D, Thielen J, Pappenberger F (2013). GloFAS – global ensemble streamflow forecasting and flood early warning. *Hydrology and Earth System Sciences* 17, 1161–1175. doi:10.5194/hess-17-1161-2013
+- Amoako C, Frimpong Boamah E (2015). The three-dimensional causes of flooding in Accra, Ghana. *International Journal of Urban Sustainable Development* 7(1), 109–129. doi:10.1080/19463138.2014.984720
+- Amoako C, Inkoom DKB (2018). The production of flood vulnerability in Accra, Ghana: Re-thinking flooding and informal urbanisation. *Urban Studies* 55(13), 2903–2922. doi:10.1177/0042098016686526
+- Forson ED, Amponsah PO, Hagan GB, Sapah MS (2023). Frequency ratio-based flood vulnerability modeling over the Greater Accra Region of Ghana. *Modeling Earth Systems and Environment* 9(2), 2081–2100. doi:10.1007/s40808-022-01616-y
+- Ghansah B et al. (2021). Mapping flood prone and hazards areas in rural landscape using Landsat images and random forest classification: Case study of Nasia watershed in Ghana. *Cogent Engineering* 8(1), 1923384. doi:10.1080/23311916.2021.1923384
+- Mayo R, Zlydenko O, Bootbool M, et al. (2026). Groundsource: a dataset of flood events from news. EarthArXiv preprint. doi:10.31223/x5rr2k. Data: doi:10.5281/zenodo.18647054
+- Nearing G et al. (2024). Global prediction of extreme floods in ungauged watersheds. *Nature* 627, 559–563. doi:10.1038/s41586-024-07145-1
+- Obeng Junior J et al. (2026). Data for "Evaluating the reliability of news-derived flood data in a data-sparse region: the case of West Africa". Zenodo. doi:10.5281/zenodo.20073065
+- Roberts DR et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography* 40(8), 913–929. doi:10.1111/ecog.02881
+- Saito T, Rehmsmeier M (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. *PLoS ONE* 10(3), e0118432. doi:10.1371/journal.pone.0118432
+
+## How we searched (for reproducibility)
+4 Dec 2026, web search (Google Scholar-style queries through Claude Code's search tool):
+- **Novelty:** "Groundsource flood dataset Ghana OR West Africa", which found the West Africa audit (Obeng Junior et al. 2026) and a Hugging Face analysis page with no findings. We found no forecasting use in Ghana.
+- **Verification:** each paper from the options report was searched by author, year and title to confirm the venue, year and DOI. Three years were corrected to the issue year: Forson 2023, Amoako & Inkoom 2018, Amoako & Frimpong Boamah 2015.
+- **Not reached:** the Groundsource preprint's full text (EarthArXiv returned an empty page). Its accuracy figures here come from the Google blog and the EGU26 abstract.

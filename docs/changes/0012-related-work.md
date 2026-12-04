@@ -1,0 +1,31 @@
+---
+id: 0012
+date: 2026-12-04
+issue: "#9"
+owner: Liza
+---
+# 0012 · Related work (LO7): nine source notes and the section draft
+
+## What we did
+- Nine `source` notes in `knowledge/`, one per paper. Each gives what the paper did, what it found, a critique, and how it applies to us, and each is marked **not yet read in full** until Liza reads it.
+- `report/related_work.md`: §3 draft tying six choices to the literature (scope vs river forecasting, static features, land/exposure features, news labels, time-blocked validation, PR-AUC), with a choice table, references and a search log.
+- Novelty check: found an independent audit of Groundsource in West Africa (Obeng Junior et al. 2026; Ghana recall 19/24 within 50 km; capture depends on urbanness). We found no use of Groundsource as a forecasting label in Ghana. Added this to the Groundsource and existing-tools notes.
+- Corrected three citation years to the issue year (Forson 2023, Amoako & Inkoom 2018, Amoako & Frimpong Boamah 2015).
+
+## Files
+- `report/related_work.md`
+- `knowledge/roberts-2017-blocked-cross-validation.md`, `knowledge/obeng-junior-2026-groundsource-west-africa-recall.md`, `knowledge/nearing-2024-flood-hub.md`, `knowledge/alfieri-2013-glofas.md`, `knowledge/forson-2023-greater-accra-frequency-ratio.md`, `knowledge/ghansah-2021-nasia-random-forest.md`, `knowledge/amoako-inkoom-2018-informal-urbanisation-and-flooding.md`, `knowledge/amoako-frimpong-boamah-2015-causes-of-accra-flooding.md`, `knowledge/saito-rehmsmeier-2015-precision-recall.md`
+- `knowledge/existing-flood-tools.md`, `knowledge/ghana-flood-context.md`, `knowledge/groundsource-dataset.md`, `knowledge/README.md`
+- `learnings/search-for-audits-of-your-label-source-before-claiming-novelty.md`, `learnings/README.md`
+- `plans/W08-related-work.md`, `plans/README.md`
+
+## AI use
+| Part | Tool | What the AI did | What the human checked |
+|---|---|---|---|
+| Literature search | Claude Code (web search, web-fetch agent) | Verified citations and abstracts; found the West Africa audit; downloaded its per-country recall table (aggregate, public) | Liza: open each paper, confirm the claims in each note, then clear "not yet read in full" |
+| Source notes and §3 draft | Claude Code | Drafted the notes, the critiques and `report/related_work.md` | Liza: rewrite in her own words for the report; be able to defend each critique without notes |
+
+No project data rows were shown to the AI tool.
+
+## Decisions / learnings this produced
+- learnings/search-for-audits-of-your-label-source-before-claiming-novelty.md
