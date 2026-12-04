@@ -25,6 +25,8 @@ sources: [Flood options report §3 and §5, Zenodo record 18647054, Mayo et al. 
 
 **Accuracy.** The figures don't agree. Google's launch blog says that in manual review, **60%** of extracted events were accurate in both location and timing. The EGU26 abstract gives about **75%** precision. Google also reports that it caught 85–100% of severe GDACS-recorded floods in 2020–2026. Plan for roughly 1 in 3 events being wrong somewhere, and let our audit (W04) settle it for Ghana. Read the preprint and hand-audit a sample (~100 events planned).
 
+**Independent check in West Africa.** Against 171 GDACS floods in 2018–2025, Groundsource recorded **19 of 24 Ghana floods within 50 km (0.79)**. Capture depends on how urban the location is, not on severity ([Obeng Junior et al. 2026](obeng-junior-2026-groundsource-west-africa-recall.md)).
+
 **Not verified:** centroid assignment puts multi-region events in one region; boundaries simplified; no hand-check of Ghana events yet; language coverage in Ghana unknown.
 
 ## For the capstone
