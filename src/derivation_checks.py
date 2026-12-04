@@ -108,8 +108,11 @@ if __name__ == "__main__":
     check("balanced weights shift the intercept by log(w1/w0)", shift, lrw.intercept_[0] - lr.intercept_[0],
           0.05 * shift, f"slope unweighted {lr.coef_[0,0]:.5f}, weighted {lrw.coef_[0,0]:.5f}")
     pw = lrw.predict_proba(x[:, None])[:, 1]
-    check("balanced model: mean predicted p (should be ~0.5, not the base rate)", 0.5, pw.mean(), 0.05,
-          f"base rate is {base:.4f}")
+    # Weighted version of step 5: sum_i w_i (y_i - p_i) = 0, and balanced weights give each class
+    # half the total weight, so the WEIGHTED mean of p is exactly 0.5. The plain mean is not.
+    w = np.where(y == 1, len(y) / (2 * y.sum()), len(y) / (2 * (len(y) - y.sum())))
+    check("balanced model: weighted mean predicted p = 0.5", 0.5, np.average(pw, weights=w), 1e-4,
+          f"plain mean {pw.mean():.4f} vs base rate {base:.4f}")
     corrected = sigmoid(np.log(pw / (1 - pw)) - shift)
     check("subtracting log(w1/w0) restores the base rate", base, corrected.mean(), 0.1 * base)
 

@@ -17,4 +17,5 @@ Report-ready derivations of **logistic regression** (from maximum likelihood to 
 - [ ] Each member reads both and can explain them without notes. The defence will ask.
 - [x] Output: `report/derivations.md`, plus a learning note ([check each derivation step against the library](../learnings/check-each-derivation-step-against-the-library.md)).
 - [x] Numeric check of every step: `python src/derivation_checks.py` (15/15 on synthetic).
-- [ ] Run the checks on the real `table.parquet`, fill in the ⟨real⟩ values, and add the CSV to `learnings/results_index.md`.
+- [x] Run the checks on the real `table.parquet` (15/15), fill in the real values, and add the CSV to `learnings/results_index.md`.
+- [ ] Each member reads both derivations and can explain them without notes.

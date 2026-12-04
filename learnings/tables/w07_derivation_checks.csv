@@ -1,0 +1,16 @@
+check,expected,got,tol,pass,note
+"gradient X^T(p-y), intercept",-209.784,-209.784,0.209784,True,vs central finite difference
+"gradient X^T(p-y), rain_7d_mm",-8809.72,-8809.72,8.80972,True,vs central finite difference
+mean predicted p = base rate (unweighted),0.0574041,0.0574041,1e-06,True,
+smallest Hessian eigenvalue >= 0,0,0,1e-09,True,eigenvalues [1.15263000e+02 8.09932344e+05]
+odds ratio per 10 mm of rain_7d_mm,1.36996,1.36996,0,True,"beta=0.03148/mm, intercept=-3.7799; odds x1.370 per 10 mm"
+p at rain_7d_mm=0 vs 50 mm,0.0223165,0.0223165,0,True,"p(0 mm)=0.0223, p(50 mm)=0.0992"
+balanced weights shift the intercept by log(w1/w0),2.79852,2.66986,0.139926,True,"slope unweighted 0.03148, weighted 0.03566"
+balanced model: weighted mean predicted p = 0.5,0.5,0.5,0.0001,True,plain mean 0.4280 vs base rate 0.0574
+subtracting log(w1/w0) restores the base rate,0.0574041,0.0595096,0.00574041,True,
+worked example: parent Gini,0.0354,0.035352,5e-05,True,
+worked example: children Gini (weighted),0.0315,0.03148,5e-05,True,
+worked example: error-rate decrease is 0,0,0,1e-12,True,
+best rain_7d_mm cut by gini = scikit-learn stump,68.1519,68.1519,1e-06,True,decrease 0.00345
+best rain_7d_mm cut by entropy = scikit-learn stump,21.3008,21.3008,1e-06,True,decrease 0.02227
+flood rate above the Gini cut (68.2 mm),0.245955,0.245955,0,True,above: 0.2460 of 309 rows; below: 0.0482 of 6363 rows

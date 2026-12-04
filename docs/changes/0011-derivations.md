@@ -8,12 +8,13 @@ owner: Liza
 
 ## What we did
 - `report/derivations.md`: report-ready derivations for §6 Methods. (1) Logistic regression, from log-odds and the Bernoulli likelihood to the gradient $X^T(p-y)$, the base-rate identity, convexity, L2 and separation, and how class weights shift every log-odds by $\log(w_1/w_0)$. (2) Decision-tree splits (Gini, entropy, and why not error rate with rare floods), pruning, and how random forests and LightGBM build on them. Each step is tied to our flood features.
-- `src/derivation_checks.py`: 15 numeric checks, one per claim (finite-difference gradient, base rate, Hessian eigenvalues, class-weight shift, the Gini worked example, our split search vs scikit-learn). Trains on 2015–2022 only. Passes 15/15 on the synthetic table. Values marked ⟨real⟩ in the report get filled in from the real run.
+- `src/derivation_checks.py`: 15 numeric checks, one per claim (finite-difference gradient, base rate, Hessian eigenvalues, class-weight shift, the Gini worked example, our split search vs scikit-learn). Trains on 2015–2022 only. Passes 15/15 on the synthetic table and on the real table. The real run caught a wrong expectation in our own check (weighted vs plain mean under balanced weights), which we fixed. Real numbers are now in the report: odds ×1.37 per 10 mm of 7-day rain; the best Gini cut is 68.2 mm (24.6% flood rate above it vs 4.8% below).
 - Learning note on checking each derivation step against the library.
 
 ## Files
 - `report/derivations.md`
 - `src/derivation_checks.py`
+- `learnings/tables/w07_derivation_checks.csv`, `learnings/results_index.md`
 - `learnings/check-each-derivation-step-against-the-library.md`, `learnings/README.md`
 - `plans/W07-derivations.md`, `plans/README.md`
 

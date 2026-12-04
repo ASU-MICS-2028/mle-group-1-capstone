@@ -17,12 +17,14 @@ A derivation on paper can be right in general and still be wrong about what our 
 | Gini sees rare-positive splits, error rate doesn't | the 1,000-row worked example |
 | Our split search = CART | same cut as a scikit-learn depth-1 tree |
 
-**What the checks taught us.** The class-weight result ($\operatorname{logit}p_w=\operatorname{logit}q+\log\frac{w_1}{w_0}$) is exact *per point* for a flexible model. A linear logistic model can't represent "the same curve, shifted" unless it is correctly specified, so on the synthetic table the slope also moved (0.0317 → 0.0291 per mm) and the intercept shifted by 3.28 rather than 3.23. The check uses a 5% tolerance and the report says "almost exactly". Rerun on the real table and quote that number, not the synthetic one.
+**What the checks taught us.** The class-weight result ($\operatorname{logit}p_w=\operatorname{logit}q+\log\frac{w_1}{w_0}$) is exact *per point* for a flexible model. A linear logistic model can't represent "the same curve, shifted" unless it is correctly specified, so on the real table the slope also moved (0.0315 → 0.0357 per mm) and the intercept shifted by 2.67 rather than 2.80. The check uses a 5% tolerance and the report explains the gap.
+
+**The checks also caught a mistake of ours.** We first expected a balanced model's average prediction to be 0.5. On the real table it was 0.43, and the check failed. Redoing Step 5 with weights shows that the *weighted* mean is exactly 0.5, not the plain mean. The derivation was right; our reading of it was wrong.
 
 The default L2 penalty (`C=1`) breaks the base-rate identity slightly, so the identity is checked on an unpenalised fit, while the models themselves keep L2.
 
 ## For the capstone
-Run `python src/derivation_checks.py` after the real table is in `data/processed/`. It exits non-zero if any step fails, so it can also run in review.
+`python src/derivation_checks.py` passes 15 of 15 on the real table (4 Dec 2026). It exits non-zero if any step fails, so a reviewer can run it.
 
 ## Related
 - [Scorer tests catch what metrics miss](scorer-tests-catch-what-metrics-miss.md)

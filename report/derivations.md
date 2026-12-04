@@ -6,7 +6,7 @@ We derive the two methods our models are built from: **logistic regression** (a 
 
 **Notation.** One row $i$ is one region-week (decision 0003). $y_i=1$ if at least one flood was reported in that region that week, else 0. $x_i$ is the feature vector, with a leading 1 for the intercept. $n$ is the number of training rows (2015–2022). The training base rate is $\pi=\frac1n\sum_i y_i=5.74\%$ (decision 0007).
 
-> **Numbers marked ⟨real⟩** come from running `python src/derivation_checks.py` on the real `table.parquet`. Fill them in from the CSV; don't copy them from the synthetic run.
+> **Every number below** comes from `python src/derivation_checks.py` on the real `table.parquet` (6,672 training region-weeks, 383 flood weeks; 15 of 15 checks pass), saved in `learnings/tables/w07_derivation_checks.csv`.
 
 ---
 
@@ -20,7 +20,7 @@ $$p_i=\frac{e^{z_i}}{1+e^{z_i}}=\sigma(z_i),\qquad \sigma'(z)=\sigma(z)\,(1-\sig
 
 **What a coefficient means.** If $x_j$ goes up by 1 and everything else stays the same, $z$ goes up by $\beta_j$, so the odds $p/(1-p)$ are **multiplied by $e^{\beta_j}$**.
 
-*Flood example.* We fit $\text{logit}\,p=\beta_0+\beta_1\cdot\texttt{rain\_7d\_mm}$ on 2015–2022 (illustration only: the W05/W06 models use log-scaled, standardised features). We get $\beta_1=$ ⟨real⟩ per mm. So **each extra 10 mm of rain in the 7 days before Monday multiplies the odds of a reported flood that week by $e^{10\beta_1}=$ ⟨real⟩**. That's odds, not probability: at the low base rate, odds and probability are close, so a region that goes from 0 mm to 50 mm moves from $p=$ ⟨real⟩ to ⟨real⟩.
+*Flood example.* We fit $\text{logit}\,p=\beta_0+\beta_1\cdot\texttt{rain\_7d\_mm}$ on 2015–2022 (illustration only: the W05/W06 models use log-scaled, standardised features). We get $\beta_0=-3.78$ and $\beta_1=0.0315$ per mm. So **each extra 10 mm of rain in the 7 days before Monday multiplies the odds of a reported flood that week by $e^{10\times0.0315}=1.37$**, i.e. 37% higher odds. That's odds, not probability, and the effect multiplies: 50 mm multiplies the odds by $1.37^5\approx4.8$. A region-week moves from $p=2.2\%$ after a dry week (0 mm) to $p=9.9\%$ after 50 mm.
 
 ### Step 2. The likelihood
 Each $y_i$ is a Bernoulli outcome: $P(y_i\mid x_i)=p_i^{y_i}(1-p_i)^{1-y_i}$. This is $p_i$ if a flood was reported and $1-p_i$ if not. Treating the rows as independent:
@@ -44,7 +44,7 @@ Each row pushes $\beta$ in the direction of its features, in proportion to its e
 ### Step 5. The fitted model reproduces the base rate
 At the optimum the gradient is zero, so $X^T(y-\hat p)=0$. The first column of $X$ is all ones, so that row reads $\sum_i\hat p_i=\sum_iy_i$, or
 $$\frac1n\sum_i\hat p_i=\pi .$$
-An unweighted logistic model with an intercept predicts, on average, exactly the training flood rate. *Check:* mean $\hat p$ = ⟨real⟩ vs $\pi=$ ⟨real⟩.
+An unweighted logistic model with an intercept predicts, on average, exactly the training flood rate. *Check:* mean $\hat p=0.0574=\pi$, equal to 7 decimal places.
 
 ### Step 6. No closed form, but convex
 $\beta$ sits inside $\sigma$, so setting the gradient to zero can't be solved by algebra. We solve it numerically. Differentiating again gives the Hessian
@@ -65,7 +65,8 @@ Weighting adds the **same constant** to every log-odds. scikit-learn's `class_we
 
 What this means for us:
 - The **ranking** of region-weeks doesn't change, because adding a constant keeps the order. So PR-AUC and recall@3 are almost unaffected.
-- The **probabilities** are inflated: a balanced model's average prediction is near 50%, not 5.7%. *Check:* the intercept shifts by ⟨real⟩ vs the predicted 2.80, and subtracting 2.80 brings the mean back to ⟨real⟩.
+- The **probabilities** are inflated. Repeating Step 5 with weights gives $\sum_iw_i(y_i-p_i)=0$. Balanced weights give each class half the total weight, so the *weighted* mean prediction is exactly 50%. *Check:* weighted mean 0.500; the plain mean is 42.8%, seven times the real 5.7% base rate.
+- *Check:* the intercept shifts by 2.67, close to the predicted 2.80 but not equal. The shift is exact for a model flexible enough to fit $q$ at every point. A straight-line log-odds model can't, so the slope moves too (0.0315 → 0.0357 per mm). Subtracting 2.80 brings the mean prediction back to 6.0% (true base rate 5.7%).
 - The dashboard shows probabilities to NADMO staff, and the cost-based cutoff $p>C_{FP}/(C_{FP}+C_{FN})$ assumes true probabilities. So any weighted model must be recalibrated on 2023 before display. The same holds for LightGBM's `scale_pos_weight`.
 
 ---
@@ -93,7 +94,7 @@ The split isolates a group with a 15% flood rate, eight times the parent's 1.8%.
 
 *Why Gini is strictly better here:* Gini and entropy are strictly concave in $p$, so any split that changes the children's flood shares lowers weighted impurity (Jensen's inequality). Error rate is piecewise linear, so it's flat whenever both children stay on the same side of 50%.
 
-*Flood example.* On the training years, the best single Gini split on `rain_7d_mm` is at ⟨real⟩ mm. Weeks above it have a flood rate of ⟨real⟩ vs ⟨real⟩ below. Our own split search matches scikit-learn's depth-1 tree for both Gini and entropy.
+*Flood example.* On the training years, the best single Gini split on `rain_7d_mm` is at **68.2 mm**. The 309 region-weeks above it have a flood rate of **24.6%**, against 4.8% for the 6,363 below: five times higher. The best entropy split is at a different cut (21.3 mm): the two criteria weigh the children differently, so they need not agree on the threshold. Our own split search matches scikit-learn's depth-1 tree for both Gini and entropy.
 
 ### Step 4. Stopping and pruning
 A fully grown tree memorises the training data. Cost-complexity pruning picks the subtree $T$ minimising
