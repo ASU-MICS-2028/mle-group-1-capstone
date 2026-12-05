@@ -1,0 +1,18 @@
+# AGENTS.md rule 9: teammates' PRs don't edit shared files; Joseph updates them after merge.
+name: shared files
+on: pull_request
+jobs:
+  check:
+    if: github.event.pull_request.user.login != 'josetseph'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: No README, index or results-index edits
+        run: |
+          bad=$(git diff --name-only ${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }} \
+                | grep -E '(^|/)README\.md$|^learnings/results_index\.md$' | grep -v '^data/README\.md$' || true)
+          if [ -n "$bad" ]; then
+            echo "This PR edits shared files (AGENTS.md rule 9). Undo these; Joseph updates them after merge:"
+            echo "$bad"; exit 1
+          fi
