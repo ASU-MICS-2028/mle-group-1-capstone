@@ -14,4 +14,4 @@ due: ongoing
 ## Steps
 - [x] First pass, drafted with AI from lecture transcripts, slides and the Prosit 1–2 repos (see change 0001)
 - [ ] **Each member reads the notes for their workstream and fixes anything wrong.** The AI drafts are unchecked until a human has read them.
-- [ ] Add a note each time we learn something (`learnings/`) or meet a new concept (`knowledge/`), and add its line to the index.
+- [ ] Add a note each time we learn something (`learnings/`) or meet a new concept (`knowledge/`), and Joseph adds its line to the index after merge.
