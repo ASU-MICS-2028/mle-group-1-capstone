@@ -6,7 +6,7 @@ sources: [Ghansah B et al. (2021), Mapping flood prone and hazards areas in rura
 ---
 # Nasia watershed flood mapping with a random forest (Ghansah et al. 2021)
 
-> **Read in full:** not yet (Liza). Checked so far: citation and abstract (4 Dec 2026). Open PDF: https://orca.cardiff.ac.uk/150061/1/23311916.2021.pdf
+> **Read in full:** not yet by Liza. Claude Code could reach only the abstract (the full text is paywalled or blocked to automated access; 5 Dec 2026). Open PDF: https://orca.cardiff.ac.uk/150061/1/23311916.2021.pdf
 
 **What they did.** They classified Landsat 7 and 8 imagery of the Nasia watershed (Northern and North East regions) with a **random forest**, mapped where water appeared in flood seasons, and compared this with a water index (MNDWI).
 

@@ -6,7 +6,7 @@ sources: [Obeng Junior J et al. (2026), data deposit for "Evaluating the reliabi
 ---
 # Groundsource misses remote floods in West Africa (Obeng Junior et al. 2026)
 
-> **Read in full:** not yet (Liza). We have read only the **data deposit** (its README and per-country recall table, 4 Dec 2026). We found no published paper or preprint. Cite it as a dataset/manuscript, and search again before the final report. The author list differs between the Zenodo page (Yuan, Huang, Liu) and the README (Yuan, Chen, Huang).
+> **Read:** Liza, 5 Dec 2026 (the data deposit). We have read only the **data deposit** (its README and per-country recall table, 4 Dec 2026). We found no published paper or preprint. Cite it as a dataset/manuscript, and search again before the final report. The author list differs between the Zenodo page (Yuan, Huang, Liu) and the README (Yuan, Chen, Huang).
 
 **What they did.** For 15 West African countries, 2018–2025, they took **171 verified floods from GDACS** and asked whether Groundsource recorded each one. Their main rule counts a match within 50 km and ±3 days.
 

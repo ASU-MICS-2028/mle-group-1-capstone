@@ -6,7 +6,7 @@ sources: [Roberts DR et al. (2017), Cross-validation strategies for data with te
 ---
 # Blocked cross-validation for structured data (Roberts et al. 2017)
 
-> **Read in full:** not yet (Liza). Checked so far: citation and abstract (4 Dec 2026). Open PDF: https://www.biometrie.uni-freiburg.de/mitarbeiter/dormann/roberts-et-al-2017-ecography.pdf
+> **Read:** Liza, 5 Dec 2026. Claims below also checked against the full text by Claude Code (5 Dec). Key quotes: random CV on structured data results in "serious underestimation of predictive error"; blocking "may also unwittingly induce extrapolations … thus overestimating interpolation errors"; "We recommend that block cross-validation be used wherever dependence structures exist in a dataset, even if no correlation structure is visible in the fitted model residuals". Open PDF: https://www.biometrie.uni-freiburg.de/mitarbeiter/dormann/roberts-et-al-2017-ecography.pdf
 
 **Claim.** When rows are linked in time, space or by group, random cross-validation puts near-copies of a test row in training. It then **underestimates prediction error**. The links persist in the model's residuals even when they don't show, and even with mixed or autoregressive models. The authors recommend **blocking**: hold out whole time periods, areas or groups.
 

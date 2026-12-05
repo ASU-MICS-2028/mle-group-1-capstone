@@ -6,7 +6,7 @@ sources: [Saito T, Rehmsmeier M (2015), The precision-recall plot is more inform
 ---
 # Precision-recall beats ROC on imbalanced data (Saito & Rehmsmeier 2015)
 
-> **Read in full:** not yet (Liza). Checked so far: citation and abstract (4 Dec 2026).
+> **Read:** Liza, 5 Dec 2026.
 
 **Claim.** With many more negatives than positives, a ROC curve can look good while most alerts are false. ROC's x-axis (the false-positive rate) divides by the huge number of negatives, so many false alarms still look like a small rate. Precision ("of the alerts, how many were real?") shows the problem directly. Their simulations and a literature analysis support this.
 
