@@ -15,10 +15,11 @@
 
 <!-- index: generated from each note's frontmatter; edit the notes, not this table -->
 
-## Lessons: what to repeat or avoid (17)
+## Lessons: what to repeat or avoid (18)
 
 | Note | In one line |
 |---|---|
+| [A setting tuned on one year can break on other years](a-setting-tuned-on-one-year-can-break-on-others.md) | The best 2023 setting for logistic + land fell to chance in 2018–19; check a tuned setting on every year |
 | [A time split must respect when labels are known](time-split-must-respect-when-labels-are-known.md) | A time split must train only on outcomes known before the test period starts |
 | [AI drafts must match the house format](ai-drafts-must-match-the-house-format.md) | AI-drafted report and slides had to be rebuilt in Ashesi templates and our own style |
 | [Assert full coverage after a chunked download](assert-full-coverage-after-chunked-downloads.md) | Chunked API pulls can silently skip days; assert the full date range after joining |
@@ -70,9 +71,9 @@
 | [Data gaps moved decisions more than models](data-gaps-moved-decisions-more-than-models.md) | Swapping models barely changed the answer; one coarse input swapped four of ten |
 | [Features that encode the period hurt on the future](features-that-encode-the-period-hurt-on-the-future.md) | Calendar and slow macro features learn which period a row came from, not risk |
 | [Hiding a column does not hide the group](hiding-a-column-does-not-hide-the-group.md) | Dropping a sensitive column rarely removes the group; other features act as proxies |
+| [Land features help only when the region is unseen](land-features-help-only-unseen-regions.md) | Land features added nothing on 2023 but lifted tree models by ~0.04 PR-AUC when predicting an unseen region |
 | [Large polygons drive most of the label disagreement](large-polygons-drive-label-disagreement.md) | Label-rule choices barely matter, except big polygons under an "any region touched" rule |
 | [Leaky features top the leaderboard](leaky-features-top-the-leaderboard.md) | When many configurations are compared, the top scorers are usually the leaky ones |
-| [Public sources corroborate some flood labels](public-sources-corroborate-some-flood-labels.md) | Public sources corroborated some flood labels and left most sampled records unclear |
 | [Scorer tests catch what metrics miss](scorer-tests-catch-what-metrics-miss.md) | Unit tests on the deployed scorer found gaps that aggregate metrics never showed |
 | [Shuffled validation inflates scores](shuffled-validation-inflates-scores.md) | Shuffled splits overstate scores, most for flexible models that memorise units |
 | [Simple models held up better over time](simple-models-held-up-better-over-time.md) | On future data, regularised logistic regression beat random forest and LightGBM |
