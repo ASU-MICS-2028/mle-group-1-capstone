@@ -1,0 +1,5 @@
+model,eval,n,positives,base_rate,pr_auc_weather,pr_auc_weather_land,pr_auc_gain,pr_auc_gain_lo,pr_auc_gain_hi,recall_at_3_weather,recall_at_3_weather_land,recall_at_3_gain,recall_at_3_gain_lo,recall_at_3_gain_hi
+logistic,tune_2023,832,91,0.1094,0.3855,0.3832,-0.0023,-0.0752,0.0694,0.4505,0.4615,0.011,-0.069,0.0921
+random_forest,tune_2023,832,91,0.1094,0.2802,0.2644,-0.0157,-0.0567,0.0299,0.3956,0.3626,-0.033,-0.1122,0.051
+lightgbm,tune_2023,832,91,0.1094,0.3001,0.2754,-0.0247,-0.0901,0.04,0.4066,0.3956,-0.011,-0.0753,0.0564
+svm,tune_2023,832,91,0.1094,0.277,0.2656,-0.0114,-0.0281,0.0034,0.3407,0.3516,0.011,0.0,0.037
