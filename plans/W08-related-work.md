@@ -2,7 +2,7 @@
 workstream: W08
 issue: "#9"
 owner: Liza (@lnaikins)
-status: In review
+status: Done
 needs: none
 due: 2026-12-04
 ---
