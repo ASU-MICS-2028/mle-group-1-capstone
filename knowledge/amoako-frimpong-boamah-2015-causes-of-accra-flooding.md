@@ -6,11 +6,12 @@ sources: [Amoako C, Frimpong Boamah E (2015), The three-dimensional causes of fl
 ---
 # Three-dimensional causes of flooding in Accra (Amoako & Frimpong Boamah 2015)
 
+> **Not cited in the report** (cut 6 Dec 2026: no full text available). Kept as background.
 > **Read in full:** not yet by Liza. Claude Code could reach only the abstract (the full text is paywalled or blocked to automated access; 5 Dec 2026). Our older notes say 2014 (the online date).
 
 **What they did.** Document review, institutional consultations and key-informant interviews in Accra.
 
-**What they found.** The abstract says the causes fall into "three broad but interrelated thematic areas"; it doesn't name them, and secondary summaries disagree, so **check the names in the full text before quoting them**. The authors recommend "a comprehensive and integrated approach to flood management that takes into consideration the peculiarities of local physical, social, and political conditions".
+**What they found.** The abstract says the causes fall into "three broad but interrelated thematic areas"; it doesn't name them, and secondary summaries disagree, so **check the names in the full text before quoting them**. A summary page from Frimpong Boamah's university (University at Buffalo) lists them as urbanisation and slum development; rainfall intensity and poor runoff management; and the actual and perceived effects of climate change. The authors recommend "a comprehensive and integrated approach to flood management that takes into consideration the peculiarities of local physical, social, and political conditions".
 
 **Critique.** It's a qualitative synthesis with no measured relationship between rain and floods.
 

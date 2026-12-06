@@ -6,6 +6,7 @@ sources: [Amoako C, Inkoom DKB (2018), The production of flood vulnerability in 
 ---
 # Informal urbanisation produces flood vulnerability in Accra (Amoako & Inkoom 2018)
 
+> **Cited in the report for its abstract-level argument only.** Amoako's open PhD thesis covers the same fieldwork (Agbogbloshie, Old Fadama, Glefe): https://bridges.monash.edu/articles/thesis/Flood_vulnerability_and_responses_in_urban_informal_communities_in_Accra_Ghana/4711564/1
 > **Read in full:** not yet by Liza. Claude Code couldn't reach even the abstract (the publisher blocked access, 5 Dec 2026). What follows comes from abstract-level search summaries, so check it before quoting. Our older notes say 2017 (the online date); the issue is 2018.
 
 **What they did.** Qualitative fieldwork in informal communities in Accra: focus groups, interviews with flood victims, and talks with institutions.

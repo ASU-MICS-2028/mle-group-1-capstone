@@ -23,7 +23,7 @@ due: 2026-12-04
 
 ## Steps
 - [x] Citations and abstracts verified; three years corrected (4 Dec).
-- [ ] **Read each paper in full** before citing it. Liza: done for Groundsource, Obeng Junior, Roberts, Saito (5 Dec), Nearing and Alfieri (6 Dec). To do: Forson, Ghansah, Amoako ×2 (library access needed). Each source note shows its status.
+- [ ] **Read each paper in full** before citing it. Liza: done for Groundsource, Obeng Junior, Roberts, Saito (5 Dec), Nearing and Alfieri (6 Dec). Ghansah: in progress (6 Dec). Forson and Amoako & Frimpong Boamah were cut from §3 (no full text); Amoako & Inkoom is cited for its abstract only. Each source note shows its status.
 - [x] Check novelty: search for existing uses of Groundsource in Ghana or West Africa. Found an audit (Obeng Junior et al. 2026), no forecasting use; see the [learning](../learnings/search-for-audits-of-your-label-source-before-claiming-novelty.md).
 - [x] Output: the notes, plus `report/related_work.md` (draft).
 
