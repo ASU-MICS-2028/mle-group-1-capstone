@@ -64,7 +64,7 @@ $$w_1q(1-p)=w_0(1-q)p\;\Longrightarrow\;\operatorname{logit}(p)=\operatorname{lo
 Weighting adds the **same constant** to every log-odds. scikit-learn's `class_weight="balanced"` sets $w_c=n/(2n_c)$, so $w_1/w_0=(1-\pi)/\pi$. With $\pi=5.74\%$ that is $16.4$, and $\log 16.4=2.80$.
 
 What this means for us:
-- The **ranking** of region-weeks doesn't change, because adding a constant keeps the order. So PR-AUC and recall@3 are almost unaffected.
+- The **ranking** of region-weeks changes little. Adding the same constant to every log-odds would keep the order exactly, but a linear model can't shift by a pure constant, so its coefficients move too (our check: the `rain_7d_mm` slope went from 0.0315 to 0.0357 per mm). With several features, the coefficients move by different amounts and some region-weeks can swap places. So PR-AUC and recall@3 change only a little.
 - The **probabilities** are inflated. Repeating Step 5 with weights gives $\sum_iw_i(y_i-p_i)=0$. Balanced weights give each class half the total weight, so the *weighted* mean prediction is exactly 50%. *Check:* weighted mean 0.500; the plain mean is 42.8%, seven times the real 5.7% base rate.
 - *Check:* the intercept shifts by 2.67, close to the predicted 2.80 but not equal. The shift is exact for a model flexible enough to fit $q$ at every point. A straight-line log-odds model can't, so the slope moves too (0.0315 → 0.0357 per mm). Subtracting 2.80 brings the mean prediction back to 6.0% (true base rate 5.7%).
 - The dashboard shows probabilities to NADMO staff, and the cost-based cutoff $p>C_{FP}/(C_{FP}+C_{FN})$ assumes true probabilities. So any weighted model must be recalibrated on 2023 before display. The same holds for LightGBM's `scale_pos_weight`.
