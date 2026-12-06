@@ -6,13 +6,15 @@ sources: [Ghansah B et al. (2021), Mapping flood prone and hazards areas in rura
 ---
 # Nasia watershed flood mapping with a random forest (Ghansah et al. 2021)
 
-> **Read in full:** not yet by Liza. Claude Code could reach only the abstract (the full text is paywalled or blocked to automated access; 5 Dec 2026). Open PDF: https://orca.cardiff.ac.uk/150061/1/23311916.2021.pdf
+> **Read:** Liza, 6 Dec 2026. Open PDF: https://orca.cardiff.ac.uk/150061/1/23311916.2021.pdf
 
 **What they did.** They classified Landsat 7 and 8 imagery of the Nasia watershed (Northern and North East regions) with a **random forest**, mapped where water appeared in flood seasons, and compared this with a water index (MNDWI).
 
 **What they found.** About 419 km² floods every 2–3 years, and about 690 km² every 7–10 years in extreme events. Land-cover accuracy was 92.3% (kappa 0.9). The random forest beat MNDWI. Farmland and the Nasia community lie in the hazard zone.
 
-**Critique.** Like Forson et al., it's a static hazard map for one watershed. The accuracy reported is land-cover classification accuracy, not flood prediction skill. Rural northern floods are exactly the ones that news-derived labels under-record (Obeng Junior et al. 2026), so satellite mapping and our news labels see different floods.
+**When floods come (their description).** Floods peak at the height of the rainy season, in August and September. The rains normally run from May to October but have become less predictable, sometimes starting only in late June or July. Main cause: heavy rain makes rivers overflow or dams fail; poor drainage and building in waterways make it worse.
+
+**Critique.** It's a static hazard map for one watershed. It describes the flood season but can't say which week a flood will come. The 92.3% accuracy is for **land-cover classification**, not flood prediction skill (confirmed on reading). Rural northern floods are exactly the ones that news-derived labels under-record (Obeng Junior et al. 2026), so satellite mapping and our news labels see different floods.
 
 ## For the capstone
 This is an example of a random forest used for flood work in Ghana, supporting it as one of our four models. It also gives a reason the northern regions need separate reporting: our labels are thin there while satellites see real flooding.
