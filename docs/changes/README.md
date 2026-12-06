@@ -15,3 +15,4 @@ One file per change (usually one per PR). Each records **what** changed, **who**
 | [0011](0011-derivations.md) | Derivations for the report (LO3), with numeric checks | #8 | Liza | 2026-12-04 |
 | [0012](0012-related-work.md) | Related work (LO7): nine source notes and the section draft | #9 | Liza | 2026-12-04 |
 | [0013](0013-model-comparison.md) | Four models on 2023, with and without land features | #7 | Alice | 2026-12-04 |
+| [0014](0014-land-change-addon.md) | Land-change add-on (W14): no value beyond rain | #15 | Joseph | 2026-12-06 |
