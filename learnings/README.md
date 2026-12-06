@@ -15,7 +15,7 @@
 
 <!-- index: generated from each note's frontmatter; edit the notes, not this table -->
 
-## Lessons: what to repeat or avoid (18)
+## Lessons: what to repeat or avoid (19)
 
 | Note | In one line |
 |---|---|
@@ -35,6 +35,7 @@
 | [Rank on the upper bound under uncertainty](rank-on-the-upper-bound-under-uncertainty.md) | When data is thin and stakes are high, rank on the upper bound so doubt favours the vulnerable |
 | [Recall at an alert budget has a chance level](recall-at-k-has-a-chance-level.md) | Recall@top-3 of 16 regions is 19% by pure chance; always quote it beside that |
 | [Report the named subgroup separately](report-the-named-subgroup-separately.md) | When the brief names a subgroup, give its own number, not a table of every group |
+| [Search for audits of your label source before claiming novelty](search-for-audits-of-your-label-source-before-claiming-novelty.md) | A novelty search found Groundsource already audited in West Africa, which narrowed our claim and backed our caveat |
 | [Source or stress-test every assumed number](source-or-stress-test-every-assumed-number.md) | An unsourced planning number costs marks; measure it, cite it, or show sensitivity |
 | [Stratify and group the split](stratify-and-group-the-split.md) | A split can be grouped by cluster and still lose marks if it isn't stratified |
 
