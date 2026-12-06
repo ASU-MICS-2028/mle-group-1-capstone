@@ -7,7 +7,7 @@ owner: Liza
 # 0012 · Related work (LO7): nine source notes and the section draft
 
 ## What we did
-- Nine `source` notes in `knowledge/`, one per paper. Each gives what the paper did, what it found, a critique, and how it applies to us, and each is marked **not yet read in full** until Liza reads it.
+- Nine `source` notes in `knowledge/`, one per paper. Each gives what the paper did, what it found, a critique, and how it applies to us, plus a line saying who read it. Liza read seven of them in full (5–6 Dec).
 - `report/related_work.md`: §3 draft tying six choices to the literature (scope vs river forecasting, static features, land/exposure features, news labels, time-blocked validation, PR-AUC), with a choice table, references and a search log.
 - Novelty check: found an independent audit of Groundsource in West Africa (Obeng Junior et al. 2026; Ghana recall 19/24 within 50 km; capture depends on urbanness). We found no use of Groundsource as a forecasting label in Ghana. Added this to the Groundsource and existing-tools notes.
 - 5 Dec: recorded reading status per note (Liza read four; Claude checked full texts of Roberts, Nearing and Alfieri, and only abstracts of the rest). Fixed two errors found that way: Forson's nine factors, and unverified names for Amoako & Frimpong Boamah's three dimensions. Added GloFAS details (0.1° grid, upstream area > 4,000 km²).
@@ -23,9 +23,9 @@ owner: Liza
 ## AI use
 | Part | Tool | What the AI did | What the human checked |
 |---|---|---|---|
-| Literature search | Claude Code (web search, web-fetch agent) | Verified citations and abstracts; found the West Africa audit; downloaded its per-country recall table (aggregate, public) | Liza: open each paper, confirm the claims in each note, then clear "not yet read in full" |
+| Literature search | Claude Code (web search, web-fetch agent) | Verified citations and abstracts; found the West Africa audit; downloaded its per-country recall table (aggregate, public) | Liza read the seven cited papers in full and checked each note against them |
 | Full-text check (5 Dec) | Claude Code (web-fetch agents, PDF text) | Checked note claims against the full texts it could reach; flagged the rest as abstract-only | Liza: read Groundsource, Obeng Junior, Roberts and Saito herself |
-| Source notes and §3 draft | Claude Code | Drafted the notes, the critiques and `report/related_work.md` | Liza: rewrite in her own words for the report; be able to defend each critique without notes |
+| Source notes and §3 draft | Claude Code | Drafted the notes, the critiques and `report/related_work.md` | Liza read the papers, corrected the Ghansah note from her own reading, and decided which papers to cut |
 
 No project data rows were shown to the AI tool.
 
