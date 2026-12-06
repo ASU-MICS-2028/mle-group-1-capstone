@@ -19,6 +19,7 @@
 
 | Note | In one line |
 |---|---|
+| [A setting tuned on one year can break on other years](a-setting-tuned-on-one-year-can-break-on-others.md) | The best 2023 setting for logistic + land fell to chance in 2018–19; check a tuned setting on every year |
 | [A time split must respect when labels are known](time-split-must-respect-when-labels-are-known.md) | A time split must train only on outcomes known before the test period starts |
 | [AI drafts must match the house format](ai-drafts-must-match-the-house-format.md) | AI-drafted report and slides had to be rebuilt in Ashesi templates and our own style |
 | [Assert full coverage after a chunked download](assert-full-coverage-after-chunked-downloads.md) | Chunked API pulls can silently skip days; assert the full date range after joining |
@@ -34,16 +35,16 @@
 | [Rank on the upper bound under uncertainty](rank-on-the-upper-bound-under-uncertainty.md) | When data is thin and stakes are high, rank on the upper bound so doubt favours the vulnerable |
 | [Recall at an alert budget has a chance level](recall-at-k-has-a-chance-level.md) | Recall@top-3 of 16 regions is 19% by pure chance; always quote it beside that |
 | [Report the named subgroup separately](report-the-named-subgroup-separately.md) | When the brief names a subgroup, give its own number, not a table of every group |
-| [Search for audits of your label source before claiming novelty](search-for-audits-of-your-label-source-before-claiming-novelty.md) | A novelty search found Groundsource already audited in West Africa, which narrowed our claim and backed our caveat |
 | [Source or stress-test every assumed number](source-or-stress-test-every-assumed-number.md) | An unsourced planning number costs marks; measure it, cite it, or show sensitivity |
 | [Stratify and group the split](stratify-and-group-the-split.md) | A split can be grouped by cluster and still lose marks if it isn't stratified |
 
-## Procedures: how-tos that worked (16)
+## Procedures: how-tos that worked (17)
 
 | Note | In one line |
 |---|---|
 | [Audit leaks by building the cheating version](audit-leaks-by-building-the-cheating-version.md) | Quantify each suspected leak by scoring a leaky and a clean model on one test set |
 | [Check domain shift with a domain classifier](check-domain-shift-with-a-domain-classifier.md) | Train a classifier to tell old from new data; high AUC means expect transfer failure |
+| [Check each derivation step against the library](check-each-derivation-step-against-the-library.md) | Turn each derivation step into a numeric check against scikit-learn before it goes in the report |
 | [Defend every number without AI](defend-every-number-without-ai.md) | Work in small explained steps and keep a panel Q&A sheet so anyone can defend any number |
 | [Derive the cut-off from a cost matrix](derive-the-cutoff-from-a-cost-matrix.md) | Set the decision threshold from the costs of each error, then stress-test the costs |
 | [Faithful reason codes from a linear model](faithful-reason-codes-from-a-linear-model.md) | For a logistic model, weight × (value − reference) gives exact, checkable reasons |
@@ -59,7 +60,7 @@
 | [Test every diverging path in a table](test-every-diverging-path-in-a-table.md) | Where two reasonable choices exist, run both and pick with numbers in a saved table |
 | [Write pass rules before the stress test](write-pass-rules-before-the-stress-test.md) | Fix what counts as a pass before running stress tests, and report partial passes honestly |
 
-## Results worth remembering (13)
+## Results worth remembering (14)
 
 | Note | In one line |
 |---|---|
@@ -70,6 +71,7 @@
 | [Data gaps moved decisions more than models](data-gaps-moved-decisions-more-than-models.md) | Swapping models barely changed the answer; one coarse input swapped four of ten |
 | [Features that encode the period hurt on the future](features-that-encode-the-period-hurt-on-the-future.md) | Calendar and slow macro features learn which period a row came from, not risk |
 | [Hiding a column does not hide the group](hiding-a-column-does-not-hide-the-group.md) | Dropping a sensitive column rarely removes the group; other features act as proxies |
+| [Land features help only when the region is unseen](land-features-help-only-unseen-regions.md) | Land features added nothing on 2023 but lifted tree models by ~0.04 PR-AUC when predicting an unseen region |
 | [Large polygons drive most of the label disagreement](large-polygons-drive-label-disagreement.md) | Label-rule choices barely matter, except big polygons under an "any region touched" rule |
 | [Leaky features top the leaderboard](leaky-features-top-the-leaderboard.md) | When many configurations are compared, the top scorers are usually the leaky ones |
 | [Scorer tests catch what metrics miss](scorer-tests-catch-what-metrics-miss.md) | Unit tests on the deployed scorer found gaps that aggregate metrics never showed |

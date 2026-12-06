@@ -12,3 +12,5 @@ One file per decision. Copy [`../templates/decision.md`](../templates/decision.m
 | [0006](0006-workstream-owners.md) | Owners: Joseph holds the critical path, the rest drawn at random | Accepted | 2026-11-22 |
 | [0007](0007-label-rule.md) | Label rule: centroid region, start week, keep all polygons | Proposed | 2026-11-23 |
 | [0008](0008-land-features-hold-forward.md) | Land features: hold the last observed value forward, never interpolate | Proposed | 2026-12-03 |
+| [0010](0010-main-model-logistic-regression.md) | Main model: logistic regression, L2, C = 0.001, weather + where/when | Proposed | 2026-12-04 |
+| [0011](0011-land-features-not-in-main-model.md) | Land features: out of the main model; report the unseen-region gain | Proposed | 2026-12-04 |

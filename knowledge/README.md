@@ -78,11 +78,10 @@ Atomic notes (Zettelkasten): one idea per file, written in our own words from th
 | [News label bias](news-label-bias.md) | News-derived labels measure where reporters are as well as where floods are; silence is not "no flood |
 | [Reporting drift](reporting-drift.md) | Rising online news makes later years look floodier; train from 2015, drop the year, validate forward in time |
 
-## Datasets (22)
+## Datasets (15)
 
 | Note | In one line |
 |---|---|
-| [AI river-flood forecasting in ungauged basins (Nearing et al. 2024)](nearing-2024-flood-hub.md) | Nearing et al. 2024 forecast river floods in ungauged basins up to 5 days ahead; Google Flood Hub's model |
 | [CHIRPS rainfall](chirps.md) | CHIRPS — long daily satellite-plus-gauge rainfall record; our main rainfall feature source |
 | [CHIRPS-GEFS rainfall forecasts](chirps-gefs.md) | CHIRPS-GEFS — rainfall forecasts needed for a true forward-looking warning; archive not checked |
 | [Copernicus DEM (GLO-30)](copernicus-dem.md) | Copernicus DEM GLO-30 — 30 m elevation for terrain features |
@@ -93,16 +92,10 @@ Atomic notes (Zettelkasten): one idea per file, written in our own words from th
 | [Ghana boundaries (geoBoundaries and HDX)](geoboundaries.md) | geoBoundaries / HDX — Ghana region and district boundaries used to assign events |
 | [GHSL built-up surface](ghsl-built-up.md) | GHSL built-up surface — built-up area in five-year steps from 1975; our urbanisation feature |
 | [Global Flood Database](global-flood-database.md) | Global Flood Database — satellite-mapped flood extents 2000–2018, our check on news bias |
-| [GloFAS (Alfieri et al. 2013)](alfieri-2013-glofas.md) | GloFAS couples a hydrological model with ensemble weather forecasts to warn of large river floods |
-| [Greater Accra flood susceptibility by frequency ratio (Forson et al. 2023)](forson-2023-greater-accra-frequency-ratio.md) | Forson et al. map Greater Accra flood susceptibility with a frequency ratio from nine factors (AUROC 0.788) |
 | [Groundsource dataset](groundsource-dataset.md) | Groundsource — Google's news-derived global flood events (CC BY 4.0); 2,688 Ghana events, our label source |
-| [Groundsource misses remote floods in West Africa (Obeng Junior et al. 2026)](obeng-junior-2026-groundsource-west-africa-recall.md) | A 2026 West Africa audit finds Groundsource records urban floods and misses remote ones, whatever their severity |
 | [HydroSHEDS](hydrosheds.md) | HydroSHEDS — river networks and catchments for river-density features |
-| [Informal urbanisation produces flood vulnerability in Accra (Amoako & Inkoom 2018)](amoako-inkoom-2018-informal-urbanisation-and-flooding.md) | Amoako & Inkoom argue Accra's flood vulnerability is produced by informal urbanisation, not rain alone |
 | [JRC Global Surface Water](jrc-global-surface-water.md) | JRC Global Surface Water — where water has occurred, 1984–2021, from Landsat |
-| [Nasia watershed flood mapping with a random forest (Ghansah et al. 2021)](ghansah-2021-nasia-random-forest.md) | Ghansah et al. map flood-prone land in the Nasia watershed from Landsat with a random forest |
 | [OpenStreetMap](openstreetmap.md) | OpenStreetMap — roads, drains and health facilities under ODbL, for an exposure layer |
-| [Three-dimensional causes of flooding in Accra (Amoako & Frimpong Boamah 2015)](amoako-frimpong-boamah-2015-causes-of-accra-flooding.md) | Amoako & Frimpong Boamah group Accra's flood causes into physical, socio-economic and political dimensions |
 | [WorldPop](worldpop.md) | WorldPop — 100 m gridded population 2000–2021 (CC BY 4.0) |
 
 ## Derivations (LO3) (10)
@@ -137,11 +130,10 @@ Atomic notes (Zettelkasten): one idea per file, written in our own words from th
 | [Recommend a policy, not just a model](recommend-a-policy-not-just-a-model.md) | Turn model output into an action plan that works for real people, not the strictest metric-optimal rule. |
 | [Sampling bias](sampling-bias.md) | Selection, coverage and non-response bias do not shrink with more data; ask who is missing. |
 
-## Leakage, splitting and validation (13)
+## Leakage, splitting and validation (12)
 
 | Note | In one line |
 |---|---|
-| [Blocked cross-validation for structured data (Roberts et al. 2017)](roberts-2017-blocked-cross-validation.md) | Roberts et al. 2017 show random CV underestimates error on structured data; block by time or space |
 | [Calibrate on held-out data and keep raw scores](calibrate-on-held-out-data-and-keep-raw-scores.md) | Fit probability calibration on a separate held-out set, and store the uncalibrated scores too. |
 | [Cross-validation evaluates the algorithm, not the model](cross-validation-evaluates-the-algorithm.md) | A cross-validation score rates a learning procedure and its settings, not one particular fitted model. |
 | [Data leakage](data-leakage.md) | Leakage is information unavailable at prediction time sneaking into training, inflating scores. |
@@ -155,7 +147,7 @@ Atomic notes (Zettelkasten): one idea per file, written in our own words from th
 | [Temporal leakage](temporal-leakage.md) | Temporal leakage is using information from after the prediction time to predict earlier events. |
 | [Train-test contamination](train-test-contamination.md) | Computing preprocessing statistics on all data before splitting lets the test set leak in. |
 
-## Evaluation, metrics and uncertainty (19)
+## Evaluation, metrics and uncertainty (18)
 
 | Note | In one line |
 |---|---|
@@ -171,7 +163,6 @@ Atomic notes (Zettelkasten): one idea per file, written in our own words from th
 | [Generalisation](generalisation.md) | A model is only useful if it works on new data, not just the data it trained on. |
 | [Mean squared error (MSE)](mean-squared-error.md) | MSE averages the squared gaps between predictions and true values; squaring punishes big errors more. |
 | [Precision and recall](precision-and-recall.md) | Precision asks how many alarms were real; recall asks how many real cases were caught. |
-| [Precision-recall beats ROC on imbalanced data (Saito & Rehmsmeier 2015)](saito-rehmsmeier-2015-precision-recall.md) | Saito & Rehmsmeier 2015 show precision-recall plots are more informative than ROC on imbalanced data |
 | [Precision-recall curve and PR-AUC](precision-recall-auc.md) | PR-AUC summarises the precision-recall trade-off over all thresholds; the honest ranking metric for rare events. |
 | [Probability calibration](probability-calibration.md) | A model is calibrated when its predicted probabilities match how often the event really happens. |
 | [RMSE and MAE](rmse-and-mae.md) | RMSE and MAE report regression error in the target's own units; RMSE weights big errors more. |

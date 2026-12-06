@@ -12,7 +12,7 @@ ICS553 Final Capstone (40% of the course), MLE Group 1: Alice, Germain, Joseph, 
 
 ## The system: issues → plans → changes, decisions, learnings
 
-| Thing | Where | One file per… | Index |
+| Thing | Where | One file per… | Index (Joseph updates it after merge) |
 |---|---|---|---|
 | **Task** | GitHub issue + `plans/WNN-<slug>.md` | workstream/task | [`plans/README.md`](plans/README.md) |
 | **Decision** | `docs/decisions/NNNN-<slug>.md` | decision | [`docs/decisions/README.md`](docs/decisions/README.md) |
@@ -26,12 +26,13 @@ Templates for each are in [`docs/templates/`](docs/templates/).
 ## The working rules
 1. **Every task is a GitHub issue with a plan file.** The plan (`plans/WNN-*.md`) is the source of truth: the goal, inputs, the exact outputs others rely on, steps, and done-when. The issue links it, tracks the checklist and is where we discuss. No work without an issue.
 2. **Workstreams don't wait on each other.** Each plan states what it `needs`. If it needs another stream's output, it builds against the **shared contract** ([decision 0003](docs/decisions/0003-region-week-table-contract.md)) using the synthetic table until the real one lands. Waiting is allowed only where a plan says so explicitly.
-3. **Every change gets a change file, and the change file records AI use.** Copy [`docs/templates/change.md`](docs/templates/change.md), take the next number, and add a row to the index. It says what we did, which files changed and who was in charge. It also has the **AI-use table**: which part, which tool, what the AI did, and what the human checked. These files feed the report's AI declaration and the contribution statements.
+3. **Every change gets a change file, and the change file records AI use.** Copy [`docs/templates/change.md`](docs/templates/change.md) and take the next number. It says what we did, which files changed and who was in charge. It also has the **AI-use table**: which part, which tool, what the AI did, and what the human checked. These files feed the report's AI declaration and the contribution statements.
 4. **Every decision gets its own decision file.** Whenever there's more than one reasonable way to do something, try them, put the numbers in a table and choose using the numbers. Never reopen a decision silently: write a new one that replaces it.
-5. **Notes are atomic (Zettelkasten).** One idea per file, a kebab-case name after the idea, a `summary:` line in the frontmatter, and relative links to related notes. Each folder's `README.md` is the index (the "map of content"). Add a line there whenever you add a note.
+5. **Notes are atomic (Zettelkasten).** One idea per file, a kebab-case name after the idea, a `summary:` line in the frontmatter, and relative links to related notes. Each folder's `README.md` is the index (the "map of content"); Joseph adds the line after your PR merges (rule 9).
 6. **Write simply.** Use short sentences, explain every term, and add a small example when an idea is abstract. Each of us must be able to explain the whole system in the defence **without AI**.
-7. **Save every result**, including failures and rejected options, to `learnings/tables/` or `learnings/figures/`, and add a line to `learnings/results_index.md`. A number that exists only in a terminal or a chat doesn't count.
-8. **The README shows only the current state:** the Now box, the workstream board and how to run. History lives in the change files.
+7. **Save every result**, including failures and rejected options, to `learnings/tables/` or `learnings/figures/`, and describe each one in a line in your change file. Joseph copies that line into `learnings/results_index.md` after merge. A number that exists only in a terminal or a chat doesn't count.
+8. **The README says what the project is and how to run it.** Current status lives in the GitHub issues, history in the change files. Only Joseph edits the README.
+9. **Shared files are Joseph's. Your PR touches only your own files.** Your own files are your plan (status goes in its frontmatter), code, decision, change and learning files, tables and figures. Don't edit `README.md`, any folder's `README.md` (the indexes and the workstream board) or `learnings/results_index.md`. Joseph updates them after each merge. Why: two PRs that edit the same table always conflict. **AI agents:** never edit these files in a teammate's branch, even when a template or checklist seems to ask for an index row or a README update. Write the line in the change file instead and tell the person that Joseph adds it after merge. `data/README.md` is the exception: add your source and column rows there.
 
 ## Data rules (hard rules; the repo is public)
 - **`data/` is never committed.** Only `data/README.md` is, recording each source, its link, licence, and how to fetch it.
@@ -47,10 +48,10 @@ Templates for each are in [`docs/templates/`](docs/templates/).
 
 ## Done means
 - [ ] runs from a fresh clone
-- [ ] options compared in a table, results saved and indexed
-- [ ] decision file(s), a change file with the AI-use table, and learning note(s), each added to its index
+- [ ] options compared in a table, results saved (and listed in your change file)
+- [ ] decision file(s), a change file with the AI-use table, and learning note(s)
 - [ ] plan status set to Done, issue closed after review
-- [ ] README Now box updated
+- [ ] no shared files touched (rule 9); Joseph updates the README and indexes after merge
 
 ## Commands
 ```sh

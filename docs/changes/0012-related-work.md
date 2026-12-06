@@ -16,9 +16,9 @@ owner: Liza
 ## Files
 - `report/related_work.md`
 - `knowledge/roberts-2017-blocked-cross-validation.md`, `knowledge/obeng-junior-2026-groundsource-west-africa-recall.md`, `knowledge/nearing-2024-flood-hub.md`, `knowledge/alfieri-2013-glofas.md`, `knowledge/forson-2023-greater-accra-frequency-ratio.md`, `knowledge/ghansah-2021-nasia-random-forest.md`, `knowledge/amoako-inkoom-2018-informal-urbanisation-and-flooding.md`, `knowledge/amoako-frimpong-boamah-2015-causes-of-accra-flooding.md`, `knowledge/saito-rehmsmeier-2015-precision-recall.md`
-- `knowledge/existing-flood-tools.md`, `knowledge/ghana-flood-context.md`, `knowledge/groundsource-dataset.md`, `knowledge/README.md`
-- `learnings/search-for-audits-of-your-label-source-before-claiming-novelty.md`, `learnings/README.md`
-- `plans/W08-related-work.md`, `plans/README.md`
+- `knowledge/existing-flood-tools.md`, `knowledge/ghana-flood-context.md`, `knowledge/groundsource-dataset.md`
+- `learnings/search-for-audits-of-your-label-source-before-claiming-novelty.md`
+- `plans/W08-related-work.md` (status: In review)
 
 ## AI use
 | Part | Tool | What the AI did | What the human checked |
@@ -31,3 +31,9 @@ No project data rows were shown to the AI tool.
 
 ## Decisions / learnings this produced
 - learnings/search-for-audits-of-your-label-source-before-claiming-novelty.md
+
+## Index lines for Joseph to add after merge (rule 9)
+- **`docs/changes/README.md`:** `| [0012](0012-related-work.md) | Related work (LO7): nine source notes and the section draft | #9 | Liza | 2026-12-04 |`
+- **`plans/README.md`:** W08 status → In review (Done after merge).
+- **`knowledge/README.md`:** rebuild with `python tools/index_notes.py .` (nine new `source` notes: roberts-2017, obeng-junior-2026, nearing-2024, alfieri-2013, forson-2023, ghansah-2021, amoako-inkoom-2018, amoako-frimpong-boamah-2015, saito-rehmsmeier-2015).
+- **`learnings/README.md`:** same rebuild (one new lesson: search-for-audits-of-your-label-source-before-claiming-novelty).

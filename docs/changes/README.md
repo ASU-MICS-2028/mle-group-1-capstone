@@ -12,4 +12,5 @@ One file per change (usually one per PR). Each records **what** changed, **who**
 | [0006](0006-report-figures.md) | Report figures in the report colours | #13 | Joseph | 2026-11-28 |
 | [0007](0007-reproducibility-fixes.md) | Reproducibility fixes from a fresh-clone test | #6 | Joseph | 2026-11-30 |
 | [0008](0008-land-features.md) | Land and terrain features (W03) | #4 | Joseph | 2026-12-03 |
-| [0012](0012-related-work.md) | Related work (LO7): nine source notes and the section draft | #9 | Liza | 2026-12-04 |
+| [0011](0011-derivations.md) | Derivations for the report (LO3), with numeric checks | #8 | Liza | 2026-12-04 |
+| [0013](0013-model-comparison.md) | Four models on 2023, with and without land features | #7 | Alice | 2026-12-04 |
