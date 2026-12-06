@@ -6,7 +6,7 @@ sources: [Nearing G et al. (2024), Global prediction of extreme floods in ungaug
 ---
 # AI river-flood forecasting in ungauged basins (Nearing et al. 2024)
 
-> **Read in full:** not yet by Liza. Checked against the full text by Claude Code (5 Dec 2026).
+> **Read:** Liza, 6 Dec 2026. Also checked against the full text by Claude Code (5 Dec 2026).
 
 **What they did.** They trained an LSTM-based model on discharge records from gauged rivers worldwide, then predicted **extreme river discharge** in basins with no gauge. Only a few per cent of the world's watersheds have gauges, and they are sparsest in Africa.
 

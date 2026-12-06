@@ -6,7 +6,7 @@ sources: [Alfieri L, Burek P, Dutra E, Krzeminski B, Muraro D, Thielen J, Pappen
 ---
 # GloFAS (Alfieri et al. 2013)
 
-> **Read in full:** not yet by Liza. Checked against the full text by Claude Code (5 Dec 2026).
+> **Read:** Liza, 6 Dec 2026. Also checked against the full text by Claude Code (5 Dec 2026).
 
 **What it is.** The Global Flood Awareness System, now part of Copernicus. ECMWF ensemble forecasts (VarEPS) give runoff through the HTESSEL land-surface model, and the **Lisflood** model routes it through rivers on a **0.1° grid (about 10 km)**. Warning thresholds for 2-, 5- and 20-year return periods come from a Gumbel fit to annual maxima of the model's own simulated discharge. Reporting points need an upstream area **larger than 4,000 km²**.
 
