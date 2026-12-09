@@ -1,0 +1,190 @@
+"""W10: weekly flood-risk dashboard for a NADMO regional officer (the usable artefact).
+
+    streamlit run app/app.py                   # real predictions (make them with: python src/calibrate.py)
+    streamlit run app/app.py -- --synthetic    # fake predictions, for building and demos without data
+
+It reads data/processed/predictions.parquet: one row per region-week, from the main model (decision 0010),
+calibrated (decision 0013). Until the single test run, the file holds 2023 only, predicted by a model trained
+on 2015-2022, so every week shown is one the model never saw.
+
+Alert rule, decision 0012: warn the 3 highest-risk regions each week, plus any region whose score is above its own
+90th percentile of training-year scores ("unusual for this region"). The second part lets a region with few news
+reports be warned after unusual rain; with top 3 alone, the 8 sparser regions were almost never warned.
+"""
+import os
+import sys
+from pathlib import Path
+
+import altair as alt
+import numpy as np
+import pandas as pd
+import shapely
+import streamlit as st
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from regions import load as load_regions  # noqa: E402
+
+TOP_K = 3  # decision 0012: the 3 highest-risk regions each week, plus the region floor (computed in src/calibrate.py)
+TOP, UNUSUAL = f"Top {TOP_K} this week", "Unusual for this region"
+RISK_MAX = 0.4  # fixed colour scale, so a colour means the same risk in every week
+RED, MAROON, INK, MUTED, TINT, GREY = "#C9482E", "#6E1A30", "#2A1A20", "#76666B", "#FDF2EA", "#D9CFCB"
+AMBER = "#E8913A"
+RAMP = ["#FDF2EA", "#F6CDB4", "#EC9C7A", "#C9482E", "#6E1A30"]  # one hue, light -> dark (report colours)
+
+
+@st.cache_data
+def predictions(synthetic: bool) -> pd.DataFrame:
+    p = ROOT / "data" / "processed" / ("predictions_synthetic.parquet" if synthetic else "predictions.parquet")
+    if not p.exists():
+        st.error(f"`{p.relative_to(ROOT)}` is missing. Run `python src/calibrate.py`"
+                 f"{' --synthetic' if synthetic else ''} first (see the README).")
+        st.stop()
+    d = pd.read_parquet(p)
+    if "alert" not in d:
+        st.error(f"`{p.relative_to(ROOT)}` was made before the alert rule (decision 0012). Run `python src/calibrate.py`"
+                 f"{' --synthetic' if synthetic else ''} again.")
+        st.stop()
+    return d
+
+
+@st.cache_data
+def regions():
+    g = load_regions()
+    g["geometry"] = g.geometry.simplify(0.01)  # lighter map, same shapes at this scale
+    # GeoJSON draws outer rings anticlockwise; the chart library (d3) wants clockwise, or it fills the whole world.
+    g["geometry"] = shapely.orient_polygons(g.geometry.values, exterior_cw=True)
+    return g
+
+
+def pct(x):
+    return f"{x:.0%}" if x >= 0.01 else "<1%"
+
+
+def main():
+    synthetic = "--synthetic" in sys.argv or os.environ.get("DASHBOARD_SYNTHETIC") == "1"
+    st.set_page_config(page_title="Ghana weekly flood risk", layout="wide")
+    df = predictions(synthetic)
+
+    st.title("Which regions should prepare for flooding this week?")
+    st.caption("Chance of at least one **news-reported** flood in each of Ghana's 16 regions in the coming week, "
+               "from the rain and soil wetness of the days before it, the month, and recent floods.")
+    if synthetic:
+        st.warning("**Practice data.** These numbers are made up, for building and demos only.")
+
+    weeks = sorted(df.week_start.unique())
+    week = st.select_slider("Week starting (Monday)", options=weeks, value=weeks[-1],
+                            format_func=lambda d: pd.Timestamp(d).strftime("%d %b %Y"))
+    w = df[df.week_start == week].sort_values("p", ascending=False).reset_index(drop=True)
+    w["watch"] = w.alert
+    w["why_warned"] = np.select([w.rank_in_week <= TOP_K, w.above_floor], [TOP, UNUSUAL], "")
+    w["risk"] = w.p.map(pct)
+    w["rain_vs_normal"] = (w.rain_7d_mm - w.rain_7d_mm_normal).round(0)
+
+    # --- headline -------------------------------------------------------------------------------------------
+    a, b, c = st.columns([2, 1, 1])
+    top, unusual = w[w.why_warned == TOP].region_name, w[w.why_warned == UNUSUAL].region_name
+    a.metric(f"Warn this week ({len(top) + len(unusual)} regions)", ", ".join(top) + (" + " + ", ".join(unusual) if len(unusual) else ""),
+             help=f"The {TOP_K} highest-risk regions, plus any region whose risk is unusually high for that region "
+                  "(above its own top 10% of weeks in the training years).")
+    if len(unusual):
+        a.caption(f"After the +: {UNUSUAL.lower()}, not in the top {TOP_K}.")
+    b.metric("Highest risk", f"{pct(w.p.iloc[0])} · {w.region_name.iloc[0]}")
+    c.metric("Typical region this week", pct(w.p.median()))
+
+    # --- map and ranked list --------------------------------------------------------------------------------
+    left, right = st.columns([1.1, 1])
+    # The map gets plain GeoJSON: each region's shape plus this week's numbers as its properties.
+    cols = ["region_id", "region_name", "p", "risk", "watch", "why_warned", "rain_7d_mm", "rain_7d_mm_normal"]
+    g = regions()[["region_id", "geometry"]].merge(w[cols], on="region_id")
+    geo = alt.InlineData(values=g.__geo_interface__, format=alt.DataFormat(property="features", type="json"))
+
+    def tips(prefix=""):
+        return [alt.Tooltip(f"{prefix}region_name:N", title="Region"), alt.Tooltip(f"{prefix}risk:N", title="Flood risk"),
+                alt.Tooltip(f"{prefix}rain_7d_mm:Q", title="Rain, last 7 days (mm)", format=".0f"),
+                alt.Tooltip(f"{prefix}rain_7d_mm_normal:Q", title="Normal for the month (mm)", format=".0f"),
+                alt.Tooltip(f"{prefix}why_warned:N", title="Warned because")]
+    tip = tips()
+    fill = alt.Color("properties.p:Q", title="Flood risk", scale=alt.Scale(domain=[0, RISK_MAX], range=RAMP, clamp=True),
+                     legend=alt.Legend(format="%", orient="bottom", gradientLength=220))
+    base = alt.Chart(geo).project(type="mercator")
+    shapes = base.mark_geoshape(stroke="white", strokeWidth=1).encode(color=fill, tooltip=tips("properties."))
+    ring = base.transform_filter(f"datum.properties.why_warned == '{TOP}'").mark_geoshape(fill=None, stroke=INK, strokeWidth=2.5)
+    dash = base.transform_filter(f"datum.properties.why_warned == '{UNUSUAL}'").mark_geoshape(
+        fill=None, stroke=INK, strokeWidth=2.5, strokeDash=[5, 3])
+    with left:
+        st.subheader("Risk by region")
+        st.altair_chart((shapes + ring + dash).properties(height=470), width="stretch")
+        st.caption(f"Solid outline: the top {TOP_K}. Dashed outline: unusual for that region. "
+                   f"Colours use a fixed 0–{RISK_MAX:.0%} scale.")
+
+    bars = alt.Chart(w).encode(
+        y=alt.Y("region_name:N", sort="-x", title=None),
+        x=alt.X("p:Q", title="Flood risk", axis=alt.Axis(format="%", grid=False)),
+        tooltip=tip)
+    bar = bars.mark_bar(cornerRadiusEnd=4, height=14).encode(
+        color=alt.Color("why_warned:N", title=None, scale=alt.Scale(domain=[TOP, UNUSUAL, ""], range=[RED, AMBER, GREY]),
+                        legend=alt.Legend(orient="bottom", values=[TOP, UNUSUAL])))
+    label = bars.mark_text(align="left", dx=4, color=INK, fontSize=11).encode(text="risk:N")
+    with right:
+        st.subheader("All 16 regions, highest first")
+        st.altair_chart((bar + label).properties(height=470), width="stretch")
+
+    # --- why this week --------------------------------------------------------------------------------------
+    st.subheader("Why this week?")
+    region = st.selectbox("Region", w.region_name, index=0)
+    r = w[w.region_name == region].iloc[0]
+    month = pd.Timestamp(week).strftime("%B")
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Flood risk", pct(r.p), help="Calibrated chance of at least one news-reported flood this week.")
+    m2.metric("Rain, last 7 days", f"{r.rain_7d_mm:.0f} mm", f"{r.rain_7d_mm - r.rain_7d_mm_normal:+.0f} mm vs normal "
+              f"for {month}", delta_color="inverse")
+    m3.metric("Rain, last 30 days", f"{r.rain_30d_mm:.0f} mm", f"{r.rain_30d_mm - r.rain_30d_mm_normal:+.0f} mm vs normal",
+              delta_color="inverse")
+    m4.metric("Floods reported, last 4 weeks", f"{r.floods_prev_4w:.0f}",
+              help="Weeks in the last 4 with at least one reported flood in this region.")
+    if r.why_warned == TOP:
+        st.info(f"**Warned:** {region} is in the top {TOP_K} regions this week.")
+    elif r.why_warned == UNUSUAL:
+        st.info(f"**Warned:** {region} is not in the top {TOP_K}, but its risk is unusually high for {region}: "
+                "above its own top 10% of weeks in the training years.")
+    st.caption(f"Wettest single day in the last week: {r.rain_max1d_7d_mm:.0f} mm. Soil wetness: {r.soil_moisture:.2f} m³/m³. "
+               f"'Normal' is this region's average for {month} over the training years.")
+
+    hist = df[df.region_name == region].sort_values("week_start")
+    line = alt.Chart(hist).mark_line(color=RED, strokeWidth=2).encode(
+        x=alt.X("week_start:T", title=None, axis=alt.Axis(format="%d %b")), y=alt.Y("p:Q", title="Flood risk", axis=alt.Axis(format="%")),
+        tooltip=[alt.Tooltip("week_start:T", title="Week of", format="%d %b %Y"),
+                 alt.Tooltip("p:Q", title="Flood risk", format=".0%"), alt.Tooltip("flood:Q", title="Flood reported (1 = yes)")])
+    hits = alt.Chart(hist[hist.flood == 1]).mark_point(shape="triangle-down", size=90, filled=True, color=MAROON).encode(
+        x="week_start:T", y="p:Q", tooltip=[alt.Tooltip("week_start:T", title="Flood reported, week of", format="%d %b %Y")])
+    now = alt.Chart(pd.DataFrame({"week_start": [week]})).mark_rule(color=MUTED, strokeDash=[4, 3]).encode(x="week_start:T")
+    st.altair_chart((line + hits + now).properties(height=220, title=f"{region}: risk each week. "
+                    "▼ = a flood was reported that week. Dashed line = the week shown above."), width="stretch")
+
+    # --- what this means ------------------------------------------------------------------------------------
+    st.subheader("Read this before acting")
+    st.markdown(f"""
+- **A low score does not mean safe.** The model learned from floods that made the news. Floods in rural areas,
+  or ones nobody wrote about, are missing from what it learned, so some regions look safer than they are.
+- **The percentages are probably a little low.** Flood reports grow every year, and the model learned from earlier
+  years. Use the order (which region first) more than the exact number.
+- **Who is warned:** the {TOP_K} highest-risk regions each week, plus any region whose risk is unusual *for that
+  region*. The second part matters because regions with few news reports rarely reach the top {TOP_K}. In the 2023
+  check this warned about 5 regions a week and caught 68% of flood weeks (top {TOP_K} alone: 45%); in the 8 less
+  densely populated regions, 54% instead of 4%. About 1 warning in 4 was followed by a reported flood.
+- **Rain from the days before the week** drives the score, not a rain forecast. A storm that starts this week is
+  not in it yet.
+- Model: {df.model.iloc[0]}, calibration: {df.calibration.iloc[0]}, trained on {df.trained_on.iloc[0]}.
+""")
+
+    with st.expander("Table view (all regions this week)"):
+        st.dataframe(w[["region_name", "risk", "why_warned", "rain_7d_mm", "rain_7d_mm_normal", "rain_30d_mm",
+                        "floods_prev_4w"]].rename(columns={
+                            "region_name": "Region", "risk": "Flood risk", "why_warned": "Warned because",
+                            "rain_7d_mm": "Rain 7 days (mm)", "rain_7d_mm_normal": "Normal 7 days (mm)",
+                            "rain_30d_mm": "Rain 30 days (mm)", "floods_prev_4w": "Floods last 4 weeks"}),
+                     hide_index=True, width="stretch")
+
+
+main()

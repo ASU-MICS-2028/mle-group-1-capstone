@@ -72,6 +72,7 @@ def matrices(train, pred, cols, linear):
 def make(family, cols, **p):
     """Return fit_predict(train, pred) -> flood probabilities, in the harness's shape."""
     p = {k: v for k, v in p.items() if k != "kind"}
+    cw = p.pop("class_weight", "balanced")  # None = unweighted (used by src/calibrate.py)
 
     def fp(train, pred):
         guard(train, pred)
@@ -80,17 +81,17 @@ def make(family, cols, **p):
         y = train.flood.to_numpy()
         if family == "logistic":
             solver = "liblinear" if p["l1_ratio"] > 0 else "lbfgs"  # liblinear converges on L1 where saga stalls
-            m = LogisticRegression(**p, solver=solver, class_weight="balanced", max_iter=5000, random_state=SEED)
+            m = LogisticRegression(**p, solver=solver, class_weight=cw, max_iter=5000, random_state=SEED)
         elif family == "random_forest":
-            m = RandomForestClassifier(n_estimators=300, **p, class_weight="balanced", random_state=SEED, n_jobs=-1)
+            m = RandomForestClassifier(n_estimators=300, **p, class_weight=cw, random_state=SEED, n_jobs=-1)
         elif family == "lightgbm":
             m = LGBMClassifier(**p, learning_rate=0.05, subsample=0.8, subsample_freq=1, colsample_bytree=0.8,
-                               class_weight="balanced", random_state=SEED, deterministic=True, force_row_wise=True,
+                               class_weight=cw, random_state=SEED, deterministic=True, force_row_wise=True,
                                n_jobs=4, verbose=-1)
         elif family == "svm":
             # An SVM gives a distance, not a probability. Platt scaling (a 1-feature logistic regression on that
             # distance) turns it into one. Each SVM is fitted on earlier weeks and calibrated on the weeks after.
-            m = CalibratedClassifierCV(SVC(kernel="rbf", C=p["C"], gamma="scale", class_weight="balanced"),
+            m = CalibratedClassifierCV(SVC(kernel="rbf", C=p["C"], gamma="scale", class_weight=cw),
                                        method="sigmoid", cv=TimeSeriesSplit(n_splits=3), ensemble=True)
         return m.fit(Xt, y).predict_proba(Xp)[:, 1]
     return fp
