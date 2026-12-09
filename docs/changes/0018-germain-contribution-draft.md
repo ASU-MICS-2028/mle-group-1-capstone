@@ -1,10 +1,10 @@
 ---
-id: "0015"
+id: "0018"
 date: 2026-12-07
 issue: "#16"
 owner: Germain
 ---
-# 0015 · Germain’s draft contribution statement
+# 0018 · Germain’s draft contribution statement
 
 ## What we did
 
