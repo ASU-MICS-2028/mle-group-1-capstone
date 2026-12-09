@@ -15,7 +15,7 @@ Compare logistic regression (plain, and with L1/L2), random forest, LightGBM and
 - [x] One script for all four families, through `src/evaluate.py`: [`src/models.py`](../src/models.py) (4 Dec, change [0013](../docs/changes/0013-model-comparison.md)).
 - [x] Class weights, no resampling. Calibration so far: the SVM is Platt-calibrated; the others report Brier and mean probability (logistic means 0.40 against a 0.11 flood rate, so it needs calibrating).
 - [x] All results in one table with CIs ([`w06_models.csv`](../learnings/tables/w06_models.csv)), with and without land. Winner proposed: [decision 0010](../docs/decisions/0010-main-model-logistic-regression.md); land: [decision 0011](../docs/decisions/0011-land-features-not-in-main-model.md). Team to accept at the clinic, Fri 4 Dec.
-- [ ] Calibrate the chosen model on held-out years (isotonic or Platt), and check the reliability curve.
+- [x] Calibrate the chosen model on held-out years, and check the reliability curve: Platt on every earlier year ([decision 0013](../docs/decisions/0013-calibration-platt-on-all-earlier-years.md), [`src/calibrate.py`](../src/calibrate.py)). Brier 0.173 → 0.063; still a little low in the latest years (drift).
 - [ ] Choose the alert budget and threshold with the cost of errors ([knowledge/flood-cost-of-errors.md](../knowledge/flood-cost-of-errors.md)), and record that as a decision.
 - [ ] Run the test on 2024–2025 **once**, at the end (Sat 5 Dec), and save it. Also rerun with the intersects + drop > 500 km² labels ([decision 0007](../docs/decisions/0007-label-rule.md)).
 - [ ] Diagnostics: calibration curve, PR curve, coefficients, errors by region and by season.

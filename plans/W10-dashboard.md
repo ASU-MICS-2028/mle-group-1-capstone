@@ -2,7 +2,7 @@
 workstream: W10
 issue: "#11"
 owner: Alice (@thealiceiris)
-status: Not started
+status: In progress
 needs: none to build (uses the synthetic table); W06's saved model for the real scores
 due: 2026-12-11
 ---
@@ -16,7 +16,10 @@ For a NADMO regional officer: a map or list of the 16 regions with this week's r
 - A one-page plain-language explainer for the officer, `report/explainer.md`.
 
 ## Steps
-- [ ] Build against `python src/synthetic.py` output now.
-- [ ] Region map: geoBoundaries polygons, colour by risk, with an uncertainty band.
-- [ ] Add "Why this week": the region's recent rain compared with its normal.
-- [ ] Swap in the real model when W06 saves it, and record the steps in the README.
+- [x] Build against synthetic data: `streamlit run app/app.py -- --synthetic` (4 Dec).
+- [x] Region map: geoBoundaries polygons, coloured by calibrated risk on a fixed 0–40% scale; the 3 watch regions outlined. (Uncertainty band not done yet.)
+- [x] "Why this week": rain over 7 and 30 days against the region's normal for the month, wettest day, recent floods, and the region's risk each week with reported floods marked.
+- [x] Real model: reads `data/processed/predictions.parquet` from `src/calibrate.py` (2023 for now). Run steps in [change 0017](../docs/changes/0017-dashboard.md); Joseph adds them to the README after merge.
+- [x] Officer guide: [`report/explainer.md`](../report/explainer.md).
+- [ ] After the test run: show the latest weeks, and the alert threshold once it is decided.
+- [ ] Uncertainty band on the map or list.
