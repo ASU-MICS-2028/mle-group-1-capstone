@@ -1,0 +1,77 @@
+region_id,density_group,flood_weeks,caught,weeks_warned,recall,recall_lo,recall_hi,alerts_per_week,setting
+GH-AA,denser 8,17,15,48,0.8824,0.6566,0.9671,0.9231,"main model, top 3"
+GH-AF,denser 8,0,0,0,,,,0.0,"main model, top 3"
+GH-AH,denser 8,8,4,29,0.5,0.2152,0.7848,0.5577,"main model, top 3"
+GH-BE,sparser 8,9,0,0,0.0,0.0,0.2992,0.0,"main model, top 3"
+GH-BO,sparser 8,2,0,0,0.0,0.0,0.6576,0.0,"main model, top 3"
+GH-CP,denser 8,4,2,25,0.5,0.15,0.85,0.4808,"main model, top 3"
+GH-EP,denser 8,10,3,12,0.3,0.1078,0.6032,0.2308,"main model, top 3"
+GH-NE,sparser 8,2,1,4,0.5,0.0945,0.9055,0.0769,"main model, top 3"
+GH-NP,sparser 8,0,0,0,,,,0.0,"main model, top 3"
+GH-OT,sparser 8,4,0,0,0.0,0.0,0.4899,0.0,"main model, top 3"
+GH-SV,sparser 8,6,0,0,0.0,0.0,0.3903,0.0,"main model, top 3"
+GH-TV,denser 8,17,15,28,0.8824,0.6566,0.9671,0.5385,"main model, top 3"
+GH-UE,denser 8,0,0,2,,,,0.0385,"main model, top 3"
+GH-UW,sparser 8,2,0,1,0.0,0.0,0.6576,0.0192,"main model, top 3"
+GH-WN,sparser 8,3,0,0,0.0,0.0,0.5615,0.0,"main model, top 3"
+GH-WP,denser 8,7,1,7,0.1429,0.0257,0.5131,0.1346,"main model, top 3"
+[denser 8],,63,40,151,0.6349,0.5115,0.7428,2.9038,"main model, top 3"
+[sparser 8],,28,1,5,0.0357,0.0063,0.1771,0.0962,"main model, top 3"
+[all],,91,41,156,0.4505,0.3524,0.5527,3.0,"main model, top 3"
+GH-AA,denser 8,17,0,2,0.0,0.0,0.1843,0.0385,"proxy test: no region, no flood history"
+GH-AF,denser 8,0,0,11,,,,0.2115,"proxy test: no region, no flood history"
+GH-AH,denser 8,8,0,6,0.0,0.0,0.3244,0.1154,"proxy test: no region, no flood history"
+GH-BE,sparser 8,9,0,0,0.0,0.0,0.2992,0.0,"proxy test: no region, no flood history"
+GH-BO,sparser 8,2,0,3,0.0,0.0,0.6576,0.0577,"proxy test: no region, no flood history"
+GH-CP,denser 8,4,2,27,0.5,0.15,0.85,0.5192,"proxy test: no region, no flood history"
+GH-EP,denser 8,10,1,4,0.1,0.0179,0.4042,0.0769,"proxy test: no region, no flood history"
+GH-NE,sparser 8,2,2,5,1.0,0.3424,1.0,0.0962,"proxy test: no region, no flood history"
+GH-NP,sparser 8,0,0,5,,,,0.0962,"proxy test: no region, no flood history"
+GH-OT,sparser 8,4,1,7,0.25,0.0456,0.6994,0.1346,"proxy test: no region, no flood history"
+GH-SV,sparser 8,6,0,0,0.0,0.0,0.3903,0.0,"proxy test: no region, no flood history"
+GH-TV,denser 8,17,2,4,0.1176,0.0329,0.3434,0.0769,"proxy test: no region, no flood history"
+GH-UE,denser 8,0,0,5,,,,0.0962,"proxy test: no region, no flood history"
+GH-UW,sparser 8,2,0,3,0.0,0.0,0.6576,0.0577,"proxy test: no region, no flood history"
+GH-WN,sparser 8,3,1,36,0.3333,0.0615,0.7923,0.6923,"proxy test: no region, no flood history"
+GH-WP,denser 8,7,7,38,1.0,0.6457,1.0,0.7308,"proxy test: no region, no flood history"
+[denser 8],,63,12,97,0.1905,0.1125,0.3041,1.8654,"proxy test: no region, no flood history"
+[sparser 8],,28,4,59,0.1429,0.057,0.3149,1.1346,"proxy test: no region, no flood history"
+[all],,91,16,156,0.1758,0.1112,0.2667,3.0,"proxy test: no region, no flood history"
+GH-AA,denser 8,17,15,48,0.8824,0.6566,0.9671,0.9231,mitigation: top 3 + region floor (q90)
+GH-AF,denser 8,0,0,8,,,,0.1538,mitigation: top 3 + region floor (q90)
+GH-AH,denser 8,8,4,29,0.5,0.2152,0.7848,0.5577,mitigation: top 3 + region floor (q90)
+GH-BE,sparser 8,9,7,15,0.7778,0.4526,0.9368,0.2885,mitigation: top 3 + region floor (q90)
+GH-BO,sparser 8,2,0,10,0.0,0.0,0.6576,0.1923,mitigation: top 3 + region floor (q90)
+GH-CP,denser 8,4,2,28,0.5,0.15,0.85,0.5385,mitigation: top 3 + region floor (q90)
+GH-EP,denser 8,10,7,18,0.7,0.3968,0.8922,0.3462,mitigation: top 3 + region floor (q90)
+GH-NE,sparser 8,2,1,6,0.5,0.0945,0.9055,0.1154,mitigation: top 3 + region floor (q90)
+GH-NP,sparser 8,0,0,1,,,,0.0192,mitigation: top 3 + region floor (q90)
+GH-OT,sparser 8,4,2,11,0.5,0.15,0.85,0.2115,mitigation: top 3 + region floor (q90)
+GH-SV,sparser 8,6,5,7,0.8333,0.4365,0.9699,0.1346,mitigation: top 3 + region floor (q90)
+GH-TV,denser 8,17,16,29,0.9412,0.7302,0.9895,0.5577,mitigation: top 3 + region floor (q90)
+GH-UE,denser 8,0,0,3,,,,0.0577,mitigation: top 3 + region floor (q90)
+GH-UW,sparser 8,2,0,5,0.0,0.0,0.6576,0.0962,mitigation: top 3 + region floor (q90)
+GH-WN,sparser 8,3,0,12,0.0,0.0,0.5615,0.2308,mitigation: top 3 + region floor (q90)
+GH-WP,denser 8,7,3,12,0.4286,0.1582,0.7495,0.2308,mitigation: top 3 + region floor (q90)
+[denser 8],,63,47,175,0.746,0.6266,0.8372,3.3654,mitigation: top 3 + region floor (q90)
+[sparser 8],,28,15,67,0.5357,0.3581,0.7047,1.2885,mitigation: top 3 + region floor (q90)
+[all],,91,62,242,0.6813,0.5799,0.768,4.6538,mitigation: top 3 + region floor (q90)
+GH-AA,denser 8,17,16,49,0.9412,0.7302,0.9895,0.9423,same budget: top 5
+GH-AF,denser 8,0,0,0,,,,0.0,same budget: top 5
+GH-AH,denser 8,8,7,49,0.875,0.5291,0.9776,0.9423,same budget: top 5
+GH-BE,sparser 8,9,1,2,0.1111,0.0199,0.435,0.0385,same budget: top 5
+GH-BO,sparser 8,2,0,0,0.0,0.0,0.6576,0.0,same budget: top 5
+GH-CP,denser 8,4,3,40,0.75,0.3006,0.9544,0.7692,same budget: top 5
+GH-EP,denser 8,10,5,26,0.5,0.2366,0.7634,0.5,same budget: top 5
+GH-NE,sparser 8,2,1,4,0.5,0.0945,0.9055,0.0769,same budget: top 5
+GH-NP,sparser 8,0,0,4,,,,0.0769,same budget: top 5
+GH-OT,sparser 8,4,0,0,0.0,0.0,0.4899,0.0,same budget: top 5
+GH-SV,sparser 8,6,4,6,0.6667,0.3,0.9032,0.1154,same budget: top 5
+GH-TV,denser 8,17,16,43,0.9412,0.7302,0.9895,0.8269,same budget: top 5
+GH-UE,denser 8,0,0,3,,,,0.0577,same budget: top 5
+GH-UW,sparser 8,2,0,2,0.0,0.0,0.6576,0.0385,same budget: top 5
+GH-WN,sparser 8,3,0,1,0.0,0.0,0.5615,0.0192,same budget: top 5
+GH-WP,denser 8,7,5,31,0.7143,0.3589,0.9178,0.5962,same budget: top 5
+[denser 8],,63,52,241,0.8254,0.7138,0.8996,4.6346,same budget: top 5
+[sparser 8],,28,6,19,0.2143,0.1021,0.3954,0.3654,same budget: top 5
+[all],,91,58,260,0.6374,0.5349,0.7287,5.0,same budget: top 5

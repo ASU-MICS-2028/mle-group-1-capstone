@@ -61,7 +61,7 @@
 | [Test every diverging path in a table](test-every-diverging-path-in-a-table.md) | Where two reasonable choices exist, run both and pick with numbers in a saved table |
 | [Write pass rules before the stress test](write-pass-rules-before-the-stress-test.md) | Fix what counts as a pass before running stress tests, and report partial passes honestly |
 
-## Results worth remembering (15)
+## Results worth remembering (16)
 
 | Note | In one line |
 |---|---|
@@ -76,6 +76,7 @@
 | [Land features help only when the region is unseen](land-features-help-only-unseen-regions.md) | Land features added nothing on 2023 but lifted tree models by ~0.04 PR-AUC when predicting an unseen region |
 | [Large polygons drive most of the label disagreement](large-polygons-drive-label-disagreement.md) | Label-rule choices barely matter, except big polygons under an "any region touched" rule |
 | [Leaky features top the leaderboard](leaky-features-top-the-leaderboard.md) | When many configurations are compared, the top scorers are usually the leaky ones |
+| [Rarely reported regions get almost no alerts](rare-reporting-regions-get-almost-no-alerts.md) | The main model's top-3 alerts catch 64% of flood weeks in the denser regions but 4% in the sparser ones; a per-region floor lifts that to 54% at the same precision |
 | [Scorer tests catch what metrics miss](scorer-tests-catch-what-metrics-miss.md) | Unit tests on the deployed scorer found gaps that aggregate metrics never showed |
 | [Shuffled validation inflates scores](shuffled-validation-inflates-scores.md) | Shuffled splits overstate scores, most for flexible models that memorise units |
 | [Simple models held up better over time](simple-models-held-up-better-over-time.md) | On future data, regularised logistic regression beat random forest and LightGBM |
