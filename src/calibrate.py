@@ -33,6 +33,7 @@ from sklearn.metrics import log_loss
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from evaluate import score  # noqa: E402
+from fairness import FLOOR_Q  # noqa: E402  (decision 0012's floor level, 0.90)
 from models import BASE, make  # noqa: E402
 
 MAIN = {"C": 0.001, "l1_ratio": 0.0}  # decision 0010: logistic regression, L2, weather + where/when
@@ -42,6 +43,7 @@ EPS = 1e-6
 # Decision 0013: Platt on all earlier years. It ties with platt_last on Brier (mean 0.0634 vs 0.0631, 2023 range
 # 0.060-0.105), and one-year calibration broke in Prosit 2 (learnings/calibration-data-must-span-all-periods.md).
 CHOSEN = "platt_all"
+TOP_K = 3  # decision 0012: the top 3 each week, plus the region floor
 
 
 def year(d):
@@ -122,17 +124,24 @@ def compare(df):
 
 def predictions(df, option, E=2023):
     """The dashboard's file: every region-week of year E, from a model trained on the years before E.
-    Holds the raw and calibrated probability, the rain behind it, and the region's normal rain for that month."""
+    Holds the raw and calibrated probability, the alert (decision 0012), the rain behind it, and the region's
+    normal rain for that month."""
     tr, te = df[year(df) < E], df[year(df) == E].copy()
     te["p_raw"] = base()(tr, te)
     te["p"] = OPTIONS[option](tr, te)
     te["rank_in_week"] = te.groupby("week_start").p.rank(ascending=False, method="first").astype(int)
-    normal = tr.groupby(["region_id", "month"])[["rain_7d_mm", "rain_30d_mm"]].mean().add_suffix("_normal")
+    # Alert rule, decision 0012: warn the top 3, plus any region above its own 90th percentile of the raw model's
+    # scores on its training years (same rule and scores as src/fairness.py). Platt keeps the order of scores,
+    # so comparing raw scores here gives the same alerts as comparing calibrated ones.
+    floor = tr.assign(p=base()(tr, tr)).groupby("region_id").p.quantile(FLOOR_Q)
+    te["above_floor"] = te.p_raw > te.region_id.map(floor)
+    te["alert"] = (te.rank_in_week <= TOP_K) | te.above_floor
+    normal =tr.groupby(["region_id", "month"])[["rain_7d_mm", "rain_30d_mm"]].mean().add_suffix("_normal")
     te = te.join(normal, on=["region_id", "month"])
     te["model"], te["calibration"], te["trained_on"] = "logistic L2 C=0.001 (decision 0010)", option, f"2015-{E - 1}"
     keep = ["region_id", "region_name", "week_start", "month", "p", "p_raw", "rank_in_week", "flood",
             "rain_1d_mm", "rain_7d_mm", "rain_30d_mm", "rain_max1d_7d_mm", "soil_moisture", "floods_prev_4w",
-            "rain_7d_mm_normal", "rain_30d_mm_normal", "model", "calibration", "trained_on"]
+            "rain_7d_mm_normal", "rain_30d_mm_normal", "above_floor", "alert", "model", "calibration", "trained_on"]
     return te[keep]
 
 

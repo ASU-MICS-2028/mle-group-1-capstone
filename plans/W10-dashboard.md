@@ -21,5 +21,6 @@ For a NADMO regional officer: a map or list of the 16 regions with this week's r
 - [x] "Why this week": rain over 7 and 30 days against the region's normal for the month, wettest day, recent floods, and the region's risk each week with reported floods marked.
 - [x] Real model: reads `data/processed/predictions.parquet` from `src/calibrate.py` (2023 for now). Run steps in [change 0017](../docs/changes/0017-dashboard.md); Joseph adds them to the README after merge.
 - [x] Officer guide: [`report/explainer.md`](../report/explainer.md).
-- [ ] After the test run: show the latest weeks, and the alert threshold once it is decided.
+- [x] Alert rule from [decision 0012](../docs/decisions/0012-region-floor-alerts.md): top 3 plus the region floor, marked "unusual for this region" (9 Dec).
+- [ ] After the test run: show the latest weeks.
 - [ ] Uncertainty band on the map or list.

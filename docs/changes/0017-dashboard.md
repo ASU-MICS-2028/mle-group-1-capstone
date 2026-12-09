@@ -16,7 +16,10 @@ owner: Alice
   - the region's risk each week, with reported floods marked;
   - plain caveats, and a table view.
 - It reads `data/processed/predictions.parquet` from `src/calibrate.py`. With `-- --synthetic` (or `DASHBOARD_SYNTHETIC=1`) it uses made-up predictions and says so on screen.
-- The watch list is the top 3 per week, the same alert budget as `recall_at_3`. It is provisional until the threshold decision.
+- **Alert rule (added 9 Dec), [decision 0012](../decisions/0012-region-floor-alerts.md):** warn the top 3 each week, plus any region above its own 90th percentile of the raw model's training-year scores. `src/calibrate.py` now writes `above_floor` and `alert` columns, using `FLOOR_Q` from `src/fairness.py` so the rule lives in one place. The app marks the extra regions "unusual for this region": dashed outline on the map, orange bar, and a sentence in "Why this week?". Before this, it showed the top 3 only.
+  - Check: on 2023, the dashboard's alerts reproduce W09's floor row exactly: 4.65 warnings a week, 62 of 91 flood weeks caught (68.1%), precision 25.6%; [`w09_fairness_2023.csv`](../../learnings/tables/w09_fairness_2023.csv). The saved calibration tables did not change.
+  - Decision 0012 is still Proposed. If the team changes it, change `FLOOR_Q` in `src/fairness.py` or `TOP_K` in `src/calibrate.py`, rerun `src/calibrate.py`, and the dashboard follows.
+  - An old `predictions.parquet` without the new columns stops the app with a message to rerun `src/calibrate.py`.
 - Two bugs found by looking at it in a browser (with synthetic data only): the map filled the whole world, because GeoJSON outer rings run anticlockwise and d3 wants clockwise; and the bar labels were invisible in dark mode. Fixed with `shapely.orient_polygons` and a light theme in `.streamlit/config.toml`.
 - Headless checks (`streamlit.testing`): no exceptions on synthetic or real predictions, including after changing the week and the region.
 - `report/explainer.md`: a one-page guide for officers.
@@ -24,6 +27,7 @@ owner: Alice
 
 ## Files
 - `app/app.py`, `.streamlit/config.toml`, `report/explainer.md`, `requirements.txt`
+- `src/calibrate.py` (the alert columns)
 - `plans/W10-dashboard.md` (status In progress)
 
 ## How to run it
@@ -43,4 +47,5 @@ No data? `.venv/bin/python src/calibrate.py --synthetic`, then `.venv/bin/stream
 |---|---|---|---|
 | `app/app.py` | Claude Code | Designed and wrote the dashboard, tested it headless on both data files, screenshotted it with synthetic data only, fixed the map and theme bugs | Alice: run it on the real predictions, click through several rainy-season weeks, and check that the numbers match the "why" panel |
 | Officer guide | Claude Code | Drafted `report/explainer.md` | Alice: check that the caveats match decisions 0010, 0011 and 0013 and read it as a NADMO officer would |
+| Alert rule (9 Dec) | Claude Code | Added the decision 0012 rule to `src/calibrate.py` and the app, checked that its 2023 alerts match W09's table, tested the app headless on real and synthetic data, and updated the officer guide | Alice: open the dashboard and find a week with a dashed region; check that the guide's 68% / 54% / 1-in-4 match decision 0012; explain why the floor uses each region's own scores, without AI |
 | Data handling | Claude Code | Looked at the dashboard only with made-up predictions; the real run was checked for errors only | Alice: confirm |
