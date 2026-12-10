@@ -56,6 +56,9 @@ Run these in order from the repo root. A full rebuild takes about 30 minutes, mo
 
 Steps 4 and 6 rewrite files in `learnings/tables/` and `learnings/figures/`. Use `git diff` to compare them with the committed versions. A fresh-clone test on 28 Nov 2026 reproduced the labels and all baseline tables byte for byte ([learning note](../learnings/fresh-clone-test-reproduced-the-results.md)).
 
+## Published exception
+Two derived files are committed in `app/data/` so the dashboard can run live: `predictions_test.parquet` and `predictions_test_band.parquet` ([decision 0015](../docs/decisions/0015-publish-dashboard-predictions.md)). Nothing else from `data/` is committed.
+
 ## Sources
 Whoever adds a source fills in its row: version or date, and the fetch command or script.
 

@@ -37,8 +37,10 @@ RAMP = ["#FDF2EA", "#F6CDB4", "#EC9C7A", "#C9482E", "#6E1A30"]  # one hue, light
 @st.cache_data
 def predictions(synthetic: bool) -> pd.DataFrame:
     proc = ROOT / "data" / "processed"
+    # data/processed/ on a machine that built the data; app/data/ holds the published copy (decision 0015), used live
     p = proc / "predictions_synthetic.parquet" if synthetic else next(
-        (f for f in (proc / "predictions_test.parquet", proc / "predictions.parquet") if f.exists()), proc / "predictions.parquet")
+        (f for f in (proc / "predictions_test.parquet", ROOT / "app" / "data" / "predictions_test.parquet",
+                     proc / "predictions.parquet") if f.exists()), proc / "predictions.parquet")
     if not p.exists():
         st.error(f"`{p.relative_to(ROOT)}` is missing. Run `python src/calibrate.py`"
                  f"{' --synthetic' if synthetic else ''} first (see the README).")
