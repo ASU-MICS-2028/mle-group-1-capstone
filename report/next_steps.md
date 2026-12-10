@@ -20,6 +20,9 @@ NADMO has kept disaster records in DesInventar since 2017 and began moving them 
 - district-level labels, so a region alert can name districts;
 - a fair test for the 8 sparser regions, where news labels are thinnest.
 
+## 2b. Correct for under-reporting (weeks, after step 1 or 2)
+In Prosit 1 we filled gaps in clinic records and pulled small districts toward their regional average. That worked because the missing values were missing at random. Here they are not: a rural region shows few floods because floods there reach the news less often. Filling in its labels from the cities would copy that bias, and nothing would be left to test it on. The honest version needs an independent record (satellite flood maps, the step 1 sources, or NADMO's records from step 2) to estimate each region's **reporting rate**, the share of real floods that make the news. Then train against reported floods but read each score through that rate, or weight the sparser regions' flood weeks by it. The model already borrows strength across regions, because its rain and soil coefficients are shared, so Ahafo gets a score with no floods on record. What is missing is a way to check that score.
+
 ## 3. Inputs for the floods we missed (weeks)
 20 of the 43 missed test flood weeks came after a week no wetter than normal ([learning note](../learnings/missed-floods-came-without-local-rain.md)).
 

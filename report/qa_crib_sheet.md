@@ -47,12 +47,14 @@ One short answer per likely question, with the file that backs it. Learn the ans
 
 **What did you do about it?** We added a floor: also warn any region whose score is unusual *for that region* (above its own 90th percentile). On 2023 that took the sparser regions to 15 of 28, with precision unchanged. Warning a plain top 5 reached only 21%. On the test years: 4 of 17 → 6 of 17. It narrows the gap, but doesn't close it. → [decision 0012](../docs/decisions/0012-region-floor-alerts.md)
 
-**Why the floor rule, not the cheaper cost threshold?** On 2023 a threshold at cost ratio 10 was about 10% cheaper. But the floor caught 15 of 28 sparser-region flood weeks against 10, never leaves a week without a warning, and doesn't depend on the probabilities staying calibrated as reporting grows. → report §5.4, Table 5
+**Why not extrapolate the missing rural floods, as with bed nets in Prosit 1?** There, the gaps were missing at random, so medians and shrinkage toward the region were fair. Here the gaps follow the bias: rural floods are missing *because* they aren't reported. Filling them in from the cities would copy that bias, and we would have no labels left to check it. The model already extrapolates where it can: rain and soil coefficients are shared, so Ahafo gets a score with no floods on record. The fix is to estimate each region's reporting rate from an independent record, such as satellite maps or NADMO's DesInventar. → [next steps 2b](next_steps.md)
+
+**Why the floor rule, not the cheaper cost threshold?** On 2023 a threshold at cost ratio 10 was about 10% cheaper. But the floor caught 15 of 28 sparser-region flood weeks against 10, never leaves a week without a warning, and doesn't depend on the probabilities staying calibrated as reporting grows. → report §6.3, Table 5
 
 **Is there personal data?** No. The rows are regions and weeks. We never pasted data rows into an AI tool.
 
 ## Derivations (each member should explain both without notes)
-**Logistic regression (§6.1):**
+**Logistic regression (§5.5, Appendix C):**
 1. Log-odds → sigmoid.
 2. Likelihood → log-loss.
 3. Gradient = Xᵀ(p − y): each row pushes in proportion to its error.
@@ -61,7 +63,7 @@ One short answer per likely question, with the file that backs it. Learn the ans
 6. L2 keeps the weights finite.
 7. Class weights shift the probabilities, which is why we calibrate.
 
-**Trees (§6.2):**
+**Trees (§5.5, Appendix C):**
 1. Greedy splits by impurity decrease.
 2. Gini or entropy rather than error rate, because with rare floods most splits don't change the error.
 3. Pruning by cost-complexity.
