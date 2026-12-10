@@ -23,6 +23,8 @@ One file per change (usually one per PR). Each records **what** changed, **who**
 | [0022](0022-operating-point-and-test.md) | Operating point, diagnostics and the single test run (W06) | #7 | Joseph | 2026-12-10 |
 | [0023](0023-after-test-wrapup.md) | After the test: decisions accepted, dashboard on 2024–25, missed floods, next steps | #7 | Joseph | 2026-12-10 |
 | [0024](0024-gdacs-check.md) | GDACS check of the frozen 2024–25 warnings | #7 | Joseph | 2026-12-10 |
+| [0025](0025-dashboard-bar-sort.md) | Dashboard bar chart sorted by risk again | #11 | Alice | 2026-12-10 |
+| [0026](0026-alice-contribution.md) | Alice's contribution statement | #16 | Alice | 2026-12-10 |
 | [0010](0010-flood-label-audit.md) | Flood-label audit and satellite comparison (W04) | #5 | Germain | 2026-12-03 |
 | [0018](0018-germain-contribution-draft.md) | Germain's contribution statement (W15) | #16 | Germain | 2026-12-07 |
 | [0019](0019-w12-audit-material.md) | Label-audit section and slide notes (W12) | #13 | Germain | 2026-12-09 |
