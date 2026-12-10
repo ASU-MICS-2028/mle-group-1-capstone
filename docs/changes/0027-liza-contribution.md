@@ -1,0 +1,28 @@
+---
+id: 0027
+date: 2026-12-10
+issue: "#16"
+owner: Liza
+---
+# 0027 · Liza's contribution statement
+
+## What we did
+- Added Liza's half-page contribution statement and AI-use declaration (W15), in the same format as Joseph's, Alice's and Germain's. The report-editing (W12) paragraph is a placeholder that Liza fills in once the editing is done.
+
+## Files
+- `Liza/contribution-statement.md`
+
+## AI use
+| Part | Tool | What the AI did | What the human checked |
+|---|---|---|---|
+| Statement | Claude Code | Drafted it from changes 0011 and 0012, PRs #29, #30 and #35, and the session record of who ran the derivation checks; revised it several times at Liza's request | Liza: chose what to keep, checked each claim against her own work, simplified the wording and edited the final text |
+| Data handling | Claude Code | Read only the repo's text records; no data files | Liza: confirm |
+
+## Results
+- None.
+
+## Decisions / learnings this produced
+- None.
+
+## Index line for Joseph to add after merge (rule 9)
+- **`docs/changes/README.md`:** `| [0027](0027-liza-contribution.md) | Liza's contribution statement | #16 | Liza | 2026-12-10 |`
