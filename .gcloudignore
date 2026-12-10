@@ -1,0 +1,10 @@
+# Upload only what the Dockerfile needs.
+*
+!Dockerfile
+!app/
+!app/**
+!src/
+!src/regions.py
+!.streamlit/
+!.streamlit/config.toml
+app/__pycache__/

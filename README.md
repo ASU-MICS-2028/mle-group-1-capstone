@@ -4,6 +4,8 @@ Should a NADMO regional office or district assembly prepare for flooding this we
 
 ICS553 Machine Learning Essentials, Ashesi University · Alice, Germain, Joseph, Liza · approved 9 Nov 2026 ([decision 0002](docs/decisions/0002-project-flood-early-warning.md))
 
+**Live dashboard:** https://ghana-flood-warning-miink3gwpq-bq.a.run.app (2024–25 test weeks, the frozen model; Google Cloud Run, [decision 0015](docs/decisions/0015-publish-dashboard-predictions.md)). The first load after a quiet spell takes a few seconds.
+
 ## Reproduce it
 
 Needs Python 3.12 through [uv](https://docs.astral.sh/uv/) (`brew install uv` or `pipx install uv`).
@@ -37,6 +39,13 @@ No data yet? `.venv/bin/python src/synthetic.py` writes a fake table in the real
 ```
 
 How an officer reads it: [report/explainer.md](report/explainer.md).
+
+Redeploy the live copy (needs access to the team's Google Cloud project; the project ID is not kept in this repo):
+
+```sh
+cp data/processed/predictions_test.parquet data/processed/predictions_test_band.parquet app/data/   # only if they were rebuilt
+gcloud run deploy ghana-flood-warning --source . --region africa-south1 --allow-unauthenticated --memory 1Gi --max-instances 2 --project <project-id>
+```
 
 ## Where things are
 
