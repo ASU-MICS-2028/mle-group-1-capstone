@@ -1,21 +1,21 @@
-no,region,start_month,verdict,date_right,region_right,source_url,note
-1,Eastern,2016-10,corroborated,yes,yes,https://citifmonline.com/?p=256712,"Koforidua (Oyoko, Effiduase), Sun 9 Oct 2016"
-2,Greater Accra,2024-05,unclear,unknown,unknown,,"Nearest Accra flood 22 May 2024 (GBC), 4 days before start: outside window"
-3,North East,2020-09,corroborated,yes,yes,https://www.graphic.com.gh/news/general-news/ghana-news-death-toll-in-north-east-flood-rises-to-6.html,"Region-level: ongoing North East floods, Nalerigu not flooded itself"
-4,Volta,2021-03,corroborated,yes,yes,https://gna.org.gh/2021/03/adaklu-dzakpo-community-cut-off-by-torrential-rains/,"Adaklu Dzakpo, River Kalakpa, ~24-27 Mar 2021"
-5,Greater Accra,2019-04,corroborated,yes,yes,https://www.citinewsroom.com/2019/04/five-dead-after-sundays-downpour/,"Ablekuma, Sun 14 Apr 2019"
-6,Greater Accra,2019-05,corroborated,yes,yes,https://www.graphic.com.gh/news/general-news/ghana-news-floods-inundate-communities-after-downpour-in-accra.html,"Alajo, Avenor, Kaneshie, Mon 20 May 2019"
-7,Bono,2023-02,unclear,unknown,unknown,,Nothing found; February is dry season
-8,North East,2024-08,unclear,unknown,unknown,,"Bagre spill began 19 Aug 2024; only a NADMO warning found, no flood report"
-9,Upper East,2020-09,unclear,unknown,yes,https://www.myjoyonline.com/five-dead-seven-injured-in-upper-east-floods/,"Garu/Tempane floods in Sep 2020, none dated inside the window"
-10,Greater Accra,2019-04,corroborated,yes,yes,https://www.graphic.com.gh/news/general-news/ghana-news-2-soldiers-husband-and-wife-drown-after-sunday-s-downpour.html,"Odorkor, Dansoman Junction (Ghanaian Times); Sun 14 Apr 2019"
-11,Upper East,2018-08,unclear,unknown,unknown,,Upper East 2018 floods began ~15 Aug
-12,Central,2020-05,unclear,unknown,unknown,,Lead: GhanaWeb 'Vehicles submerged at Kasoa after Saturday's downpour' 31 May 2020; page not readable
-13,Greater Accra,2018-06,corroborated,yes,yes,https://citinewsroom.com/2018/06/19/residents-trapped-as-monday-downpour-submerges-accra-photos/,"Accra-wide Mon 18 Jun 2018; GhanaWeb '7 killed in floods' names Medie, Amasaman"
-14,Ashanti,2019-04,corroborated,yes,yes,https://www.citinewsroom.com/2019/04/rainstorm-leaves-one-dead-in-kintampo-hundreds-displaced-elsewhere/,"Kumasi, Thu 4 Apr 2019"
-15,Central,2025-06,unclear,unknown,unknown,,"Cape Coast floods 19 and 21 Jun 2025, outside window"
-16,Volta,2022-09,contradicted,no,yes,https://www.myjoyonline.com/im-saddened-by-the-pains-i-see-in-the-eyes-of-our-mothers-bawumia-after-visiting-flood-victims/,Article typo '18 Sep 2022' for 18 Oct 2023 (Akosombo spill)
-17,Ashanti,2025-06,unclear,unknown,unknown,,Nothing found
-18,Eastern,2016-10,corroborated,yes,yes,https://citifmonline.com/?p=259146,"Koforidua, Sun 16 Oct 2016"
-19,Eastern,2019-02,corroborated,yes,yes,https://www.graphic.com.gh/news/general-news/ghananews-rain-causes-floods-in-koforidua.html,"Koforidua (Nsukwao, Zongo), Mon 25 Feb 2019"
-20,Northern,2018-09,corroborated,yes,yes,https://starrfm.com.gh/?p=309145,Region-level: Northern floods (Bagre); Modern Ghana lead names Kpandai 10 Sep
+no,region,start_month,verdict,date_right,region_right,source_url,note,first_review_verdict
+1,Eastern,2016-10,corroborated,yes,yes,https://citifmonline.com/?p=256712,"Koforidua (Oyoko, Effiduase), Sun 9 Oct 2016",unclear
+2,Greater Accra,2024-05,unclear,unknown,unknown,,"Nearest Accra flood 22 May 2024 (GBC), 4 days before start: outside window",unclear
+3,North East,2020-09,corroborated,yes,yes,https://www.graphic.com.gh/news/general-news/ghana-news-death-toll-in-north-east-flood-rises-to-6.html,"Region-level: ongoing North East floods, Nalerigu not flooded itself",corroborated
+4,Volta,2021-03,corroborated,yes,yes,https://gna.org.gh/2021/03/adaklu-dzakpo-community-cut-off-by-torrential-rains/,"Adaklu Dzakpo, River Kalakpa, ~24-27 Mar 2021",unclear
+5,Greater Accra,2019-04,corroborated,yes,yes,https://www.citinewsroom.com/2019/04/five-dead-after-sundays-downpour/,"Ablekuma, Sun 14 Apr 2019",corroborated
+6,Greater Accra,2019-05,corroborated,yes,yes,https://www.graphic.com.gh/news/general-news/ghana-news-floods-inundate-communities-after-downpour-in-accra.html,"Alajo, Avenor, Kaneshie, Mon 20 May 2019",corroborated
+7,Bono,2023-02,unclear,unknown,unknown,,Nothing found; February is dry season,unclear
+8,North East,2024-08,unclear,unknown,unknown,,"Bagre spill began 19 Aug 2024; only a NADMO warning found, no flood report",unclear
+9,Upper East,2020-09,unclear,unknown,yes,https://www.myjoyonline.com/five-dead-seven-injured-in-upper-east-floods/,"Garu/Tempane floods in Sep 2020, none dated inside the window",unclear
+10,Greater Accra,2019-04,corroborated,yes,yes,https://www.graphic.com.gh/news/general-news/ghana-news-2-soldiers-husband-and-wife-drown-after-sunday-s-downpour.html,"Odorkor, Dansoman Junction (Ghanaian Times); Sun 14 Apr 2019",corroborated
+11,Upper East,2018-08,unclear,unknown,unknown,,Upper East 2018 floods began ~15 Aug,unclear
+12,Central,2020-05,unclear,unknown,unknown,,Lead: GhanaWeb 'Vehicles submerged at Kasoa after Saturday's downpour' 31 May 2020; page not readable,unclear
+13,Greater Accra,2018-06,corroborated,yes,yes,https://citinewsroom.com/2018/06/19/residents-trapped-as-monday-downpour-submerges-accra-photos/,"Accra-wide Mon 18 Jun 2018; GhanaWeb '7 killed in floods' names Medie, Amasaman",corroborated
+14,Ashanti,2019-04,corroborated,yes,yes,https://www.citinewsroom.com/2019/04/rainstorm-leaves-one-dead-in-kintampo-hundreds-displaced-elsewhere/,"Kumasi, Thu 4 Apr 2019",unclear
+15,Central,2025-06,unclear,unknown,unknown,,"Cape Coast floods 19 and 21 Jun 2025, outside window",unclear
+16,Volta,2022-09,contradicted,no,yes,https://www.myjoyonline.com/im-saddened-by-the-pains-i-see-in-the-eyes-of-our-mothers-bawumia-after-visiting-flood-victims/,Article typo '18 Sep 2022' for 18 Oct 2023 (Akosombo spill),unclear
+17,Ashanti,2025-06,unclear,unknown,unknown,,Nothing found,unclear
+18,Eastern,2016-10,corroborated,yes,yes,https://citifmonline.com/?p=259146,"Koforidua, Sun 16 Oct 2016",unclear
+19,Eastern,2019-02,corroborated,yes,yes,https://www.graphic.com.gh/news/general-news/ghananews-rain-causes-floods-in-koforidua.html,"Koforidua (Nsukwao, Zongo), Mon 25 Feb 2019",unclear
+20,Northern,2018-09,corroborated,yes,yes,https://starrfm.com.gh/?p=309145,Region-level: Northern floods (Bagre); Modern Ghana lead names Kpandai 10 Sep,unclear
