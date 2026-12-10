@@ -21,7 +21,7 @@ One plan per workstream, each tracked by a GitHub issue. The plan is the source 
 | W12 | [#13](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/13) | [Report and slides](W12-report-and-slides.md) | results | 4 / 11 / 14 Dec | Joseph (10 Dec) | In review (Liza edits; rehearsals) |
 | W13 | [#14](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/14) | [Knowledge base and learnings](W13-knowledge-base.md) | — | ongoing | Joseph → everyone | Done |
 | W14 | [#15](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/15) | [Land-change add-on (optional)](W14-land-change-addon.md) | W03, W06 | 4 Dec | Joseph (from Germain, 6 Dec) | Done |
-| W15 | [#16](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/16) | [Contribution statements and declarations](W15-contribution-and-declarations.md) | changes log | 11 Dec | each | In progress (Liza pending) |
+| W15 | [#16](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/16) | [Contribution statements and declarations](W15-contribution-and-declarations.md) | changes log | 11 Dec | each | Done |
 
 **Owners** were drawn at random with seed 553, except the critical path, which Joseph holds as project manager ([decision 0006](../docs/decisions/0006-workstream-owners.md)).
 
