@@ -19,3 +19,4 @@ One file per change (usually one per PR). Each records **what** changed, **who**
 | [0015](0015-ethics-pack.md) | Ethics and fairness pack (W09) | #10 | Joseph | 2026-12-09 |
 | [0016](0016-calibration.md) | Calibration of the main model, and the dashboard's predictions file | #7 | Alice | 2026-12-04 |
 | [0017](0017-dashboard.md) | Streamlit dashboard and officer guide (W10) | #11 | Alice | 2026-12-04 |
+| [0020](0020-joseph-contribution.md) | Joseph's contribution statement (W15) | #16 | Joseph | 2026-12-10 |
