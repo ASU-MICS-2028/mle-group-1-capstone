@@ -1,6 +1,6 @@
 ---
 id: 0003
-status: Proposed
+status: Accepted
 date: 2026-11-15
 owner: Joseph (proposed) · W01 owner to confirm
 issue: "#2"

@@ -1,6 +1,6 @@
 ---
 id: 0001
-status: Proposed
+status: Accepted
 date: 2026-11-15
 owner: Joseph (proposed) · whole team to accept
 issue: "#1"
