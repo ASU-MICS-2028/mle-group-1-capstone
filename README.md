@@ -28,6 +28,15 @@ git diff --stat learnings/tables/
 
 No data yet? `.venv/bin/python src/synthetic.py` writes a fake table in the real shape, so you can build and test code.
 
+## Run the dashboard
+
+```sh
+.venv/bin/python src/calibrate.py        # writes data/processed/predictions.parquet (2023 until the test run)
+.venv/bin/streamlit run app/app.py       # or: ... app/app.py -- --synthetic  (no data needed)
+```
+
+How an officer reads it: [report/explainer.md](report/explainer.md).
+
 ## Where things are
 
 | Path | What |

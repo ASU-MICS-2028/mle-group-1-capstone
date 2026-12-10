@@ -17,3 +17,5 @@ One file per change (usually one per PR). Each records **what** changed, **who**
 | [0013](0013-model-comparison.md) | Four models on 2023, with and without land features | #7 | Alice | 2026-12-04 |
 | [0014](0014-land-change-addon.md) | Land-change add-on (W14): no value beyond rain | #15 | Joseph | 2026-12-06 |
 | [0015](0015-ethics-pack.md) | Ethics and fairness pack (W09) | #10 | Joseph | 2026-12-09 |
+| [0016](0016-calibration.md) | Calibration of the main model, and the dashboard's predictions file | #7 | Alice | 2026-12-04 |
+| [0017](0017-dashboard.md) | Streamlit dashboard and officer guide (W10) | #11 | Alice | 2026-12-04 |
