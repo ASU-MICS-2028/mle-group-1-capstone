@@ -26,3 +26,7 @@ owner: Liza
 
 ## Index line for Joseph to add after merge (rule 9)
 - **`docs/changes/README.md`:** `| [0028](0028-liza-contribution.md) | Liza's contribution statement | #16 | Liza | 2026-12-10 |`
+
+## Follow-up (10 Dec, report editing)
+- Added the W12 report-editing paragraph, which Liza wrote herself after editing the report, and matched the section numbers to the report (Section 2 related work, Section 5.5 and Appendix C derivations). Keeps Joseph's review edit ("seven sources").
+- Review (Joseph): the IFRC report (ref [2]) describes the Black Volta overflowing at Buipe after heavy rain, not a release from the Bui Dam. The report sentence and this statement now say so: 35,857 people affected in Savannah and Volta, 26,857 of them in Volta.
