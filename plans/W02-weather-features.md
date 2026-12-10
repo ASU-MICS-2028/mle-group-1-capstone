@@ -2,7 +2,7 @@
 workstream: W02
 issue: "#3"
 owner: Joseph (@josetseph)
-status: In review
+status: Done
 needs: none (region polygons come from geoBoundaries directly if W01's src/regions.py isn't ready)
 due: 2026-11-19
 ---
