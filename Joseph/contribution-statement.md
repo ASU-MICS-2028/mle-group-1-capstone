@@ -11,7 +11,7 @@
 - land and terrain features (W03, decision 0008);
 - the region-week table.
 
-I also built the evaluation harness with its three baselines (W05) and the forecast experiment, which tested what perfect rain knowledge would add. I fixed every reproducibility gap a fresh-clone test found.
+I also built the evaluation harness with its three baselines (W05) and the forecast experiment, which tested what perfect rain knowledge would add. I fixed every reproducibility gap a fresh-clone test found. For the label audit, I rechecked 20 sampled flood records against public news, keeping the article behind each verdict: 11 were corroborated and 1 had a date wrong by more than a year.
 
 **Analyses I took over.**
 - **W14 (land change):** it adds nothing beyond rain.
