@@ -19,8 +19,8 @@ The labels come from the news. A model could learn where journalists are as well
 
 ## Steps
 - [x] Draw a random sample of 100 Ghana events (2015–2025), stratified by region, with a fixed seed.
-- [ ] For each event, check the source article. Record whether it was a flood, whether the date is right (with the lag in days), whether the location is right, and the type: rain, river, dam spill or other. The audit sheet lives in `data/` and isn't committed; only the aggregate results are.
-- [ ] Measure precision overall and by region, with bootstrap confidence intervals.
+- [x] ~~For each event, check the source article.~~ Replaced: the original article links were unavailable, so the 100 records went through a public-source review (change 0021) and a 20-record hand recheck by Joseph (11 of 20 corroborated). Original step: Record whether it was a flood, whether the date is right (with the lag in days), whether the location is right, and the type: rain, river, dam spill or other. The audit sheet lives in `data/` and isn't committed; only the aggregate results are.
+- [x] Measure corroboration overall and by region, with confidence intervals (27/100; region-weighted 31.6%, 22.0–41.3%; `learnings/tables/w04_hand_check_summary.csv`).
 - [x] Compare against the Global Flood Database for 2015–2018: which satellite-seen floods have no news report, by region.
 - [x] Write a proposed label-rule decision and learning note.
 

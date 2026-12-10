@@ -2,7 +2,7 @@
 workstream: W03
 issue: "#4"
 owner: Joseph (@josetseph), taken over from Alice on 3 Dec
-status: In review
+status: Done
 needs: none
 due: 2026-11-25
 ---

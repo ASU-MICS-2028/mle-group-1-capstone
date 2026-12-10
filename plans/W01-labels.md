@@ -2,7 +2,7 @@
 workstream: W01
 issue: "#2"
 owner: Joseph (@josetseph)
-status: In review
+status: Done
 needs: none
 due: 2026-11-18
 ---
