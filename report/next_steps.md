@@ -7,7 +7,7 @@ Same frozen predictions (`data/processed/predictions_test.parquet`), different l
 
 | Source | Online? | Access | What it gives for Ghana 2024–25 | Use |
 |---|---|---|---|---|
-| [GDACS](https://www.gdacs.org) | Yes | Open, no account | Large floods only, with dates and polygons (e.g. 25 May–6 Jun 2024) | Did the dashboard warn those regions in those weeks? |
+| [GDACS](https://www.gdacs.org) | Yes | Open, no account | Two floods, both centred in Greater Accra (25 May–6 Jun 2024, 18–20 May 2025) | **Done:** Greater Accra was warned in all 5 event weeks ([note](../learnings/gdacs-floods-were-warned-but-are-few.md)) |
 | [EM-DAT](https://www.emdat.be) | Yes | Free account for non-commercial use ([knowledge/em-dat.md](../knowledge/em-dat.md)) | Large disasters with dates and affected regions | Same check, plus deaths and people affected |
 | [Global Flood Database](https://developers.google.com/earth-engine/datasets/catalog/GLOBAL_FLOOD_DB_MODIS_EVENTS_V1) | Yes | Earth Engine | Ends in 2018; one Ghana event in 2015–18 | Already used in the label audit (W04) |
 | IFRC GO / ReliefWeb | Yes | Open | Appeal and situation reports, as text | Dates and districts for the largest events |
