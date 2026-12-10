@@ -48,6 +48,11 @@ def predictions(synthetic: bool) -> pd.DataFrame:
         st.error(f"`{p.relative_to(ROOT)}` was made before the alert rule (decision 0012). Run `python src/calibrate.py`"
                  f"{' --synthetic' if synthetic else ''} again.")
         st.stop()
+    band = p.with_name(p.stem + "_band.parquet")  # from src/uncertainty.py; optional
+    if band.exists():
+        d = d.merge(pd.read_parquet(band), on=["region_id", "week_start"], how="left", validate="1:1")
+    else:
+        d["p_lo"] = d["p_hi"] = np.nan
     return d
 
 
@@ -82,6 +87,9 @@ def main():
     w["watch"] = w.alert
     w["why_warned"] = np.select([w.rank_in_week <= TOP_K, w.above_floor], [TOP, UNUSUAL], "")
     w["risk"] = w.p.map(pct)
+    has_band = w.p_lo.notna().all()
+    w["range"] = [f"{pct(a)}–{pct(b)}" for a, b in zip(w.p_lo, w.p_hi)] if has_band else ""
+    w["label_x"] = w.p_hi if has_band else w.p  # the % label sits just past the band
     w["rain_vs_normal"] = (w.rain_7d_mm - w.rain_7d_mm_normal).round(0)
 
     # --- headline -------------------------------------------------------------------------------------------
@@ -98,12 +106,13 @@ def main():
     # --- map and ranked list --------------------------------------------------------------------------------
     left, right = st.columns([1.1, 1])
     # The map gets plain GeoJSON: each region's shape plus this week's numbers as its properties.
-    cols = ["region_id", "region_name", "p", "risk", "watch", "why_warned", "rain_7d_mm", "rain_7d_mm_normal"]
+    cols = ["region_id", "region_name", "p", "risk", "range", "watch", "why_warned", "rain_7d_mm", "rain_7d_mm_normal"]
     g = regions()[["region_id", "geometry"]].merge(w[cols], on="region_id")
     geo = alt.InlineData(values=g.__geo_interface__, format=alt.DataFormat(property="features", type="json"))
 
     def tips(prefix=""):
         return [alt.Tooltip(f"{prefix}region_name:N", title="Region"), alt.Tooltip(f"{prefix}risk:N", title="Flood risk"),
+                alt.Tooltip(f"{prefix}range:N", title="Likely range (90%)"),
                 alt.Tooltip(f"{prefix}rain_7d_mm:Q", title="Rain, last 7 days (mm)", format=".0f"),
                 alt.Tooltip(f"{prefix}rain_7d_mm_normal:Q", title="Normal for the month (mm)", format=".0f"),
                 alt.Tooltip(f"{prefix}why_warned:N", title="Warned because")]
@@ -131,10 +140,16 @@ def main():
     bar = bars.mark_bar(cornerRadiusEnd=4, height=14).encode(
         color=alt.Color("why_warned:N", title=None, scale=alt.Scale(domain=[TOP, UNUSUAL, ""], range=[RED, AMBER, GREY]),
                         legend=alt.Legend(orient="bottom", values=[TOP, UNUSUAL])))
-    label = bars.mark_text(align="left", dx=4, color=INK, fontSize=11).encode(text="risk:N")
+    label = bars.mark_text(align="left", dx=4, color=INK, fontSize=11).encode(x="label_x:Q", text="risk:N")
+    layers = bar + label
+    if has_band:  # uncertainty band (src/uncertainty.py): a thin line from the low to the high end of the 90% range
+        layers = bar + bars.mark_rule(color=INK, strokeWidth=1.5).encode(x="p_lo:Q", x2="p_hi:Q") + label
     with right:
         st.subheader("All 16 regions, highest first")
-        st.altair_chart((bar + label).properties(height=470), width="stretch")
+        st.altair_chart(layers.properties(height=470), width="stretch")
+        if has_band:
+            st.caption("Thin line: how far the risk would move if the model had learned from a different sample of the "
+                       "same training years (90% range). It shows how sure the number is, not a second forecast.")
 
     # --- why this week --------------------------------------------------------------------------------------
     st.subheader("Why this week?")
@@ -142,7 +157,8 @@ def main():
     r = w[w.region_name == region].iloc[0]
     month = pd.Timestamp(week).strftime("%B")
     m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Flood risk", pct(r.p), help="Calibrated chance of at least one news-reported flood this week.")
+    m1.metric("Flood risk", pct(r.p), help="Calibrated chance of at least one news-reported flood this week."
+              + (f" Likely range (90%): {r.range}." if has_band else ""))
     m2.metric("Rain, last 7 days", f"{r.rain_7d_mm:.0f} mm", f"{r.rain_7d_mm - r.rain_7d_mm_normal:+.0f} mm vs normal "
               f"for {month}", delta_color="inverse")
     m3.metric("Rain, last 30 days", f"{r.rain_30d_mm:.0f} mm", f"{r.rain_30d_mm - r.rain_30d_mm_normal:+.0f} mm vs normal",
@@ -159,14 +175,18 @@ def main():
 
     hist = df[df.region_name == region].sort_values("week_start")
     line = alt.Chart(hist).mark_line(color=RED, strokeWidth=2).encode(
-        x=alt.X("week_start:T", title=None, axis=alt.Axis(format="%d %b")), y=alt.Y("p:Q", title="Flood risk", axis=alt.Axis(format="%")),
+        x=alt.X("week_start:T", title=None, axis=alt.Axis(format="%b %Y")), y=alt.Y("p:Q", title="Flood risk", axis=alt.Axis(format="%")),
         tooltip=[alt.Tooltip("week_start:T", title="Week of", format="%d %b %Y"),
                  alt.Tooltip("p:Q", title="Flood risk", format=".0%"), alt.Tooltip("flood:Q", title="Flood reported (1 = yes)")])
     hits = alt.Chart(hist[hist.flood == 1]).mark_point(shape="triangle-down", size=90, filled=True, color=MAROON).encode(
         x="week_start:T", y="p:Q", tooltip=[alt.Tooltip("week_start:T", title="Flood reported, week of", format="%d %b %Y")])
     now = alt.Chart(pd.DataFrame({"week_start": [week]})).mark_rule(color=MUTED, strokeDash=[4, 3]).encode(x="week_start:T")
-    st.altair_chart((line + hits + now).properties(height=220, title=f"{region}: risk each week. "
-                    "▼ = a flood was reported that week. Dashed line = the week shown above."), width="stretch")
+    layers = line + hits + now
+    if has_band:
+        layers = alt.Chart(hist).mark_area(color=RED, opacity=0.15).encode(x="week_start:T", y="p_lo:Q", y2="p_hi:Q") + layers
+    st.altair_chart(layers.properties(height=220, title=f"{region}: risk each week"
+                    + (" (shaded: 90% range)" if has_band else "") + ". ▼ = a flood was reported that week. "
+                    "Dashed line = the week shown above."), width="stretch")
 
     # --- what this means ------------------------------------------------------------------------------------
     st.subheader("Read this before acting")
@@ -187,9 +207,9 @@ def main():
 """)
 
     with st.expander("Table view (all regions this week)"):
-        st.dataframe(w[["region_name", "risk", "why_warned", "rain_7d_mm", "rain_7d_mm_normal", "rain_30d_mm",
+        st.dataframe(w[["region_name", "risk", "range", "why_warned", "rain_7d_mm", "rain_7d_mm_normal", "rain_30d_mm",
                         "floods_prev_4w"]].rename(columns={
-                            "region_name": "Region", "risk": "Flood risk", "why_warned": "Warned because",
+                            "region_name": "Region", "risk": "Flood risk", "range": "Likely range (90%)", "why_warned": "Warned because",
                             "rain_7d_mm": "Rain 7 days (mm)", "rain_7d_mm_normal": "Normal 7 days (mm)",
                             "rain_30d_mm": "Rain 30 days (mm)", "floods_prev_4w": "Floods last 4 weeks"}),
                      hide_index=True, width="stretch")
