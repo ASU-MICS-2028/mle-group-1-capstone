@@ -1,0 +1,10 @@
+# Dashboard look (W10): always light, in the report colours, whatever the laptop's setting.
+[theme]
+base = "light"
+primaryColor = "#C9482E"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#FDF2EA"
+textColor = "#2A1A20"
+
+[browser]
+gatherUsageStats = false

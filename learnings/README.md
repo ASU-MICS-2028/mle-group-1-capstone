@@ -15,7 +15,7 @@
 
 <!-- index: generated from each note's frontmatter; edit the notes, not this table -->
 
-## Lessons: what to repeat or avoid (18)
+## Lessons: what to repeat or avoid (19)
 
 | Note | In one line |
 |---|---|
@@ -35,6 +35,7 @@
 | [Rank on the upper bound under uncertainty](rank-on-the-upper-bound-under-uncertainty.md) | When data is thin and stakes are high, rank on the upper bound so doubt favours the vulnerable |
 | [Recall at an alert budget has a chance level](recall-at-k-has-a-chance-level.md) | Recall@top-3 of 16 regions is 19% by pure chance; always quote it beside that |
 | [Report the named subgroup separately](report-the-named-subgroup-separately.md) | When the brief names a subgroup, give its own number, not a table of every group |
+| [Search for audits of your label source before claiming novelty](search-for-audits-of-your-label-source-before-claiming-novelty.md) | A novelty search found Groundsource already audited in West Africa, which narrowed our claim and backed our caveat |
 | [Source or stress-test every assumed number](source-or-stress-test-every-assumed-number.md) | An unsourced planning number costs marks; measure it, cite it, or show sensitivity |
 | [Stratify and group the split](stratify-and-group-the-split.md) | A split can be grouped by cluster and still lose marks if it isn't stratified |
 
@@ -60,7 +61,7 @@
 | [Test every diverging path in a table](test-every-diverging-path-in-a-table.md) | Where two reasonable choices exist, run both and pick with numbers in a saved table |
 | [Write pass rules before the stress test](write-pass-rules-before-the-stress-test.md) | Fix what counts as a pass before running stress tests, and report partial passes honestly |
 
-## Results worth remembering (14)
+## Results worth remembering (17)
 
 | Note | In one line |
 |---|---|
@@ -71,9 +72,12 @@
 | [Data gaps moved decisions more than models](data-gaps-moved-decisions-more-than-models.md) | Swapping models barely changed the answer; one coarse input swapped four of ten |
 | [Features that encode the period hurt on the future](features-that-encode-the-period-hurt-on-the-future.md) | Calendar and slow macro features learn which period a row came from, not risk |
 | [Hiding a column does not hide the group](hiding-a-column-does-not-hide-the-group.md) | Dropping a sensitive column rarely removes the group; other features act as proxies |
+| [Land change adds nothing beyond rain](land-change-adds-nothing-beyond-rain.md) | Adding one-year land-cover change and five-year built-up growth to the main model did not help on 2023, and it hurt the random forest |
 | [Land features help only when the region is unseen](land-features-help-only-unseen-regions.md) | Land features added nothing on 2023 but lifted tree models by ~0.04 PR-AUC when predicting an unseen region |
 | [Large polygons drive most of the label disagreement](large-polygons-drive-label-disagreement.md) | Label-rule choices barely matter, except big polygons under an "any region touched" rule |
 | [Leaky features top the leaderboard](leaky-features-top-the-leaderboard.md) | When many configurations are compared, the top scorers are usually the leaky ones |
+| [Rarely reported regions get almost no alerts](rare-reporting-regions-get-almost-no-alerts.md) | The main model's top-3 alerts catch 64% of flood weeks in the denser regions but 4% in the sparser ones; a per-region floor lifts that to 54% at the same precision |
+| [Reporting drift makes calibrated probabilities run low](reporting-drift-makes-calibrated-probabilities-run-low.md) | Every calibration option under-predicted 2022–23 (e.g. 8.5% vs 10.9%) because flood reports grow each year |
 | [Scorer tests catch what metrics miss](scorer-tests-catch-what-metrics-miss.md) | Unit tests on the deployed scorer found gaps that aggregate metrics never showed |
 | [Shuffled validation inflates scores](shuffled-validation-inflates-scores.md) | Shuffled splits overstate scores, most for flexible models that memorise units |
 | [Simple models held up better over time](simple-models-held-up-better-over-time.md) | On future data, regularised logistic regression beat random forest and LightGBM |

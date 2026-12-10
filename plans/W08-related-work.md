@@ -2,7 +2,7 @@
 workstream: W08
 issue: "#9"
 owner: Liza (@lnaikins)
-status: Not started
+status: Done
 needs: none
 due: 2026-12-04
 ---
@@ -22,9 +22,10 @@ due: 2026-12-04
 | Causes of Accra floods | the urbanisation and drainage papers in the options report |
 
 ## Steps
-- [ ] **Read each paper in full** before citing it (the options report verified only the citations).
-- [ ] Check novelty: search for existing uses of Groundsource in Ghana or West Africa.
-- [ ] Output: the notes, plus `report/related_work.md`.
+- [x] Citations and abstracts verified; three years corrected (4 Dec).
+- [x] **Read each paper in full** before citing it. Liza: Groundsource, Obeng Junior, Roberts, Saito (5 Dec), Nearing, Alfieri and Ghansah (6 Dec). Forson and Amoako & Frimpong Boamah were cut from §3 (no full text); Amoako & Inkoom is cited for its abstract only. Each source note shows its status.
+- [x] Check novelty: search for existing uses of Groundsource in Ghana or West Africa. Found an audit (Obeng Junior et al. 2026), no forecasting use; see the [learning](../learnings/search-for-audits-of-your-label-source-before-claiming-novelty.md).
+- [x] Output: the notes, plus `report/related_work.md` (draft).
 
 ## Read first
 [knowledge/existing-flood-tools.md](../knowledge/existing-flood-tools.md)

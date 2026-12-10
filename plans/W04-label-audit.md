@@ -1,8 +1,8 @@
 ---
 workstream: W04
 issue: "#5"
-owner: Germain (@germainemil1)
-status: In review
+owner: Germain (@germainemil1); 20-record recheck by Joseph (from 6 Dec)
+status: Done
 needs: none (works on the raw Ghana subset of Groundsource; doesn't need labels.parquet)
 due: 2026-11-27
 ---
