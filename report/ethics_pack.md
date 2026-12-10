@@ -1,8 +1,8 @@
 # Ethics and fairness review pack (LO5)
 
-Group 1 · W09 (issue #10) · owner Joseph (from Germain, 6 Dec). Draft for the report's Section 7 and Appendix D.
+Group 1 · W09 (issue #10) · owner Joseph (from Germain, 6 Dec). Source for the report's Section 7 and Appendix D.
 
-The pack has seven parts: a datasheet, a model card, results by region, a proxy test, one mitigation tested before and after, a regulatory mapping, and a harm analysis. All the numbers come from `src/fairness.py` and are saved in `learnings/tables/w09_fairness_2023.csv`. They're for **2023, the tuning year**. The per-region results for the test years (2024–2025) are added after the single W06 test run.
+The pack has seven parts: a datasheet, a model card, results by region, a proxy test, one mitigation tested before and after, a regulatory mapping, and a harm analysis. All the numbers come from `src/fairness.py` and are saved in `learnings/tables/w09_fairness_2023.csv`. Sections 1–3 use **2023, the tuning year**. Section 3b gives the check on the test years (2024–2025), from `src/final_test.py` and `learnings/tables/w09_fairness_test.csv`.
 
 **The groups here are regions, not people.** Our data holds no personal data. The fairness question is whether some regions get worse warnings because their floods are reported less often.
 
@@ -55,9 +55,18 @@ The main model knows each region by name (one indicator column per region) and h
 - **Simply warning more regions doesn't fix it.** Top 5 uses about the same number of warnings and reaches only 21% in the sparser regions.
 - **Not every region gains.** Bono (2 flood weeks), Upper West (2) and Western North (3) are still not caught.
 
-**Proposed:** [decision 0012](../docs/decisions/0012-region-floor-alerts.md) uses the floor for the dashboard's alerts. The test-year check comes after the W06 test run.
+**Proposed:** [decision 0012](../docs/decisions/0012-region-floor-alerts.md) uses the floor for the dashboard's alerts; [decision 0014](../docs/decisions/0014-operating-point-frozen.md) froze it before the test.
 
 **Caveat:** this is one year, chosen in advance but scored on the tuning year. Some 2023 sparser-region floods (Bono East, Oti) were Akosombo spill floods along the Volta. The test years are the honest check.
+
+## 3b. The test years (2024–2025)
+
+| Setting | Denser 8 | Sparser 8 | All | Warnings per week |
+|---|---|---|---|---|
+| Main model, top 3 | 62% (58 of 94) | 24% (4 of 17; 10–47%) | 56% | 3.0 |
+| Top 3 + region floor | 66% (62 of 94) | 35% (6 of 17; 17–59%) | 61% | 3.9 |
+
+The gap stayed and the floor helped less than on 2023. It narrows the gap but doesn't close it. The sparser regions had only 17 reported flood weeks in the two years, so the ranges are wide. Only 16% of test-year warnings were followed by a reported flood, against 26% in 2023.
 
 ---
 
@@ -110,7 +119,7 @@ The main model knows each region by name (one indicator column per region) and h
 **Model details**
 - Logistic regression with an L2 penalty, C = 0.001, and balanced class weights (decision 0010). Built with scikit-learn 1.9.
 - **Features:** rain over 1, 3, 7, 14 and 30 days; the wettest day in the last 7; soil moisture; month; region; floods reported in the previous 4 weeks. Rain and other skewed features are log-transformed, and every feature is standardised on the training rows.
-- **Trained on 2015–2022, tuned on 2023.** The 2024–2025 test years are used once.
+- **Trained on 2015–2022 and tuned on 2023.** Refitted on 2015–2023 for the single test on 2024–2025.
 - Owners: MLE Group 1. Code licence: as in the repository.
 
 **Intended use**
@@ -127,19 +136,23 @@ The main model knows each region by name (one indicator column per region) and h
 **Factors**
 - **Region**, and **denser against sparser regions** (reported here).
 - **Season and coverage era:** relevant, and still to be reported.
-- **Region × rainy season:** the intersection to check once the test years are in.
+- **Region × rainy season:** not yet reported by intersection. The test years have too few sparser-region floods (17) to split them further.
 
 **Metrics**
 - **PR-AUC (main):** how well flood weeks are ranked at the top, against a chance level equal to the flood rate.
 - **Recall@3:** the share of flood weeks caught by warning the top 3 regions.
 - **Uncertainty:** 95% ranges from 1,000 bootstrap resamples of whole weeks, or Wilson intervals for small counts.
-- **Decision threshold:** top 3 plus the region floor (proposed, decision 0012). *[Calibrated threshold: Alice, W06.]*
+- **Decision threshold:** top 3 plus the region floor (decisions 0012 and 0014). The dashboard shows probabilities calibrated by Platt scaling (decision 0013).
 
 **Results on 2023 (tuning year)**
 - **PR-AUC 0.386** (0.27–0.50), against 0.25 for the best baseline and 0.11 for chance.
 - **Recall@3 45%.**
 - **By group:** see Sections 1 and 3.
-- *[Test years 2024–2025: after the single W06 run.]*
+- **Test years 2024–2025 (single run):**
+  - PR-AUC 0.327 (0.233–0.444), against 0.281 for the seasonal baseline and 0.066 for chance.
+  - Recall@3 56%, 10 points more than the seasonal baseline (+3 to +17).
+  - The alert rule caught 61% of flood weeks at 3.9 warnings a week.
+  - Calibration held: mean predicted chance 6.5% against 5.5% observed in 2024, and 7.9% against 7.7% in 2025.
 
 **Training data.** See the datasheet. The base rate is 5.74% of the training rows, and 38% of Ghana's events are in Greater Accra.
 

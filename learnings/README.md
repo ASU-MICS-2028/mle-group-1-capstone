@@ -61,7 +61,7 @@
 | [Test every diverging path in a table](test-every-diverging-path-in-a-table.md) | Where two reasonable choices exist, run both and pick with numbers in a saved table |
 | [Write pass rules before the stress test](write-pass-rules-before-the-stress-test.md) | Fix what counts as a pass before running stress tests, and report partial passes honestly |
 
-## Results worth remembering (17)
+## Results worth remembering (18)
 
 | Note | In one line |
 |---|---|
@@ -81,4 +81,5 @@
 | [Scorer tests catch what metrics miss](scorer-tests-catch-what-metrics-miss.md) | Unit tests on the deployed scorer found gaps that aggregate metrics never showed |
 | [Shuffled validation inflates scores](shuffled-validation-inflates-scores.md) | Shuffled splits overstate scores, most for flexible models that memorise units |
 | [Simple models held up better over time](simple-models-held-up-better-over-time.md) | On future data, regularised logistic regression beat random forest and LightGBM |
+| [The test years: better than rain alone, a little better than the calendar](test-years-beat-rain-baselines-not-clearly-seasonal.md) | On 2024-2025 the frozen model catches 56% of flood weeks in its top 3 and beats the rain baselines clearly, but beats the seasonal baseline only on recall, not clearly on PR-AUC |
 | [Where and when beat rain alone (first baselines)](where-and-when-beat-rain-alone.md) | First baselines: the region-month flood rate beats rain-only models on 2023 |

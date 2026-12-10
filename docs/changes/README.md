@@ -20,3 +20,4 @@ One file per change (usually one per PR). Each records **what** changed, **who**
 | [0016](0016-calibration.md) | Calibration of the main model, and the dashboard's predictions file | #7 | Alice | 2026-12-04 |
 | [0017](0017-dashboard.md) | Streamlit dashboard and officer guide (W10) | #11 | Alice | 2026-12-04 |
 | [0020](0020-joseph-contribution.md) | Joseph's contribution statement (W15) | #16 | Joseph | 2026-12-10 |
+| [0022](0022-operating-point-and-test.md) | Operating point, diagnostics and the single test run (W06) | #7 | Joseph | 2026-12-10 |
