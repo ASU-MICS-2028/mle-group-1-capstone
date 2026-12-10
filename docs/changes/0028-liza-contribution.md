@@ -7,7 +7,7 @@ owner: Liza
 # 0028 · Liza's contribution statement
 
 ## What we did
-- Added Liza's half-page contribution statement and AI-use declaration (W15), in the same format as Joseph's, Alice's and Germain's. The report-editing (W12) paragraph is a placeholder that Liza fills in once the editing is done.
+- Added Liza's half-page contribution statement and AI-use declaration (W15), in the same format as Joseph's, Alice's and Germain's. The report-editing (W12) placeholder was removed before merge (Joseph, 10 Dec), so no unfinished text is submitted; Liza adds a paragraph in a follow-up PR if she edits the report.
 
 ## Files
 - `Liza/contribution-statement.md`
