@@ -4,8 +4,10 @@ alerts = top 3 + region floor at the 90th percentile (0012). Trained on 2015-202
 
     python src/final_test.py
     python src/final_test.py --synthetic   # dry run on the fake table first
+    python src/final_test.py --verify      # after the run: rebuild the same results and predictions, fail if anything differs
 
-It refuses to run if its result file already exists: the test set is used once. Writes
+It refuses a fresh run if its result file already exists: the test set is used once. --verify reruns the identical
+frozen setup to rebuild the dashboard's file and confirm the saved numbers; it changes nothing that was decided. Writes
 - learnings/tables/w06_test_2024_2025.csv       main model and baselines, PR-AUC / recall@3 / Brier with 95% ranges
 - learnings/tables/w06_test_alerts.csv          the frozen alert rule (and top 3) on the test years, overall and by year
 - learnings/tables/w09_fairness_test.csv        per-region and denser/sparser recall on the test years
@@ -29,6 +31,7 @@ from calibrate import CHOSEN, OPTIONS, TOP_K, base  # noqa: E402
 from evaluate import score  # noqa: E402
 from fairness import FLOOR_Q, per_region, top_k  # noqa: E402
 
+VERIFY = "--verify" in sys.argv
 SYN = "--synthetic" in sys.argv  # dry run on the fake table; writes *_synthetic files, never reported
 TAG = "_synthetic" if SYN else ""
 OUT = ROOT / "learnings" / "tables"
@@ -56,7 +59,7 @@ def alert_summary(d, warned, label):
 
 
 def main():
-    if RESULT.exists():
+    if RESULT.exists() and not VERIFY:
         raise SystemExit(f"{RESULT.name} exists: the test set has been used. Read the saved results instead.")
     df = pd.read_parquet(ROOT / "data" / "processed" / f"table{TAG}.parquet")
     train, test = df[year(df) <= 2023], df[year(df) >= 2024].copy()
@@ -113,6 +116,13 @@ def main():
             "rain_7d_mm_normal", "rain_30d_mm_normal", "above_floor", "alert", "model", "calibration", "trained_on"]
     pred[keep].to_parquet(ROOT / "data" / "processed" / f"predictions_test{TAG}.parquet", index=False)
 
+    if VERIFY:
+        saved = pd.read_csv(RESULT)
+        same = np.allclose(saved.select_dtypes("number"), res.round(4).select_dtypes("number"), equal_nan=True, atol=1e-4)
+        print("verify:", "results match the saved test run" if same else "MISMATCH with the saved test run")
+        if not same:
+            raise SystemExit(1)
+        return
     al.round(4).to_csv(OUT / f"w06_test_alerts{TAG}.csv", index=False)
     fair.round(4).to_csv(OUT / f"w09_fairness_test{TAG}.csv", index=False)
     res.round(4).to_csv(RESULT, index=False)  # written last: its existence marks the test as used
