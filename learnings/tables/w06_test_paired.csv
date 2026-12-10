@@ -1,0 +1,4 @@
+baseline,n,positives,base_rate,pr_auc_without,pr_auc_with,pr_auc_gain,pr_auc_gain_lo,pr_auc_gain_hi,recall_at_3_without,recall_at_3_with,recall_at_3_gain,recall_at_3_gain_lo,recall_at_3_gain_hi
+seasonal_rate,1680,111,0.0661,0.2807,0.3266,0.0459,-0.0101,0.1068,0.4595,0.5586,0.0991,0.0278,0.1743
+rain_rule,1680,111,0.0661,0.1189,0.3266,0.2077,0.1291,0.3067,0.3063,0.5586,0.2523,0.1522,0.3554
+logistic_rain,1680,111,0.0661,0.119,0.3266,0.2076,0.1337,0.3033,0.2703,0.5586,0.2883,0.1887,0.3871

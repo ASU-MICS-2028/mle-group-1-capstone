@@ -12,13 +12,13 @@ One plan per workstream, each tracked by a GitHub issue. The plan is the source 
 | W03 | [#4](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/4) | [Land and terrain features](W03-land-and-terrain-features.md) | — | 25 Nov | Joseph (from Alice, 3 Dec) | In review |
 | W04 | [#5](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/5) | [Label audit](W04-label-audit.md) | — | 27 Nov | Joseph (from Germain, 6 Dec) | In review |
 | W05 | [#6](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/6) | [Table builder, evaluation harness, baselines](W05-evaluation-harness-and-baselines.md) | — (synthetic) | 19 Nov | Joseph | In review |
-| W06 | [#7](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/7) | [Compare ≥4 models](W06-model-comparison.md) | W05 | 27 Nov | Alice | In progress |
+| W06 | [#7](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/7) | [Compare ≥4 models](W06-model-comparison.md) | W05 | 27 Nov | Alice; finished by Joseph (10 Dec) | Done |
 | W07 | [#8](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/8) | [Derivations (LO3)](W07-derivations.md) | — | 4 Dec | Liza | Done |
 | W08 | [#9](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/9) | [Related work (LO7)](W08-related-work.md) | — | 4 Dec | Liza | Done |
-| W09 | [#10](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/10) | [Ethics and fairness pack (LO5)](W09-ethics-pack.md) | W06 for the numbers | 11 Dec | Joseph (from Germain, 6 Dec) | Done on 2023 |
+| W09 | [#10](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/10) | [Ethics and fairness pack (LO5)](W09-ethics-pack.md) | W06 for the numbers | 11 Dec | Joseph (from Germain, 6 Dec) | Done |
 | W10 | [#11](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/11) | [Streamlit dashboard](W10-dashboard.md) | — (synthetic) | 11 Dec | Alice | In progress |
 | W11 | [#12](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/12) | [Mid-check, Fri 20 Nov](W11-mid-check.md) | W01, W02, W05 | 20 Nov | everyone (Joseph coordinates) | Not started |
-| W12 | [#13](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/13) | [Report and slides](W12-report-and-slides.md) | results | 4 / 11 / 14 Dec | everyone (Liza edits) | Not started |
+| W12 | [#13](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/13) | [Report and slides](W12-report-and-slides.md) | results | 4 / 11 / 14 Dec | Joseph (10 Dec) | In progress |
 | W13 | [#14](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/14) | [Knowledge base and learnings](W13-knowledge-base.md) | — | ongoing | Joseph → everyone | In review |
 | W14 | [#15](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/15) | [Land-change add-on (optional)](W14-land-change-addon.md) | W03, W06 | 4 Dec | Joseph (from Germain, 6 Dec) | Done |
 | W15 | [#16](https://github.com/ASU-MICS-2028/mle-group-1-capstone/issues/16) | [Contribution statements and declarations](W15-contribution-and-declarations.md) | changes log | 11 Dec | each | Not started |

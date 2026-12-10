@@ -16,3 +16,4 @@ One file per decision. Copy [`../templates/decision.md`](../templates/decision.m
 | [0011](0011-land-features-not-in-main-model.md) | Land features: out of the main model; report the unseen-region gain | Proposed | 2026-12-04 |
 | [0012](0012-region-floor-alerts.md) | Alerts: top 3 plus a per-region floor | Proposed | 2026-12-09 |
 | [0013](0013-calibration-platt-on-all-earlier-years.md) | Calibration: Platt scaling fitted on every earlier year | Proposed | 2026-12-04 |
+| [0014](0014-operating-point-frozen.md) | Operating point frozen before the test: top 3 + region floor | Proposed | 2026-12-10 |
