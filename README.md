@@ -31,7 +31,7 @@ No data yet? `.venv/bin/python src/synthetic.py` writes a fake table in the real
 ## Run the dashboard
 
 ```sh
-.venv/bin/python src/calibrate.py        # writes data/processed/predictions.parquet (2023 until the test run)
+.venv/bin/python src/final_test.py --verify   # rebuilds data/processed/predictions_test.parquet (2024-25, the frozen model)
 .venv/bin/streamlit run app/app.py       # or: ... app/app.py -- --synthetic  (no data needed)
 ```
 

@@ -1,6 +1,6 @@
 ---
 id: 0007
-status: Proposed
+status: Accepted
 date: 2026-11-23
 owner: Joseph (W01) · team to accept
 issue: "#2"

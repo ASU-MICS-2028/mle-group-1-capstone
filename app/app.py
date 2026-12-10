@@ -3,9 +3,10 @@
     streamlit run app/app.py                   # real predictions (make them with: python src/calibrate.py)
     streamlit run app/app.py -- --synthetic    # fake predictions, for building and demos without data
 
-It reads data/processed/predictions.parquet: one row per region-week, from the main model (decision 0010),
-calibrated (decision 0013). Until the single test run, the file holds 2023 only, predicted by a model trained
-on 2015-2022, so every week shown is one the model never saw.
+It reads data/processed/predictions_test.parquet: one row per region-week of 2024-25, from the frozen main model
+(decisions 0010, 0013, 0014) trained on 2015-2023, so every week shown is one the model never saw. Rebuild it with
+python src/final_test.py --verify. If that file is missing it falls back to predictions.parquet (2023, trained on
+2015-2022, from python src/calibrate.py).
 
 Alert rule, decision 0012: warn the 3 highest-risk regions each week, plus any region whose score is above its own
 90th percentile of training-year scores ("unusual for this region"). The second part lets a region with few news
@@ -35,7 +36,9 @@ RAMP = ["#FDF2EA", "#F6CDB4", "#EC9C7A", "#C9482E", "#6E1A30"]  # one hue, light
 
 @st.cache_data
 def predictions(synthetic: bool) -> pd.DataFrame:
-    p = ROOT / "data" / "processed" / ("predictions_synthetic.parquet" if synthetic else "predictions.parquet")
+    proc = ROOT / "data" / "processed"
+    p = proc / "predictions_synthetic.parquet" if synthetic else next(
+        (f for f in (proc / "predictions_test.parquet", proc / "predictions.parquet") if f.exists()), proc / "predictions.parquet")
     if not p.exists():
         st.error(f"`{p.relative_to(ROOT)}` is missing. Run `python src/calibrate.py`"
                  f"{' --synthetic' if synthetic else ''} first (see the README).")
@@ -167,12 +170,14 @@ def main():
     st.markdown(f"""
 - **A low score does not mean safe.** The model learned from floods that made the news. Floods in rural areas,
   or ones nobody wrote about, are missing from what it learned, so some regions look safer than they are.
-- **The percentages are probably a little low.** Flood reports grow every year, and the model learned from earlier
-  years. Use the order (which region first) more than the exact number.
+- **The percentages held up in 2024–25:** on average the model said 7%, and 6.6% of region-weeks had a reported flood.
+  Still, use the order (which region first) more than the exact number.
 - **Who is warned:** the {TOP_K} highest-risk regions each week, plus any region whose risk is unusual *for that
-  region*. The second part matters because regions with few news reports rarely reach the top {TOP_K}. In the 2023
-  check this warned about 5 regions a week and caught 68% of flood weeks (top {TOP_K} alone: 45%); in the 8 less
-  densely populated regions, 54% instead of 4%. About 1 warning in 4 was followed by a reported flood.
+  region*. The second part matters because regions with few news reports rarely reach the top {TOP_K}. In the
+  2024–25 test this warned about 4 regions a week and caught 61% of flood weeks (top {TOP_K} alone: 56%); in the 8 less
+  densely populated regions, 6 of 17 instead of 4 of 17. About 1 warning in 6 was followed by a reported flood.
+- **Missed floods:** of the 43 flood weeks it missed in 2024–25, 20 came after a week no wetter than normal
+  (river or dam water, or a storm inside the week), and 29 had no flood in the 4 weeks before.
 - **Rain from the days before the week** drives the score, not a rain forecast. A storm that starts this week is
   not in it yet.
 - Model: {df.model.iloc[0]}, calibration: {df.calibration.iloc[0]}, trained on {df.trained_on.iloc[0]}.

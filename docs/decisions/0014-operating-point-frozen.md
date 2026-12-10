@@ -1,6 +1,6 @@
 ---
 id: 0014
-status: Proposed
+status: Accepted
 date: 2026-12-10
 owner: Joseph (W06, from Alice, 10 Dec) · team to accept
 issue: "#7"

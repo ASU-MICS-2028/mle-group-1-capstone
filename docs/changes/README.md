@@ -21,6 +21,7 @@ One file per change (usually one per PR). Each records **what** changed, **who**
 | [0017](0017-dashboard.md) | Streamlit dashboard and officer guide (W10) | #11 | Alice | 2026-12-04 |
 | [0020](0020-joseph-contribution.md) | Joseph's contribution statement (W15) | #16 | Joseph | 2026-12-10 |
 | [0022](0022-operating-point-and-test.md) | Operating point, diagnostics and the single test run (W06) | #7 | Joseph | 2026-12-10 |
+| [0023](0023-after-test-wrapup.md) | After the test: decisions accepted, dashboard on 2024–25, missed floods, next steps | #7 | Joseph | 2026-12-10 |
 | [0010](0010-flood-label-audit.md) | Flood-label audit and satellite comparison (W04) | #5 | Germain | 2026-12-03 |
 | [0018](0018-germain-contribution-draft.md) | Germain's contribution statement (W15) | #16 | Germain | 2026-12-07 |
 | [0019](0019-w12-audit-material.md) | Label-audit section and slide notes (W12) | #13 | Germain | 2026-12-09 |

@@ -1,6 +1,6 @@
 ---
 id: 0010
-status: Proposed
+status: Accepted
 date: 2026-12-04
 owner: Alice (W06) · team to accept at the clinic
 issue: "#7"
