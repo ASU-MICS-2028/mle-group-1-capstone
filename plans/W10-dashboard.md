@@ -22,5 +22,6 @@ For a NADMO regional officer: a map or list of the 16 regions with this week's r
 - [x] Real model: reads `data/processed/predictions.parquet` from `src/calibrate.py` (2023 for now). Run steps in [change 0017](../docs/changes/0017-dashboard.md); Joseph adds them to the README after merge.
 - [x] Officer guide: [`report/explainer.md`](../report/explainer.md).
 - [x] Alert rule from [decision 0012](../docs/decisions/0012-region-floor-alerts.md): top 3 plus the region floor, marked "unusual for this region" (9 Dec).
-- [ ] After the test run: show the latest weeks.
+- [x] After the test run: show the latest weeks (2024–25 predictions, Joseph, #46).
+- [x] Bar chart sorted highest first again; it had fallen back to A–Z ([change 0025](../docs/changes/0025-dashboard-bar-sort.md), 10 Dec).
 - [ ] Uncertainty band on the map or list.

@@ -121,8 +121,11 @@ def main():
         st.caption(f"Solid outline: the top {TOP_K}. Dashed outline: unusual for that region. "
                    f"Colours use a fixed 0–{RISK_MAX:.0%} scale.")
 
+    # Order the regions by risk in pandas and pass the list. sort="-x" is dropped when the bar and text layers are
+    # combined (Vega-Lite only keeps count/min/max sorts on a shared axis), and the chart fell back to A-Z.
+    highest_first = w.sort_values("p", ascending=False).region_name.tolist()
     bars = alt.Chart(w).encode(
-        y=alt.Y("region_name:N", sort="-x", title=None),
+        y=alt.Y("region_name:N", sort=highest_first, title=None),
         x=alt.X("p:Q", title="Flood risk", axis=alt.Axis(format="%", grid=False)),
         tooltip=tip)
     bar = bars.mark_bar(cornerRadiusEnd=4, height=14).encode(
