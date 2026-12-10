@@ -17,3 +17,4 @@ One file per decision. Copy [`../templates/decision.md`](../templates/decision.m
 | [0012](0012-region-floor-alerts.md) | Alerts: top 3 plus a per-region floor | Proposed | 2026-12-09 |
 | [0013](0013-calibration-platt-on-all-earlier-years.md) | Calibration: Platt scaling fitted on every earlier year | Proposed | 2026-12-04 |
 | [0014](0014-operating-point-frozen.md) | Operating point frozen before the test: top 3 + region floor | Proposed | 2026-12-10 |
+| [0009](0009-retain-label-rule-after-audit.md) | Keep the label rule after the audit; call the target reported flooding | Proposed | 2026-12-03 |
