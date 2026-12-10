@@ -25,8 +25,8 @@ due: 2026-12-04 (full draft) · 2026-12-11 (repo) · 2026-12-14 (slides)
 14. Appendix
 
 ## Steps
-- [ ] Use the Ashesi report template and our past format (see the team's deliverable conventions). Write in Word, export to PDF.
-- [ ] Build each section from `learnings/`, `docs/decisions/` and saved results. No number appears that isn't in `learnings/results_index.md`.
-- [ ] Build the AI-use declaration from the AI-use tables in `docs/changes/`.
-- [ ] Slides: Ashesi formal template. Six slots (2/3/4/3/2/1 minutes), and every member speaks.
-- [ ] Two rehearsals, plus a Q&A drill on the parts you didn't build.
+- [x] Use the Ashesi report template and our past format (see the team's deliverable conventions). Write in Word, export to PDF.
+- [x] Build each section from `learnings/`, `docs/decisions/` and saved results. No number appears that isn't in `learnings/results_index.md`.
+- [x] Build the AI-use declaration from the AI-use tables in `docs/changes/`.
+- [x] Slides: Ashesi formal template. Six slots (2/3/4/3/2/1 minutes), and every member speaks.
+- [ ] Two rehearsals, plus a Q&A drill on the parts you didn't build ([crib sheet](../report/qa_crib_sheet.md)).

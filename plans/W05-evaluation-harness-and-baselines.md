@@ -2,7 +2,7 @@
 workstream: W05
 issue: "#6"
 owner: Joseph (@josetseph)
-status: In review
+status: Done
 needs: none (builds on the synthetic table; switches to the real one when W01/W02 land)
 due: 2026-11-19
 ---

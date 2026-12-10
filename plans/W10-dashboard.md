@@ -2,7 +2,7 @@
 workstream: W10
 issue: "#11"
 owner: Alice (@thealiceiris)
-status: In progress
+status: Done
 needs: none to build (uses the synthetic table); W06's saved model for the real scores
 due: 2026-12-11
 ---
@@ -24,4 +24,4 @@ For a NADMO regional officer: a map or list of the 16 regions with this week's r
 - [x] Alert rule from [decision 0012](../docs/decisions/0012-region-floor-alerts.md): top 3 plus the region floor, marked "unusual for this region" (9 Dec).
 - [x] After the test run: show the latest weeks (2024–25 predictions, Joseph, #46).
 - [x] Bar chart sorted highest first again; it had fallen back to A–Z ([change 0025](../docs/changes/0025-dashboard-bar-sort.md), 10 Dec).
-- [ ] Uncertainty band on the map or list.
+- Not done, moved to future work: an uncertainty band on the map or list.
