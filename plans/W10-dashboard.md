@@ -24,4 +24,4 @@ For a NADMO regional officer: a map or list of the 16 regions with this week's r
 - [x] Alert rule from [decision 0012](../docs/decisions/0012-region-floor-alerts.md): top 3 plus the region floor, marked "unusual for this region" (9 Dec).
 - [x] After the test run: show the latest weeks (2024–25 predictions, Joseph, #46).
 - [x] Bar chart sorted highest first again; it had fallen back to A–Z ([change 0025](../docs/changes/0025-dashboard-bar-sort.md), 10 Dec).
-- Not done, moved to future work: an uncertainty band on the map or list.
+- [x] Uncertainty band on the list and the region's weekly chart: a 90% range from 200 week-bootstrap refits of the frozen model on 2015–2023 (`src/uncertainty.py`, [change 0029](../docs/changes/0029-uncertainty-band.md), 10 Dec). Not on the map: one colour per region can't show a range.
