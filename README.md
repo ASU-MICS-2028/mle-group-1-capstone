@@ -4,7 +4,7 @@ Should a NADMO regional office or district assembly prepare for flooding this we
 
 ICS553 Machine Learning Essentials, Ashesi University · Alice, Germain, Joseph, Liza · approved 9 Nov 2026 ([decision 0002](docs/decisions/0002-project-flood-early-warning.md))
 
-**Live dashboard:** https://ghana-flood-warning-miink3gwpq-bq.a.run.app (2024–25 test weeks, the frozen model; Google Cloud Run, [decision 0015](docs/decisions/0015-publish-dashboard-predictions.md)). The first load after a quiet spell takes a few seconds.
+**Live dashboard:** https://ghana-flood-warning-miink3gwpq-bq.a.run.app. It shows every week of 2026 up to this week, updated every Monday ([decision 0016](docs/decisions/0016-live-model-for-2026.md)), and the 2024–25 test weeks of the frozen model ([decision 0015](docs/decisions/0015-publish-dashboard-predictions.md)). The first load after a quiet spell takes a few seconds.
 
 ## Reproduce it
 
@@ -39,6 +39,16 @@ No data yet? `.venv/bin/python src/synthetic.py` writes a fake table in the real
 ```
 
 How an officer reads it: [report/explainer.md](report/explainer.md).
+
+The 2026 view (needs Earth Engine, like `src/weather.py`):
+
+```sh
+.venv/bin/python src/live.py --fit      # once: fit the live model on 2015-2025 -> app/data/live_model.json (about 40 s)
+.venv/bin/python src/live.py            # score every week of 2026 up to this week -> app/data/predictions_live.parquet (about 1 min)
+.venv/bin/python src/w16_june_check.py  # the June 2026 floods check
+```
+
+The weekly update runs the second line on Cloud Run every Monday; set it up once with `PROJECT=<project-id> sh deploy/weekly_job.sh`.
 
 Redeploy the live copy (needs access to the team's Google Cloud project; the project ID is not kept in this repo):
 

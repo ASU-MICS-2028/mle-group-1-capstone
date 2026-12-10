@@ -61,10 +61,11 @@
 | [Test every diverging path in a table](test-every-diverging-path-in-a-table.md) | Where two reasonable choices exist, run both and pick with numbers in a saved table |
 | [Write pass rules before the stress test](write-pass-rules-before-the-stress-test.md) | Fix what counts as a pass before running stress tests, and report partial passes honestly |
 
-## Results worth remembering (19)
+## Results worth remembering (20)
 
 | Note | In one line |
 |---|---|
+| [The live model warned for the June 2026 floods](the-live-model-warned-for-june-2026.md) | Without labels after Feb 2026 the live model drops recent floods (2023 PR-AUC 0.386 → 0.273) but warned all 6 documented flood region-weeks of June–July 2026 |
 | [A fresh-clone test reproduced the results, once it found the code](fresh-clone-test-reproduced-the-results.md) | A fresh-clone test reproduced the labels and every baseline table byte for byte, but only after guessing the branch, and it stopped at Earth Engine |
 | [A perfect rain forecast adds little](perfect-rain-forecast-adds-little.md) | Even the rain that actually fell during the week lifts 2023 PR-AUC by only 0.04–0.06, and the 95% range of the gain includes zero |
 | [Bootstrap by the correlated unit](bootstrap-by-the-correlated-unit.md) | Resampling rows when rows are correlated gives intervals far too narrow |

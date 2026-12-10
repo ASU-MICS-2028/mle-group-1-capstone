@@ -3,10 +3,12 @@
     streamlit run app/app.py                   # real predictions (make them with: python src/calibrate.py)
     streamlit run app/app.py -- --synthetic    # fake predictions, for building and demos without data
 
-It reads data/processed/predictions_test.parquet: one row per region-week of 2024-25, from the frozen main model
-(decisions 0010, 0013, 0014) trained on 2015-2023, so every week shown is one the model never saw. Rebuild it with
-python src/final_test.py --verify. If that file is missing it falls back to predictions.parquet (2023, trained on
-2015-2022, from python src/calibrate.py).
+Two views:
+- 2026 (live, the default): app/data/predictions_live.parquet from src/live.py, the live model (decision 0016) trained
+  on 2015-2025 and scoring every week of 2026 up to this week. On Cloud Run the weekly job's copy is read from
+  LIVE_URL (refreshed every Monday); the bundled file is the fallback.
+- 2024-25 (test): data/processed/predictions_test.parquet (or the published copy in app/data/), the frozen main model
+  (decisions 0010, 0013, 0014) trained on 2015-2023. Rebuild it with python src/final_test.py --verify.
 
 Alert rule, decision 0012: warn the 3 highest-risk regions each week, plus any region whose score is above its own
 90th percentile of training-year scores ("unusual for this region"). The second part lets a region with few news
@@ -29,9 +31,30 @@ from regions import load as load_regions  # noqa: E402
 TOP_K = 3  # decision 0012: the 3 highest-risk regions each week, plus the region floor (computed in src/calibrate.py)
 TOP, UNUSUAL = f"Top {TOP_K} this week", "Unusual for this region"
 RISK_MAX = 0.4  # fixed colour scale, so a colour means the same risk in every week
-RED, MAROON, INK, MUTED, TINT, GREY = "#C9482E", "#6E1A30", "#2A1A20", "#76666B", "#FDF2EA", "#D9CFCB"
+# Blue theme (change 0031). Warnings: blue for the top 3, amber for "unusual for this region" (a second hue, so the
+# two reasons stay apart for colour-blind readers too).
+RED, MAROON, INK, MUTED, TINT, GREY = "#1D5FAE", "#0B2545", "#0B1F33", "#5B6B7F", "#EAF3FC", "#CDD6E0"
 AMBER = "#E8913A"
-RAMP = ["#FDF2EA", "#F6CDB4", "#EC9C7A", "#C9482E", "#6E1A30"]  # one hue, light -> dark (report colours)
+RAMP = ["#EAF3FC", "#B9D7F3", "#6FA8DC", "#1D5FAE", "#0B2545"]  # one hue, light -> dark
+LIVE_VIEW, TEST_VIEW = "2026 (live)", "2024–25 (test years)"
+
+
+@st.cache_data(ttl=3600)
+def live_predictions() -> pd.DataFrame | None:
+    """The weekly job's copy (LIVE_URL, refreshed every Monday), else the bundled one."""
+    url = os.environ.get("LIVE_URL")
+    if url:
+        try:
+            if url.startswith("gs://"):  # private bucket, read with the service's own account
+                import io
+                from google.cloud import storage
+                bucket, _, name = url[5:].partition("/")
+                return pd.read_parquet(io.BytesIO(storage.Client().bucket(bucket).blob(name).download_as_bytes()))
+            return pd.read_parquet(url)
+        except Exception:  # job not run yet, or the bucket is unreachable: use the bundled copy
+            pass
+    f = ROOT / "app" / "data" / "predictions_live.parquet"
+    return pd.read_parquet(f) if f.exists() else None
 
 
 @st.cache_data
@@ -51,7 +74,9 @@ def predictions(synthetic: bool) -> pd.DataFrame:
                  f"{' --synthetic' if synthetic else ''} again.")
         st.stop()
     band = p.with_name(p.stem + "_band.parquet")  # from src/uncertainty.py; optional
-    if band.exists():
+    if "p_lo" in d:
+        pass
+    elif band.exists():
         d = d.merge(pd.read_parquet(band), on=["region_id", "week_start"], how="left", validate="1:1")
     else:
         d["p_lo"] = d["p_hi"] = np.nan
@@ -74,13 +99,21 @@ def pct(x):
 def main():
     synthetic = "--synthetic" in sys.argv or os.environ.get("DASHBOARD_SYNTHETIC") == "1"
     st.set_page_config(page_title="Ghana weekly flood risk", layout="wide")
-    df = predictions(synthetic)
+    live = None if synthetic else live_predictions()
+    view = st.radio("Show", [LIVE_VIEW, TEST_VIEW] if live is not None else [TEST_VIEW], horizontal=True,
+                    label_visibility="collapsed")
+    is_live = view == LIVE_VIEW
+    df = live if is_live else predictions(synthetic)
 
     st.title("Which regions should prepare for flooding this week?")
     st.caption("Chance of at least one **news-reported** flood in each of Ghana's 16 regions in the coming week, "
-               "from the rain and soil wetness of the days before it, the month, and recent floods.")
+               "from the rain and soil wetness of the days before it and the month"
+               + (". Live model, trained on 2015–2025 (decision 0016)." if is_live else ", plus recent floods. "
+                  "These are the 2024–25 test weeks, which the frozen model never saw."))
     if synthetic:
         st.warning("**Practice data.** These numbers are made up, for building and demos only.")
+    if is_live:
+        st.caption(f"Updated {df.updated.iloc[0]}. Rain and soil data up to {pd.Timestamp(df.data_through.iloc[0]):%d %b %Y}.")
 
     weeks = sorted(df.week_start.unique())
     week = st.select_slider("Week starting (Monday)", options=weeks, value=weeks[-1],
@@ -93,6 +126,10 @@ def main():
     w["range"] = [f"{pct(a)}–{pct(b)}" for a, b in zip(w.p_lo, w.p_hi)] if has_band else ""
     w["label_x"] = w.p_hi if has_band else w.p  # the % label sits just past the band
     w["rain_vs_normal"] = (w.rain_7d_mm - w.rain_7d_mm_normal).round(0)
+    if is_live and w.provisional.any():
+        st.warning("**Provisional week.** CHIRPS, the rain data the model learned from, arrives about 5 weeks late, so "
+                   "this week uses NASA IMERG rain rescaled to match it. On 2026 weeks with both, the two gave the same "
+                   "warning 91% of the time. The week is rescored with CHIRPS when it arrives.")
 
     # --- headline -------------------------------------------------------------------------------------------
     a, b, c = st.columns([2, 1, 1])
@@ -165,8 +202,11 @@ def main():
               f"for {month}", delta_color="inverse")
     m3.metric("Rain, last 30 days", f"{r.rain_30d_mm:.0f} mm", f"{r.rain_30d_mm - r.rain_30d_mm_normal:+.0f} mm vs normal",
               delta_color="inverse")
-    m4.metric("Floods reported, last 4 weeks", f"{r.floods_prev_4w:.0f}",
-              help="Weeks in the last 4 with at least one reported flood in this region.")
+    if is_live:
+        m4.metric("Soil wetness", f"{r.soil_moisture:.2f} m³/m³", help="ERA5-Land, top 7 cm, mean of the last 7 days.")
+    else:
+        m4.metric("Floods reported, last 4 weeks", f"{r.floods_prev_4w:.0f}",
+                  help="Weeks in the last 4 with at least one reported flood in this region.")
     if r.why_warned == TOP:
         st.info(f"**Warned:** {region} is in the top {TOP_K} regions this week.")
     elif r.why_warned == UNUSUAL:
@@ -180,21 +220,26 @@ def main():
         x=alt.X("week_start:T", title=None, axis=alt.Axis(format="%b %Y")), y=alt.Y("p:Q", title="Flood risk", axis=alt.Axis(format="%")),
         tooltip=[alt.Tooltip("week_start:T", title="Week of", format="%d %b %Y"),
                  alt.Tooltip("p:Q", title="Flood risk", format=".0%"), alt.Tooltip("flood:Q", title="Flood reported (1 = yes)")])
-    hits = alt.Chart(hist[hist.flood == 1]).mark_point(shape="triangle-down", size=90, filled=True, color=MAROON).encode(
+    hits = alt.Chart(hist[hist.flood.eq(1)]).mark_point(shape="triangle-down", size=90, filled=True, color=MAROON).encode(
         x="week_start:T", y="p:Q", tooltip=[alt.Tooltip("week_start:T", title="Flood reported, week of", format="%d %b %Y")])
     now = alt.Chart(pd.DataFrame({"week_start": [week]})).mark_rule(color=MUTED, strokeDash=[4, 3]).encode(x="week_start:T")
     layers = line + hits + now
     if has_band:
         layers = alt.Chart(hist).mark_area(color=RED, opacity=0.15).encode(x="week_start:T", y="p_lo:Q", y2="p_hi:Q") + layers
     st.altair_chart(layers.properties(height=220, title=f"{region}: risk each week"
-                    + (" (shaded: 90% range)" if has_band else "") + ". ▼ = a flood was reported that week. "
-                    "Dashed line = the week shown above."), width="stretch")
+                    + (" (shaded: 90% range)" if has_band else "")
+                    + (". Dashed line = the week shown above." if is_live else ". ▼ = a flood was reported that week. "
+                       "Dashed line = the week shown above.")), width="stretch")
 
     # --- what this means ------------------------------------------------------------------------------------
     st.subheader("Read this before acting")
     st.markdown(f"""
 - **A low score does not mean safe.** The model learned from floods that made the news. Floods in rural areas,
   or ones nobody wrote about, are missing from what it learned, so some regions look safer than they are.
+- **2026 is live.** No news labels exist after February 2026, so the live model leaves out "floods in the last
+  4 weeks". On 2018–2023 that cost little on average (PR-AUC 0.276 → 0.258), but more in a year of repeated floods
+  like 2023 (0.386 → 0.273). In June–July 2026 it warned every region with a documented flood
+  (Greater Accra, Central, Volta, Western).
 - **The percentages held up in 2024–25:** on average the model said 7%, and 6.6% of region-weeks had a reported flood.
   Still, use the order (which region first) more than the exact number.
 - **Who is warned:** the {TOP_K} highest-risk regions each week, plus any region whose risk is unusual *for that
@@ -209,8 +254,8 @@ def main():
 """)
 
     with st.expander("Table view (all regions this week)"):
-        st.dataframe(w[["region_name", "risk", "range", "why_warned", "rain_7d_mm", "rain_7d_mm_normal", "rain_30d_mm",
-                        "floods_prev_4w"]].rename(columns={
+        st.dataframe(w[["region_name", "risk", "range", "why_warned", "rain_7d_mm", "rain_7d_mm_normal", "rain_30d_mm"]
+                       + ([] if is_live else ["floods_prev_4w"])].rename(columns={
                             "region_name": "Region", "risk": "Flood risk", "range": "Likely range (90%)", "why_warned": "Warned because",
                             "rain_7d_mm": "Rain 7 days (mm)", "rain_7d_mm_normal": "Normal 7 days (mm)",
                             "rain_30d_mm": "Rain 30 days (mm)", "floods_prev_4w": "Floods last 4 weeks"}),
