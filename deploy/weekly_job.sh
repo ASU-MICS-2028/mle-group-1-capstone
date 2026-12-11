@@ -1,11 +1,12 @@
 #!/bin/sh
 # One-time setup of the weekly update (decision 0016). Run from the repo root by someone with Owner rights on the
 # team's Google Cloud project. The project ID is not kept in this repo: pass it in.
-#   PROJECT=<project-id> sh deploy/weekly_job.sh
-# Before the first run, register the project for noncommercial Earth Engine use (one form):
-#   https://code.earthengine.google.com/register
+#   PROJECT=<project-id> EE_PROJECT=<earth-engine-project-id> sh deploy/weekly_job.sh
+# EE_PROJECT is the project already registered for Earth Engine (the one in .env); it defaults to PROJECT.
+# Whoever runs this needs Owner rights on both projects.
 set -eu
 : "${PROJECT:?set PROJECT=<project-id>}"
+EE_PROJECT="${EE_PROJECT:-$PROJECT}"
 REGION=africa-south1
 SCHED_REGION=europe-west1                     # Cloud Scheduler is not offered in africa-south1
 SA="flood-warning-job@$PROJECT.iam.gserviceaccount.com"
@@ -16,7 +17,7 @@ gcloud services enable earthengine.googleapis.com cloudscheduler.googleapis.com 
 gcloud iam service-accounts describe "$SA" --project "$PROJECT" >/dev/null 2>&1 ||
   gcloud iam service-accounts create flood-warning-job --project "$PROJECT" --display-name "Ghana flood warning weekly job"
 for ROLE in roles/earthengine.viewer roles/serviceusage.serviceUsageConsumer; do
-  gcloud projects add-iam-policy-binding "$PROJECT" --member "serviceAccount:$SA" --role "$ROLE" --condition=None -q >/dev/null
+  gcloud projects add-iam-policy-binding "$EE_PROJECT" --member "serviceAccount:$SA" --role "$ROLE" --condition=None -q >/dev/null
 done
 
 # Private bucket: the job writes the predictions, the dashboard's service account reads them.
@@ -29,7 +30,7 @@ gcloud storage buckets add-iam-policy-binding "gs://$BUCKET" --member "serviceAc
 
 # The job: same image as the dashboard, run as python src/live.py --out gs://...
 gcloud run jobs deploy flood-warning-weekly --source . --region "$REGION" --project "$PROJECT" \
-  --service-account "$SA" --set-env-vars "EE_PROJECT=$PROJECT" --memory 1Gi --task-timeout 20m --max-retries 1 \
+  --service-account "$SA" --set-env-vars "EE_PROJECT=$EE_PROJECT" --memory 1Gi --task-timeout 20m --max-retries 1 \
   --command python --args "src/live.py,--out,$OBJ"
 gcloud run jobs add-iam-policy-binding flood-warning-weekly --region "$REGION" --project "$PROJECT" \
   --member "serviceAccount:$SA" --role roles/run.invoker -q >/dev/null
