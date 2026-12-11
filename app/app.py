@@ -10,12 +10,15 @@ Two views:
 - 2024-25 (test): data/processed/predictions_test.parquet (or the published copy in app/data/), the frozen main model
   (decisions 0010, 0013, 0014) trained on 2015-2023. Rebuild it with python src/final_test.py --verify.
 
+"Replay week by week" (W17) steps the same map through every week of one year, with a ✕ where a flood was reported.
+
 Alert rule, decision 0012: warn the 3 highest-risk regions each week, plus any region whose score is above its own
 90th percentile of training-year scores ("unusual for this region"). The second part lets a region with few news
 reports be warned after unusual rain; with top 3 alone, the 8 sparser regions were almost never warned.
 """
 import os
 import sys
+import time
 from pathlib import Path
 
 import altair as alt
@@ -92,8 +95,114 @@ def regions():
     return g
 
 
+@st.cache_data
+def region_points() -> pd.DataFrame:
+    """One point inside each region (not the centroid, which can fall outside an odd shape), for the ✕ marks."""
+    g = regions()
+    pt = g.geometry.representative_point()
+    return pd.DataFrame({"region_id": g.region_id, "lon": pt.x, "lat": pt.y})
+
+
 def pct(x):
     return f"{x:.0%}" if x >= 0.01 else "<1%"
+
+
+def week_table(df: pd.DataFrame, week) -> pd.DataFrame:
+    """One week's 16 regions, highest risk first, with the columns the map, list and table show."""
+    w = df[df.week_start == week].sort_values("p", ascending=False).reset_index(drop=True)
+    w["watch"] = w.alert
+    w["why_warned"] = np.select([w.rank_in_week <= TOP_K, w.above_floor], [TOP, UNUSUAL], "")
+    w["risk"] = w.p.map(pct)
+    has_band = w.p_lo.notna().all()
+    w["range"] = [f"{pct(a)}–{pct(b)}" for a, b in zip(w.p_lo, w.p_hi)] if has_band else ""
+    w["label_x"] = w.p_hi if has_band else w.p  # the % label sits just past the band
+    w["rain_vs_normal"] = (w.rain_7d_mm - w.rain_7d_mm_normal).round(0)
+    return w
+
+
+def tips(prefix=""):
+    return [alt.Tooltip(f"{prefix}region_name:N", title="Region"), alt.Tooltip(f"{prefix}risk:N", title="Flood risk"),
+            alt.Tooltip(f"{prefix}range:N", title="Likely range (90%)"),
+            alt.Tooltip(f"{prefix}rain_7d_mm:Q", title="Rain, last 7 days (mm)", format=".0f"),
+            alt.Tooltip(f"{prefix}rain_7d_mm_normal:Q", title="Normal for the month (mm)", format=".0f"),
+            alt.Tooltip(f"{prefix}why_warned:N", title="Warned because")]
+
+
+def risk_map(w: pd.DataFrame, height: int = 470, floods: bool = False) -> alt.LayerChart:
+    """The region map: risk colour on a fixed scale, solid outline = top 3, dashed = unusual for the region.
+    floods=True adds a ✕ on each region with a reported flood that week (test years only; 2026 has no labels)."""
+    # The map gets plain GeoJSON: each region's shape plus this week's numbers as its properties.
+    cols = ["region_id", "region_name", "p", "risk", "range", "watch", "why_warned", "rain_7d_mm", "rain_7d_mm_normal"]
+    g = regions()[["region_id", "geometry"]].merge(w[cols], on="region_id")
+    geo = alt.InlineData(values=g.__geo_interface__, format=alt.DataFormat(property="features", type="json"))
+    fill = alt.Color("properties.p:Q", title="Flood risk", scale=alt.Scale(domain=[0, RISK_MAX], range=RAMP, clamp=True),
+                     legend=alt.Legend(format="%", orient="bottom", gradientLength=220))
+    base = alt.Chart(geo).project(type="mercator")
+    shapes = base.mark_geoshape(stroke="white", strokeWidth=1).encode(color=fill, tooltip=tips("properties."))
+    ring = base.transform_filter(f"datum.properties.why_warned == '{TOP}'").mark_geoshape(fill=None, stroke=INK, strokeWidth=2.5)
+    dash = base.transform_filter(f"datum.properties.why_warned == '{UNUSUAL}'").mark_geoshape(
+        fill=None, stroke=INK, strokeWidth=2.5, strokeDash=[5, 3])
+    layers = shapes + ring + dash
+    if floods:
+        hit = region_points().merge(w.loc[w.flood.eq(1), ["region_id", "region_name"]], on="region_id")
+        # white with a dark edge, so the ✕ reads on both the palest and the darkest blue
+        layers += alt.Chart(hit).mark_text(text="✕", fontSize=22, fontWeight="bold", color="white", stroke=INK,
+                                           strokeWidth=1).encode(
+            longitude="lon:Q", latitude="lat:Q",
+            tooltip=[alt.Tooltip("region_name:N", title="Flood reported this week")]).project(type="mercator")
+    return layers.properties(height=height)
+
+
+REPLAY_DELAY = {"Slow": 1.2, "Normal": 0.7, "Fast": 0.3}  # seconds per week
+
+
+def replay(df: pd.DataFrame, is_live: bool, start_week) -> None:
+    """Step the map through every week of one year. Streamlit redraws the same spot each week; touching any
+    control stops the replay (Streamlit reruns the page)."""
+    st.subheader("Replay week by week")
+    floods = not is_live and df.flood.notna().any()
+    st.caption("Press ▶ to step the map through every week of a year, about a week per second."
+               + (" ✕ = a flood was reported in that region that week. The count shows how many of those flood weeks "
+                  "had a warning." if floods else " 2026 has no flood reports yet, so there are no ✕ marks."))
+    years = sorted({pd.Timestamp(x).year for x in df.week_start.unique()})
+    c1, c2, c3 = st.columns([1, 1.4, 1])
+    year = c1.selectbox("Year", years, key="replay_year")
+    speed = c2.select_slider("Speed", list(REPLAY_DELAY), value="Normal", key="replay_speed")
+    c3.write("")  # line the button up with the other two controls
+    play = c3.button("▶ Play", type="primary", width="stretch")
+    weeks = [x for x in sorted(df.week_start.unique()) if pd.Timestamp(x).year == year]
+    frame = st.empty()
+
+    def draw(i, week, caught, flooded):
+        w = week_table(df, week)
+        warned = w[w.why_warned != ""].region_name.tolist()
+        hit = w[w.flood.eq(1)].region_name.tolist() if floods else []
+        with frame.container():
+            left, right = st.columns([1.1, 1])
+            left.altair_chart(risk_map(w, 420, floods), width="stretch")
+            right.metric("Week starting", f"{pd.Timestamp(week):%d %b %Y}", help=f"Week {i + 1} of {len(weeks)} in {year}.")
+            right.progress((i + 1) / len(weeks))
+            right.markdown(f"**Warned ({len(warned)}):** {', '.join(warned)}")
+            if floods:
+                right.markdown(f"**Flood reported ({len(hit)}):** {', '.join(hit) if hit else 'none'}")
+                right.metric(f"Flood weeks caught so far in {year}", f"{caught} of {flooded}" if flooded else "no floods yet",
+                             help="A region-week with a reported flood counts as caught if that region was warned that "
+                                  "week (top 3 or unusual for the region).")
+
+    if not play:  # a still frame until ▶ is pressed: the week chosen above if it is in this year, else week 1
+        i = weeks.index(start_week) if start_week in weeks else 0
+        past = df[df.week_start.isin(weeks[:i + 1])]
+        draw(i, weeks[i], int((past.flood.eq(1) & past.alert.astype(bool)).sum()) if floods else 0,
+             int(past.flood.eq(1).sum()) if floods else 0)
+        return
+    caught = flooded = 0
+    for i, week in enumerate(weeks):
+        if floods:
+            now = df[df.week_start == week]
+            flooded += int(now.flood.eq(1).sum())
+            caught += int((now.flood.eq(1) & now.alert.astype(bool)).sum())
+        draw(i, week, caught, flooded)
+        time.sleep(REPLAY_DELAY[speed])
 
 
 def main():
@@ -118,14 +227,8 @@ def main():
     weeks = sorted(df.week_start.unique())
     week = st.select_slider("Week starting (Monday)", options=weeks, value=weeks[-1],
                             format_func=lambda d: pd.Timestamp(d).strftime("%d %b %Y"))
-    w = df[df.week_start == week].sort_values("p", ascending=False).reset_index(drop=True)
-    w["watch"] = w.alert
-    w["why_warned"] = np.select([w.rank_in_week <= TOP_K, w.above_floor], [TOP, UNUSUAL], "")
-    w["risk"] = w.p.map(pct)
+    w = week_table(df, week)
     has_band = w.p_lo.notna().all()
-    w["range"] = [f"{pct(a)}–{pct(b)}" for a, b in zip(w.p_lo, w.p_hi)] if has_band else ""
-    w["label_x"] = w.p_hi if has_band else w.p  # the % label sits just past the band
-    w["rain_vs_normal"] = (w.rain_7d_mm - w.rain_7d_mm_normal).round(0)
     if is_live and w.provisional.any():
         st.warning("**Provisional week.** CHIRPS, the rain data the model learned from, arrives about 5 weeks late, so "
                    "this week uses NASA IMERG rain rescaled to match it. On 2026 weeks with both, the two gave the same "
@@ -144,28 +247,10 @@ def main():
 
     # --- map and ranked list --------------------------------------------------------------------------------
     left, right = st.columns([1.1, 1])
-    # The map gets plain GeoJSON: each region's shape plus this week's numbers as its properties.
-    cols = ["region_id", "region_name", "p", "risk", "range", "watch", "why_warned", "rain_7d_mm", "rain_7d_mm_normal"]
-    g = regions()[["region_id", "geometry"]].merge(w[cols], on="region_id")
-    geo = alt.InlineData(values=g.__geo_interface__, format=alt.DataFormat(property="features", type="json"))
-
-    def tips(prefix=""):
-        return [alt.Tooltip(f"{prefix}region_name:N", title="Region"), alt.Tooltip(f"{prefix}risk:N", title="Flood risk"),
-                alt.Tooltip(f"{prefix}range:N", title="Likely range (90%)"),
-                alt.Tooltip(f"{prefix}rain_7d_mm:Q", title="Rain, last 7 days (mm)", format=".0f"),
-                alt.Tooltip(f"{prefix}rain_7d_mm_normal:Q", title="Normal for the month (mm)", format=".0f"),
-                alt.Tooltip(f"{prefix}why_warned:N", title="Warned because")]
     tip = tips()
-    fill = alt.Color("properties.p:Q", title="Flood risk", scale=alt.Scale(domain=[0, RISK_MAX], range=RAMP, clamp=True),
-                     legend=alt.Legend(format="%", orient="bottom", gradientLength=220))
-    base = alt.Chart(geo).project(type="mercator")
-    shapes = base.mark_geoshape(stroke="white", strokeWidth=1).encode(color=fill, tooltip=tips("properties."))
-    ring = base.transform_filter(f"datum.properties.why_warned == '{TOP}'").mark_geoshape(fill=None, stroke=INK, strokeWidth=2.5)
-    dash = base.transform_filter(f"datum.properties.why_warned == '{UNUSUAL}'").mark_geoshape(
-        fill=None, stroke=INK, strokeWidth=2.5, strokeDash=[5, 3])
     with left:
         st.subheader("Risk by region")
-        st.altair_chart((shapes + ring + dash).properties(height=470), width="stretch")
+        st.altair_chart(risk_map(w), width="stretch")
         st.caption(f"Solid outline: the top {TOP_K}. Dashed outline: unusual for that region. "
                    f"Colours use a fixed 0–{RISK_MAX:.0%} scale.")
 
@@ -189,6 +274,9 @@ def main():
         if has_band:
             st.caption("Thin line: how far the risk would move if the model had learned from a different sample of the "
                        "same training years (90% range). It shows how sure the number is, not a second forecast.")
+
+    # --- replay ---------------------------------------------------------------------------------------------
+    replay(df, is_live, week)
 
     # --- why this week --------------------------------------------------------------------------------------
     st.subheader("Why this week?")
