@@ -75,15 +75,15 @@ def pull(name: str, fc: ee.FeatureCollection) -> pd.DataFrame:
     return df
 
 
-def weekly(daily: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Features for week w use days w-k .. w-1 only (shift(1) drops the day itself)."""
+def weekly(daily: pd.DataFrame, weeks=None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Features for week w use days w-k .. w-1 only (shift(1) drops the day itself). `weeks` defaults to 2015-2025."""
     rain = daily.pivot(index="date", columns="region_id", values="rain_mm").asfreq("D")
     soil = daily.pivot(index="date", columns="region_id", values="soil_moisture").asfreq("D")
     past = rain.shift(1)  # value at date d now describes d-1
     feats = {f"rain_{k}d_mm": past.rolling(k, min_periods=k).sum() for k in RAIN_WINDOWS}
     feats["rain_max1d_7d_mm"] = past.rolling(7, min_periods=7).max()
     feats["soil_moisture"] = soil.shift(1).rolling(7, min_periods=7).mean()
-    weeks = pd.DatetimeIndex(WEEKS)
+    weeks = pd.DatetimeIndex(WEEKS if weeks is None else weeks)
     long = [f.reindex(weeks).stack().rename(n) for n, f in feats.items()]
     w = pd.concat(long, axis=1).rename_axis(["week_start", "region_id"]).reset_index()
     w = w[["region_id", "week_start", *feats]].sort_values(["region_id", "week_start"]).reset_index(drop=True)

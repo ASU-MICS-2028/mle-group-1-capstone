@@ -5,6 +5,10 @@
 !app/**
 !src/
 !src/regions.py
+!src/synthetic.py
+!src/weather.py
+!src/live.py
+!src/live_score.py
 !.streamlit/
 !.streamlit/config.toml
 app/__pycache__/
