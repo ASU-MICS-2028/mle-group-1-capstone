@@ -25,3 +25,4 @@ For a NADMO regional officer: a map or list of the 16 regions with this week's r
 - [x] After the test run: show the latest weeks (2024–25 predictions, Joseph, #46).
 - [x] Bar chart sorted highest first again; it had fallen back to A–Z ([change 0025](../docs/changes/0025-dashboard-bar-sort.md), 10 Dec).
 - [x] Uncertainty band on the list and the region's weekly chart: a 90% range from 200 week-bootstrap refits of the frozen model on 2015–2023 (`src/uncertainty.py`, [change 0029](../docs/changes/0029-uncertainty-band.md), 10 Dec). Not on the map: one colour per region can't show a range.
+- [x] Live at https://ghana-flood-warning-miink3gwpq-bq.a.run.app (Cloud Run, [decision 0015](../docs/decisions/0015-publish-dashboard-predictions.md), [change 0030](../docs/changes/0030-live-dashboard.md), 10 Dec).

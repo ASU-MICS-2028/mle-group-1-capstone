@@ -15,4 +15,4 @@ Data in hand, EDA done and a baseline model running.
 - [x] By Thu 19 Nov: real `table.parquet` built (labels plus at least the rain features).
 - [x] Baselines through the harness, with results saved.
 - [x] 5-minute walkthrough (done; issue #12 closed 10 Dec): the decision, the label and its bias, the EDA figures, the baseline table, the plan to 11 Dec, and the risks.
-- [ ] Note his feedback in a change file, plus a decision file for anything it changes (not recorded).
+- [x] ~~Note his feedback in a change file~~: dropped 10 Dec. The team decided the notes aren't needed; nothing from the mid-check changed a decision on record.

@@ -1,0 +1,13 @@
+# Only what the dashboard needs (the live container). Same pins as ../requirements.txt.
+streamlit==1.68.0
+altair==6.3.0
+numpy==2.5.4
+pandas==3.0.6
+pyarrow==26.0.0
+geopandas==1.2.0
+shapely==2.2.0
+pyogrio==0.13.0
+pyproj==3.8.0
+# the weekly job (src/live.py) and reading its output from Cloud Storage
+earthengine-api==1.7.53
+google-cloud-storage==3.17.1

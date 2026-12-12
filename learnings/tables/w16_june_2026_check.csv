@@ -1,0 +1,7 @@
+region,week_start,event,rank,p,p_lo,p_hi,warned,by,regions_warned_that_week,source
+Western,2026-06-15,Flooding collapses more than 24 buildings in Samreboi-Asankragwa (about 19 June),6,0.288,0.21,0.361,True,region floor,10,https://en.wikipedia.org/wiki/2026_Ghana_floods
+Central,2026-06-15,"NADMO: 18 dead, over 5,000 affected in 13 districts (reported 22 June)",2,0.459,0.334,0.528,True,top 3,10,https://www.citinewsroom.com/2026/06/central-region-floods-building-collapses-kill-18-displace-over-5000-nadmo/
+Central,2026-06-22,"Same floods, week of the NADMO report",2,0.445,0.32,0.515,True,top 3,8,https://www.citinewsroom.com/2026/06/central-region-floods-building-collapses-kill-18-displace-over-5000-nadmo/
+Greater Accra,2026-06-29,Floods on Monday 29 June; NADMO confirms 10 dead,1,0.642,0.506,0.691,True,top 3,3,https://www.citinewsroom.com/2026/06/accra-floods-nadmo-confirms-10-deaths-rescue-efforts-ongoing/
+Volta,2026-07-06,"NADMO: 54,000 displaced in 12 districts (reported 18 July, floods not yet receded)",2,0.26,0.194,0.326,True,top 3,3,https://www.graphic.com.gh/news/general-news/ghana-news-floods-displace-54-000-in-volta-region.html
+Volta,2026-07-13,"Same floods, week of the relief distribution (11 July)",2,0.28,0.206,0.353,True,top 3,3,https://www.graphic.com.gh/news/general-news/ghana-news-floods-displace-54-000-in-volta-region.html

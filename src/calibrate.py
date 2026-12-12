@@ -50,26 +50,26 @@ def year(d):
     return d.week_start.dt.year
 
 
-def base(weights="balanced"):
-    return make("logistic", BASE, **MAIN, class_weight=weights)
+def base(weights="balanced", cols=BASE):
+    return make("logistic", cols, **MAIN, class_weight=weights)
 
 
-def out_of_sample(train, years, weights="balanced"):
+def out_of_sample(train, years, weights="balanced", cols=BASE):
     """Scores for each year in `years`, each from a model trained on the training years before it."""
     s, y = [], []
     for Y in years:
         before, this = train[year(train) < Y], train[year(train) == Y]
-        s.append(base(weights)(before, this))
+        s.append(base(weights, cols)(before, this))
         y.append(this.flood.to_numpy())
     return np.concatenate(s), np.concatenate(y)
 
 
-def calibrated(method, window="all"):
+def calibrated(method, window="all", cols=BASE):
     """fit_predict for one calibration option. Uses only the rows in `train`."""
     def fp(train, pred):
         if method == "unweighted":
-            return base(None)(train, pred)
-        s = base()(train, pred)
+            return base(None, cols)(train, pred)
+        s = base(cols=cols)(train, pred)
         if method == "none":
             return s
         if method == "prior_shift":
@@ -77,7 +77,7 @@ def calibrated(method, window="all"):
             return expit(logit(np.clip(s, EPS, 1 - EPS)) - np.log((1 - pi) / pi))
         yrs = sorted(set(year(train)))
         cal_years = [Y for Y in yrs if Y >= FIRST_CAL_YEAR] if window == "all" else [yrs[-1]]
-        cs, cy = out_of_sample(train, cal_years)
+        cs, cy = out_of_sample(train, cal_years, cols=cols)
         if method == "platt":
             z = lambda v: logit(np.clip(v, EPS, 1 - EPS)).reshape(-1, 1)  # noqa: E731
             m = LogisticRegression(C=1e6, max_iter=1000).fit(z(cs), cy)

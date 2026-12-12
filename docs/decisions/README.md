@@ -18,3 +18,5 @@ One file per decision. Copy [`../templates/decision.md`](../templates/decision.m
 | [0013](0013-calibration-platt-on-all-earlier-years.md) | Calibration: Platt scaling fitted on every earlier year | Accepted | 2026-12-04 |
 | [0014](0014-operating-point-frozen.md) | Operating point frozen before the test: top 3 + region floor | Accepted | 2026-12-10 |
 | [0009](0009-retain-label-rule-after-audit.md) | Keep the label rule after the audit; call the target reported flooding | Accepted | 2026-12-03 |
+| [0015](0015-publish-dashboard-predictions.md) | Publish the dashboard's two prediction files so it can run live (exception to 0005) | Accepted | 2026-12-10 |
+| [0016](0016-live-model-for-2026.md) | Live model for 2026: refit on 2015–2025 without recent floods, updated weekly | Accepted | 2026-12-10 |
