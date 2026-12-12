@@ -2,7 +2,7 @@
 workstream: W17
 issue: "#61"
 owner: Alice (@thealiceiris)
-status: In review
+status: Done
 needs: the dashboard (W10), the 2024–25 predictions (W06 test run)
 due: 2026-12-11
 ---

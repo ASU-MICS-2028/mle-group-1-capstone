@@ -31,6 +31,7 @@ One file per change (usually one per PR). Each records **what** changed, **who**
 | [0030](0030-live-dashboard.md) | Live dashboard on Google Cloud Run | #11 | Joseph | 2026-12-10 |
 | [0031](0031-live-2026-and-blue-dashboard.md) | Predictions up to this week (2026), weekly update, dashboard in blue | #58 | Joseph | 2026-12-10 |
 | [0033](0033-joseph-statement-final.md) | Final contribution statements: Joseph, and Alice's correction (W15) | #16 | Joseph | 2026-12-11 |
+| [0034](0034-final-readme.md) | Final README with the presentation's animations (W12) | #13 | Joseph | 2026-12-12 |
 | [0010](0010-flood-label-audit.md) | Flood-label audit and satellite comparison (W04) | #5 | Germain | 2026-12-03 |
 | [0018](0018-germain-contribution-draft.md) | Germain's contribution statement (W15) | #16 | Germain | 2026-12-07 |
 | [0019](0019-w12-audit-material.md) | Label-audit section and slide notes (W12) | #13 | Germain | 2026-12-09 |

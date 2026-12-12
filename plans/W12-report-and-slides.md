@@ -2,7 +2,7 @@
 workstream: W12
 issue: "#13"
 owner: Joseph (from 10 Dec); Liza edits
-status: Done (10 Dec); rehearsals run by the team before the presentation
+status: Done
 needs: results from W04–W10 (explicit), but the skeleton and the Intro/Data sections can start now
 due: 2026-12-04 (full draft) · 2026-12-11 (repo) · 2026-12-14 (slides)
 ---
